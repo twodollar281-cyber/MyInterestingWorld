@@ -20,10 +20,12 @@ public final class ModEntityEvents {
         event.put(ModEntities.ROOT_MOTHER.get(), DomainBossEntity.createAttributes().build());
         event.put(ModEntities.FROST_TYRANT.get(), DomainBossEntity.createAttributes().build());
         event.put(ModEntities.INFERNAL_LORD.get(), DomainBossEntity.createAttributes().build());
+        event.put(ModEntities.ASTRAL_WARDEN.get(), DomainBossEntity.createAttributes().build());
         event.put(ModEntities.KING_GUARDIAN.get(), CitadelGuardianEntity.createAttributes().build());
         event.put(ModEntities.ROOT_GUARDIAN.get(), CitadelGuardianEntity.createAttributes().build());
         event.put(ModEntities.FROST_GUARDIAN.get(), CitadelGuardianEntity.createAttributes().build());
         event.put(ModEntities.INFERNAL_GUARDIAN.get(), CitadelGuardianEntity.createAttributes().build());
+        event.put(ModEntities.ASTRAL_SENTINEL.get(), CitadelGuardianEntity.createAttributes().build());
     }
     private ModEntityEvents() {}
 }
