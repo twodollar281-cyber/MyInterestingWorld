@@ -46,5 +46,85 @@
         "type": "event"
       }
     ]
+  },
+  "bosses.fallen_king.az_az": {
+    "sounds": [
+      "myinterestingworld:bosses/fallen_king/az_az"
+    ]
+  },
+  "bosses.fallen_king.tr_tr": {
+    "sounds": [
+      "myinterestingworld:bosses/fallen_king/tr_tr"
+    ]
+  },
+  "bosses.fallen_king.en_us": {
+    "sounds": [
+      "myinterestingworld:bosses/fallen_king/en_us"
+    ]
+  },
+  "bosses.fallen_king.ru_ru": {
+    "sounds": [
+      "myinterestingworld:bosses/fallen_king/ru_ru"
+    ]
+  },
+  "bosses.root_mother.az_az": {
+    "sounds": [
+      "myinterestingworld:bosses/root_mother/az_az"
+    ]
+  },
+  "bosses.root_mother.tr_tr": {
+    "sounds": [
+      "myinterestingworld:bosses/root_mother/tr_tr"
+    ]
+  },
+  "bosses.root_mother.en_us": {
+    "sounds": [
+      "myinterestingworld:bosses/root_mother/en_us"
+    ]
+  },
+  "bosses.root_mother.ru_ru": {
+    "sounds": [
+      "myinterestingworld:bosses/root_mother/ru_ru"
+    ]
+  },
+  "bosses.frost_tyrant.az_az": {
+    "sounds": [
+      "myinterestingworld:bosses/frost_tyrant/az_az"
+    ]
+  },
+  "bosses.frost_tyrant.tr_tr": {
+    "sounds": [
+      "myinterestingworld:bosses/frost_tyrant/tr_tr"
+    ]
+  },
+  "bosses.frost_tyrant.en_us": {
+    "sounds": [
+      "myinterestingworld:bosses/frost_tyrant/en_us"
+    ]
+  },
+  "bosses.frost_tyrant.ru_ru": {
+    "sounds": [
+      "myinterestingworld:bosses/frost_tyrant/ru_ru"
+    ]
+  },
+  "bosses.infernal_lord.az_az": {
+    "sounds": [
+      "myinterestingworld:bosses/infernal_lord/az_az"
+    ]
+  },
+  "bosses.infernal_lord.tr_tr": {
+    "sounds": [
+      "myinterestingworld:bosses/infernal_lord/tr_tr"
+    ]
+  },
+  "bosses.infernal_lord.en_us": {
+    "sounds": [
+      "myinterestingworld:bosses/infernal_lord/en_us"
+    ]
+  },
+  "bosses.infernal_lord.ru_ru": {
+    "sounds": [
+      "myinterestingworld:bosses/infernal_lord/ru_ru"
+    ]
   }
 }
