@@ -81,4 +81,57 @@ public final class BossArenaBuilder {
  }
  private static void doorway(ServerLevel l,BlockPos p,boolean alongX){for(int dx=-1;dx<=1;dx++)for(int y=1;y<=3;y++)for(int dz=-1;dz<=1;dz++){if(alongX&&dz!=0)continue;if(!alongX&&dx!=0)continue;l.setBlock(p.offset(dx,y,dz),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}}
  private static void put(ServerLevel l,BlockPos p,BlockState s){if(!l.isOutsideBuildHeight(p)){BlockState old=l.getBlockState(p);if(old.isAir()||old.canBeReplaced())l.setBlock(p,s,Block.UPDATE_ALL);}}
+
+ private static void decorateDomain(ServerLevel l,BlockPos c,BlockState wall,BlockState trim,BlockState floor,BlockState accent,Entity boss){
+  boolean root=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.ROOT_MOTHER;
+  boolean frost=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.FROST_TYRANT;
+  boolean infernal=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.INFERNAL_LORD;
+  boolean voidBoss=boss instanceof VoidSorcererEntity;
+  for(int x:new int[]{-4,4})for(int z:new int[]{-4,4}){
+   put(l,c.offset(x,7,z),Blocks.CHAIN.defaultBlockState());
+   put(l,c.offset(x,6,z),frost?Blocks.SOUL_LANTERN.defaultBlockState():Blocks.LANTERN.defaultBlockState());
+  }
+  BlockState throne=root?Blocks.MOSSY_STONE_BRICKS.defaultBlockState():frost?Blocks.BLUE_ICE.defaultBlockState():infernal?Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState():voidBoss?Blocks.OBSIDIAN.defaultBlockState():Blocks.DEEPSLATE_BRICKS.defaultBlockState();
+  for(int y=1;y<=3;y++){put(l,c.offset(-2,y,-6),throne);put(l,c.offset(2,y,-6),throne);}
+  put(l,c.offset(0,1,-6),throne);put(l,c.offset(0,2,-6),throne);
+  put(l,c.offset(0,4,-6),root?Blocks.FLOWERING_AZALEA.defaultBlockState():frost?Blocks.PACKED_ICE.defaultBlockState():infernal?Blocks.MAGMA_BLOCK.defaultBlockState():voidBoss?Blocks.CRYING_OBSIDIAN.defaultBlockState():Blocks.GILDED_BLACKSTONE.defaultBlockState());
+  if(root){
+   for(int x:new int[]{-25,-21,21,25})for(int y=1;y<=4;y++)put(l,c.offset(x,y,0),Blocks.MOSS_BLOCK.defaultBlockState());
+   put(l,c.offset(0,1,25),Blocks.BEEHIVE.defaultBlockState());
+  }else if(frost){
+   for(int x:new int[]{-24,-20,20,24})for(int y=1;y<=5;y++)put(l,c.offset(x,y,0),Blocks.PACKED_ICE.defaultBlockState());
+   put(l,c.offset(0,1,25),Blocks.POWDER_SNOW.defaultBlockState());
+  }else if(infernal){
+   for(int x:new int[]{-25,-21,21,25}){put(l,c.offset(x,1,0),Blocks.MAGMA_BLOCK.defaultBlockState());put(l,c.offset(x,2,0),Blocks.CHAIN.defaultBlockState());put(l,c.offset(x,3,0),Blocks.LANTERN.defaultBlockState());}
+   put(l,c.offset(-3,1,27),Blocks.BLAST_FURNACE.defaultBlockState());put(l,c.offset(0,1,27),Blocks.SMITHING_TABLE.defaultBlockState());put(l,c.offset(3,1,27),Blocks.ANVIL.defaultBlockState());
+  }else if(voidBoss){
+   for(int x:new int[]{-24,-20,20,24})for(int y=1;y<=5;y++)put(l,c.offset(x,y,0),Blocks.CRYING_OBSIDIAN.defaultBlockState());
+   put(l,c.offset(0,1,25),Blocks.ENCHANTING_TABLE.defaultBlockState());
+  }else{
+   put(l,c.offset(-3,1,27),Blocks.GRINDSTONE.defaultBlockState());put(l,c.offset(0,1,27),Blocks.SMITHING_TABLE.defaultBlockState());put(l,c.offset(3,1,27),Blocks.ANVIL.defaultBlockState());
+  }
+  for(int x:new int[]{-25,-15,15,25}){put(l,c.offset(x,3,6),Blocks.SOUL_WALL_TORCH.defaultBlockState());put(l,c.offset(x,3,-6),Blocks.SOUL_WALL_TORCH.defaultBlockState());}
+ }
+ private static void buildLibrary(ServerLevel l,BlockPos c,BlockState wall,BlockState trim){
+  for(int x:new int[]{-25,-21,21,25})for(int y=1;y<=4;y++)put(l,c.offset(x,y,4),Blocks.BOOKSHELF.defaultBlockState());
+  for(int x:new int[]{-24,-22,22,24})put(l,c.offset(x,1,5),Blocks.LECTERN.defaultBlockState());
+  put(l,c.offset(0,1,31),Blocks.ENCHANTING_TABLE.defaultBlockState());
+  for(int x=-2;x<=2;x+=2)put(l,c.offset(x,1,32),Blocks.CHISELED_BOOKSHELF.defaultBlockState());
+ }
+ private static void buildVault(ServerLevel l,BlockPos c,BlockState accent,BlockState trim){
+  for(int x=-3;x<=3;x++){put(l,c.offset(x,1,31),accent);put(l,c.offset(x,2,31),Blocks.GOLD_BLOCK.defaultBlockState());}
+  for(int x:new int[]{-5,5})for(int y=1;y<=4;y++)put(l,c.offset(x,y,25),Blocks.IRON_BARS.defaultBlockState());
+  put(l,c.offset(0,1,29),Blocks.CHEST.defaultBlockState());
+  put(l,c.offset(-2,1,29),Blocks.BARREL.defaultBlockState());put(l,c.offset(2,1,29),Blocks.BARREL.defaultBlockState());
+ }
+ private static void buildInteractiveGate(ServerLevel l,BlockPos c){
+  put(l,c.offset(-8,1,2),Blocks.LEVER.defaultBlockState());
+  put(l,c.offset(-9,1,2),Blocks.REDSTONE_WIRE.defaultBlockState());
+  put(l,c.offset(-10,1,2),Blocks.REDSTONE_WIRE.defaultBlockState());
+  put(l,c.offset(-11,1,2),Blocks.REDSTONE_LAMP.defaultBlockState());
+  put(l,c.offset(8,1,2),Blocks.STONE_BUTTON.defaultBlockState());
+  put(l,c.offset(9,1,2),Blocks.NOTE_BLOCK.defaultBlockState());
+  put(l,c.offset(0,1,17),Blocks.STONE_PRESSURE_PLATE.defaultBlockState());
+  put(l,c.offset(0,1,18),Blocks.REDSTONE_LAMP.defaultBlockState());
+ }
 }
