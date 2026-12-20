@@ -2,9 +2,13 @@ package com.myinterestingworld;
 
 import com.myinterestingworld.registry.ModBlocks;
 import com.myinterestingworld.registry.ModItems;
+import com.myinterestingworld.worldgen.MyWorldRegion;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import terrablender.api.Regions;
 
 @Mod(MyInterestingWorld.MOD_ID)
 public final class MyInterestingWorld {
@@ -13,5 +17,9 @@ public final class MyInterestingWorld {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
+        bus.addListener(this::commonSetup);
+    }
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> Regions.register(new MyWorldRegion(new ResourceLocation(MOD_ID, "overworld"), 3)));
     }
 }
