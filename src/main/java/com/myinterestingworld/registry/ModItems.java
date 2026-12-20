@@ -2,6 +2,7 @@ package com.myinterestingworld.registry;
 
 import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.item.SpellFocusItem;
+import com.myinterestingworld.item.BossRelicSwordItem;
 import com.myinterestingworld.magic.SpellType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
@@ -38,6 +39,11 @@ public final class ModItems {
  public static final RegistryObject<Item> ARCANE_BOOTS = ITEMS.register("arcane_boots", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.BOOTS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_WISP_SPAWN_EGG = ITEMS.register("arcane_wisp_spawn_egg", () -> new SpawnEggItem(ModEntities.ARCANE_WISP.get(), 0x353B83, 0x78E7FF, new Item.Properties()));
  public static final RegistryObject<Item> VOID_SORCERER_SPAWN_EGG = ITEMS.register("void_sorcerer_spawn_egg", () -> new SpawnEggItem(ModEntities.VOID_SORCERER.get(), 0x171020, 0xA34BFF, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> VOID_REAVER = ITEMS.register("void_reaver", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.VOID));
+ public static final RegistryObject<Item> KINGSLAYER = ITEMS.register("kingslayer", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.KING));
+ public static final RegistryObject<Item> ROOTREND = ITEMS.register("rootrend", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.ROOT));
+ public static final RegistryObject<Item> FROSTFALL = ITEMS.register("frostfall", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.FROST));
+ public static final RegistryObject<Item> INFERNAL_EDGE = ITEMS.register("infernal_edge", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.INFERNAL));
  private static RegistryObject<Item> spell(String id, SpellType type, Rarity rarity) { return ITEMS.register(id, () -> new SpellFocusItem(type, new Item.Properties().stacksTo(1).rarity(rarity))); }
  private static RegistryObject<Item> block(String id, RegistryObject<Block> block) { return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())); }
  private ModItems() {}
