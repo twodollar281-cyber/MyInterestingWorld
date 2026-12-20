@@ -1,5 +1,6 @@
 package com.myinterestingworld.entity;
 import com.myinterestingworld.registry.ModEntities;
+import com.myinterestingworld.entity.VoidSorcererEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -53,7 +54,7 @@ public class DomainBossEntity extends Monster {
  private void fx(net.minecraft.core.particles.ParticleOptions type,Player p){if(level() instanceof ServerLevel s)s.sendParticles(type,p.getX(),p.getY()+1,p.getZ(),32,.7,.8,.7,.08);}
  private Component line(String suffix){String id=switch(kind()){case FALLEN_KING->"fallen_king";case ROOT_MOTHER->"root_mother";case FROST_TYRANT->"frost_tyrant";case INFERNAL_LORD->"infernal_lord";};return Component.translatable("dialogue.myinterestingworld."+id+"."+suffix);}
  private float pitch(){return switch(kind()){case ROOT_MOTHER->.58F;case FROST_TYRANT->.82F;case INFERNAL_LORD->.68F;default->.72F;};}
- @Override public void handleEntityEvent(byte id){super.handleEntityEvent(id);if(level().isClientSide&&(id==60||id==61||id==62))for(int i=0;i<24;i++)level().addParticle(id==62?ParticleTypes.CRIT:ParticleTypes.PORTAL,getX()+(random.nextDouble()-.5)*2.2,getY()+random.nextDouble()*2.4,getZ()+(random.nextDouble()-.5)*2.2,0,.08,0);}
+ @Override public void handleEntityEvent(byte id){super.handleEntityEvent(id);if(level().isClientSide&&(id==60||id==61||id==62)){VoidSorcererEntity.clientCinematicFrames=id==60?100:id==61?65:24;for(int i=0;i<24;i++)level().addParticle(id==62?ParticleTypes.CRIT:ParticleTypes.PORTAL,getX()+(random.nextDouble()-.5)*2.2,getY()+random.nextDouble()*2.4,getZ()+(random.nextDouble()-.5)*2.2,0,.08,0);}}
  @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){return switch(kind()){case ROOT_MOTHER->SoundEvents.WARDEN_AMBIENT;case FROST_TYRANT->SoundEvents.STRAY_AMBIENT;case INFERNAL_LORD->SoundEvents.BLAZE_AMBIENT;default->SoundEvents.WITHER_SKELETON_AMBIENT;};}
  @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource s){return SoundEvents.WARDEN_HURT;}
  @Override protected net.minecraft.sounds.SoundEvent getDeathSound(){return SoundEvents.WARDEN_DEATH;}
