@@ -74,8 +74,10 @@ for boss,locales in LINES.items():
                     sys.exit("The tested Frost Tyrant fallback also failed for "+boss+" ("+locale+"): HTTP "+str(fallback_error.code)+" "+fallback_detail)
             elif paid_voice:
                 sys.exit("Voice access blocked for "+boss+" ("+locale+"), and no usable fallback voice is configured.")
+            elif "quota_exceeded" in detail or "credits remaining" in detail:
+                sys.exit("ElevenLabs voice generation stopped because the account quota is exhausted. The API key is valid; the provider reports: "+detail+". Existing generated voice files are left untouched. No payment or API-key change is required to understand this error.")
             elif e.code == 401:
-                sys.exit("ElevenLabs rejected the API key (HTTP 401). Safe provider response (no key is printed): "+detail+". Check that the key is active, has Text to Speech access, has no IP allowlist blocking GitHub Actions, and that the full key was pasted into this repository's Actions secret ELEVENLABS_API_KEY.")
+                sys.exit("ElevenLabs authentication failed (HTTP 401). Safe provider response (no key is printed): "+detail)
             elif e.code == 429:
                 sys.exit("ElevenLabs rate/credit limit reached (429). Check plan quota and retry later.")
             else:
