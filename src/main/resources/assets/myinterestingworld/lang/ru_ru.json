@@ -72,5 +72,11 @@
   "dialogue.myinterestingworld.infernal_lord.intro.3": "Не могу дождаться твоего крика!",
   "dialogue.myinterestingworld.infernal_lord.intro.4": "ИДИ СЮДА! Я ПРЕВРАЩУ ТЕБЯ В ПЕПЕЛ!",
   "dialogue.myinterestingworld.infernal_lord.phase2": "ХА-ХА-ХА! ВОТ ТЕПЕРЬ НАЧИНАЕТСЯ ВЕСЕЛЬЕ!",
-  "dialogue.myinterestingworld.infernal_lord.phase3": "ОТКРОЙТЕ ВРАТА АДА!"
+  "dialogue.myinterestingworld.infernal_lord.phase3": "ОТКРОЙТЕ ВРАТА АДА!",
+  "block.myinterestingworld.umbral_gate": "Врата Сумрака",
+  "item.myinterestingworld.umbral_gate": "Врата Сумрака",
+  "message.myinterestingworld.umbral_gate.need_crystal": "Чтобы пробудить врата, нужен тайный кристалл.",
+  "message.myinterestingworld.umbral_gate.activated": "Врата Сумрака пробудились. Пройди сквозь них, чтобы попасть в Сумрачный мир.",
+  "message.myinterestingworld.umbral_gate.dimension_missing": "Сумрачный мир недоступен в этом мире.",
+  "message.myinterestingworld.umbral_gate.travel": "Тени переносят тебя между мирами..."
 }
