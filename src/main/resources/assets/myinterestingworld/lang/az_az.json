@@ -86,5 +86,13 @@
   "message.myinterestingworld.astral_gate.need_shard": "Bu qapını oyatmaq üçün Kristal Parçası lazımdır.",
   "message.myinterestingworld.astral_gate.activated": "Astral Qapı oyandı.",
   "message.myinterestingworld.astral_gate.dimension_missing": "Astral Sığınacaq əlçatan deyil.",
-  "message.myinterestingworld.astral_gate.travel": "Astral Sığınacağa keçid..."
+  "message.myinterestingworld.astral_gate.travel": "Astral Sığınacağa keçid...",
+  "entity.myinterestingworld.astral_warden": "Astral Qoruyucusu",
+  "entity.myinterestingworld.astral_sentinel": "Astral Mühafizəçisi",
+  "dialogue.myinterestingworld.astral_warden.intro.1": "Sən son sərhədi keçdin, balaca ulduz...",
+  "dialogue.myinterestingworld.astral_warden.intro.2": "Bu məbəd sənin dünyan ad almamışdan əvvəl möhürlənib.",
+  "dialogue.myinterestingworld.astral_warden.intro.3": "Mən Astral Taxtın Qoruyucusuyam.",
+  "dialogue.myinterestingworld.astral_warden.intro.4": "DİZ ÇÖK... YOXSA SİLİNƏCƏKSƏN!",
+  "dialogue.myinterestingworld.astral_warden.phase2": "Ulduzlar çağırışıma cavab verir!",
+  "dialogue.myinterestingworld.astral_warden.phase3": "SƏMANIN ÇÖKÜŞÜNƏ ŞAHİD OL!"
 }
