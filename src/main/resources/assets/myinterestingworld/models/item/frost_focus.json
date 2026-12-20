@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/ice"}}
+{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:block/packed_ice"}}
