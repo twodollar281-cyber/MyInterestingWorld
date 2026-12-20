@@ -45,7 +45,8 @@ public final class BossArenaBuilder {
   room(level,c,wall,trim,floor,accent,13,27,-7,7,0,6);
   room(level,c,wall,trim,floor,accent,-7,7,19,33,0,6);
   // Corridors connect every room to the throne hall.
-  corridor(level,c,wall,trim,-13,-8,0,0);corridor(level,c,wall,trim,8,13,0,0);corridor(level,c,wall,trim,0,0,8,19);corridor(level,c,wall,trim,0,0,-8,-35);\n  doorway(level,c.offset(-8,0,0),true);doorway(level,c.offset(8,0,0),true);doorway(level,c.offset(0,0,8),false);doorway(level,c.offset(-13,0,0),true);doorway(level,c.offset(13,0,0),true);doorway(level,c.offset(0,0,19),false);doorway(level,c.offset(0,0,-35),false);
+  corridor(level,c,wall,trim,-13,-8,0,0);corridor(level,c,wall,trim,8,13,0,0);corridor(level,c,wall,trim,0,0,8,19);corridor(level,c,wall,trim,0,0,-8,-35);
+  doorway(level,c.offset(-8,0,0),true);doorway(level,c.offset(8,0,0),true);doorway(level,c.offset(0,0,8),false);doorway(level,c.offset(-13,0,0),true);doorway(level,c.offset(13,0,0),true);doorway(level,c.offset(0,0,19),false);doorway(level,c.offset(0,0,-35),false);
   // Armory racks and ritual altar props.
   for(int z=-4;z<=4;z+=2){put(level,c.offset(-24,1,z),accent);put(level,c.offset(-24,2,z),trim);}
   for(int x=-3;x<=3;x+=3){for(int y=1;y<=3;y++)put(level,c.offset(x,y,25),trim);put(level,c.offset(x,4,25),accent);}
@@ -60,7 +61,18 @@ public final class BossArenaBuilder {
   for(int x=x1+1;x<x2;x++)put(l,c.offset(x,y2+1,z1),trim);
  }
  private static void corridor(ServerLevel l,BlockPos c,BlockState wall,BlockState trim,int x1,int x2,int z1,int z2){
-  int steps=Math.max(Math.abs(x2-x1),Math.abs(z2-z1));for(int i=0;i<=steps;i++){int x=x1+Integer.signum(x2-x1)*Math.min(i,Math.abs(x2-x1));int z=z1+Integer.signum(z2-z1)*Math.min(i,Math.abs(z2-z1));for(int y=0;y<5;y++){put(l,c.offset(x,y,z),y==0?trim:wall);if(x2!=x1){put(l,c.offset(x,y,z-2),wall);put(l,c.offset(x,y,z+2),wall);}else{put(l,c.offset(x-2,y,z),wall);put(l,c.offset(x+2,y,z),wall);}}}
+  int steps=Math.max(Math.abs(x2-x1),Math.abs(z2-z1));
+  for(int i=0;i<=steps;i++){
+   int x=x1+Integer.signum(x2-x1)*Math.min(i,Math.abs(x2-x1));
+   int z=z1+Integer.signum(z2-z1)*Math.min(i,Math.abs(z2-z1));
+   put(l,c.offset(x,0,z),trim);
+   for(int y=1;y<=3;y++)l.setBlock(c.offset(x,y,z),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+   for(int y=1;y<=4;y++){
+    if(x2!=x1){put(l,c.offset(x,y,z-2),wall);put(l,c.offset(x,y,z+2),wall);}
+    else{put(l,c.offset(x-2,y,z),wall);put(l,c.offset(x+2,y,z),wall);}
+   }
+  }
  }
- private static void doorway(ServerLevel l,BlockPos p,boolean alongX){for(int dx=-1;dx<=1;dx++)for(int y=1;y<=3;y++)for(int dz=-1;dz<=1;dz++){if(alongX&&dz!=0)continue;if(!alongX&&dx!=0)continue;l.setBlock(p.offset(dx,y,dz),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}}\n private static void put(ServerLevel l,BlockPos p,BlockState s){if(!l.isOutsideBuildHeight(p)){BlockState old=l.getBlockState(p);if(old.isAir()||old.canBeReplaced())l.setBlock(p,s,Block.UPDATE_ALL);}}
+ private static void doorway(ServerLevel l,BlockPos p,boolean alongX){for(int dx=-1;dx<=1;dx++)for(int y=1;y<=3;y++)for(int dz=-1;dz<=1;dz++){if(alongX&&dz!=0)continue;if(!alongX&&dx!=0)continue;l.setBlock(p.offset(dx,y,dz),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}}
+ private static void put(ServerLevel l,BlockPos p,BlockState s){if(!l.isOutsideBuildHeight(p)){BlockState old=l.getBlockState(p);if(old.isAir()||old.canBeReplaced())l.setBlock(p,s,Block.UPDATE_ALL);}}
 }
