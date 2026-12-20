@@ -15,7 +15,7 @@
   "item.myinterestingworld.arcane_wisp_spawn_egg": "Яйцо призыва мистического духа",
   "entity.myinterestingworld.arcane_wisp": "Мистический дух",
   "block.myinterestingworld.glowing_crystal_ore": "Светящаяся кристальная руда",
-  "block.myinterestingworld.arcane_crystal_block": "Блок мистического кристалла",
+  "block.myinterestingworld.arcane_crystal_block": "Блок тайного кристалла",
   "biome.myinterestingworld.enchanted_grove": "Зачарованная роща",
   "biome.myinterestingworld.crystal_highlands": "Кристальные нагорья",
   "biome.myinterestingworld.shadowed_marsh": "Тенистое болото",
@@ -78,5 +78,6 @@
   "message.myinterestingworld.umbral_gate.need_crystal": "Чтобы пробудить врата, нужен тайный кристалл.",
   "message.myinterestingworld.umbral_gate.activated": "Врата Сумрака пробудились. Пройди сквозь них, чтобы попасть в Сумрачный мир.",
   "message.myinterestingworld.umbral_gate.dimension_missing": "Сумрачный мир недоступен в этом мире.",
-  "message.myinterestingworld.umbral_gate.travel": "Тени переносят тебя между мирами..."
+  "message.myinterestingworld.umbral_gate.travel": "Тени переносят тебя между мирами...",
+  "biome.myinterestingworld.umbral_wastes": "Сумрачные пустоши"
 }
