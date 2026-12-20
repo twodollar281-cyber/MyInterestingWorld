@@ -72,7 +72,7 @@ public class UmbralGateBlock extends Block {
         ServerLevel source = (ServerLevel) level;
         ServerLevel destination;
         BlockPos target;
-        boolean entering = source.dimension() != UMBRAL_REALM;
+        boolean entering = !source.dimension().equals(UMBRAL_REALM);
         if (entering) {
             destination = source.getServer().getLevel(UMBRAL_REALM);
             if (destination == null) {
