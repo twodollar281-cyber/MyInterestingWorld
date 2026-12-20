@@ -22,6 +22,12 @@ public final class ModItems {
  public static final RegistryObject<Item> ARCANE_CRYSTAL = ITEMS.register("arcane_crystal", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
  public static final RegistryObject<Item> GLOWING_CRYSTAL_ORE_ITEM = ITEMS.register("glowing_crystal_ore", () -> new BlockItem(ModBlocks.GLOWING_CRYSTAL_ORE.get(), new Item.Properties()));
  public static final RegistryObject<Item> ARCANE_CRYSTAL_BLOCK_ITEM = ITEMS.register("arcane_crystal_block", () -> new BlockItem(ModBlocks.ARCANE_CRYSTAL_BLOCK.get(), new Item.Properties()));
+ public static final RegistryObject<Item> ENCHANTED_LOG_ITEM = block("enchanted_log", ModBlocks.ENCHANTED_LOG);
+ public static final RegistryObject<Item> ENCHANTED_LEAVES_ITEM = block("enchanted_leaves", ModBlocks.ENCHANTED_LEAVES);
+ public static final RegistryObject<Item> CRYSTAL_LOG_ITEM = block("crystal_log", ModBlocks.CRYSTAL_LOG);
+ public static final RegistryObject<Item> CRYSTAL_LEAVES_ITEM = block("crystal_leaves", ModBlocks.CRYSTAL_LEAVES);
+ public static final RegistryObject<Item> SHADOW_LOG_ITEM = block("shadow_log", ModBlocks.SHADOW_LOG);
+ public static final RegistryObject<Item> SHADOW_LEAVES_ITEM = block("shadow_leaves", ModBlocks.SHADOW_LEAVES);
  public static final RegistryObject<Item> MOON_BLOSSOM = ITEMS.register("moon_blossom", () -> new Item(new Item.Properties()));
  public static final RegistryObject<Item> SHADOW_MOSS = ITEMS.register("shadow_moss", () -> new Item(new Item.Properties()));
  public static final RegistryObject<Item> CRYSTAL_SHARD = ITEMS.register("crystal_shard", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -29,8 +35,8 @@ public final class ModItems {
  public static final RegistryObject<Item> ARCANE_CHESTPLATE = ITEMS.register("arcane_chestplate", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.CHESTPLATE, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_LEGGINGS = ITEMS.register("arcane_leggings", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.LEGGINGS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_BOOTS = ITEMS.register("arcane_boots", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.BOOTS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
- public static final RegistryObject<Item> ARCANE_WISP_SPAWN_EGG = ITEMS.register("arcane_wisp_spawn_egg",
-        () -> new SpawnEggItem(ModEntities.ARCANE_WISP, 0x353B83, 0x78E7FF, new Item.Properties()));
+ public static final RegistryObject<Item> ARCANE_WISP_SPAWN_EGG = ITEMS.register("arcane_wisp_spawn_egg", () -> new SpawnEggItem(ModEntities.ARCANE_WISP, 0x353B83, 0x78E7FF, new Item.Properties()));
  private static RegistryObject<Item> spell(String id, SpellType type, Rarity rarity) { return ITEMS.register(id, () -> new SpellFocusItem(type, new Item.Properties().stacksTo(1).rarity(rarity))); }
+ private static RegistryObject<Item> block(String id, RegistryObject<Block> block) { return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())); }
  private ModItems() {}
 }
