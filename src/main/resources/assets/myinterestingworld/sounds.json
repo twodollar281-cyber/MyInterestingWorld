@@ -50,161 +50,169 @@
   "bosses.fallen_king.az_az": {
     "sounds": [
       {
-        "name": "minecraft:entity.wither.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.fallen_king.az_az"
       }
     ]
   },
   "bosses.fallen_king.tr_tr": {
     "sounds": [
       {
-        "name": "minecraft:entity.wither.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.fallen_king.tr_tr"
       }
     ]
   },
   "bosses.fallen_king.en_us": {
     "sounds": [
       {
-        "name": "minecraft:entity.wither.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.fallen_king.en_us"
       }
     ]
   },
   "bosses.fallen_king.ru_ru": {
     "sounds": [
       {
-        "name": "minecraft:entity.wither.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.fallen_king.ru_ru"
       }
     ]
   },
   "bosses.root_mother.az_az": {
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.root_mother.az_az"
       }
     ]
   },
   "bosses.root_mother.tr_tr": {
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.root_mother.tr_tr"
       }
     ]
   },
   "bosses.root_mother.en_us": {
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.root_mother.en_us"
       }
     ]
   },
   "bosses.root_mother.ru_ru": {
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.root_mother.ru_ru"
       }
     ]
   },
   "bosses.frost_tyrant.az_az": {
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.growl",
-        "type": "event"
+        "name": "myinterestingworld:bosses.frost_tyrant.az_az"
       }
     ]
   },
   "bosses.frost_tyrant.tr_tr": {
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.growl",
-        "type": "event"
+        "name": "myinterestingworld:bosses.frost_tyrant.tr_tr"
       }
     ]
   },
   "bosses.frost_tyrant.en_us": {
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.growl",
-        "type": "event"
+        "name": "myinterestingworld:bosses.frost_tyrant.en_us"
       }
     ]
   },
   "bosses.frost_tyrant.ru_ru": {
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.growl",
-        "type": "event"
+        "name": "myinterestingworld:bosses.frost_tyrant.ru_ru"
       }
     ]
   },
   "bosses.infernal_lord.az_az": {
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.infernal_lord.az_az"
       }
     ]
   },
   "bosses.infernal_lord.tr_tr": {
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.infernal_lord.tr_tr"
       }
     ]
   },
   "bosses.infernal_lord.en_us": {
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.infernal_lord.en_us"
       }
     ]
   },
   "bosses.infernal_lord.ru_ru": {
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.ambient",
-        "type": "event"
+        "name": "myinterestingworld:bosses.infernal_lord.ru_ru"
       }
     ]
   },
   "bosses.void_sorcerer.az_az": {
     "sounds": [
       {
-        "name": "minecraft:entity.warden.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.void_sorcerer.az_az"
       }
     ]
   },
   "bosses.void_sorcerer.tr_tr": {
     "sounds": [
       {
-        "name": "minecraft:entity.warden.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.void_sorcerer.tr_tr"
       }
     ]
   },
   "bosses.void_sorcerer.en_us": {
     "sounds": [
       {
-        "name": "minecraft:entity.warden.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.void_sorcerer.en_us"
       }
     ]
   },
   "bosses.void_sorcerer.ru_ru": {
     "sounds": [
       {
-        "name": "minecraft:entity.warden.roar",
-        "type": "event"
+        "name": "myinterestingworld:bosses.void_sorcerer.ru_ru"
+      }
+    ]
+  },
+  "bosses.astral_warden.az_az": {
+    "sounds": [
+      {
+        "name": "myinterestingworld:bosses.astral_warden.az_az"
+      }
+    ]
+  },
+  "bosses.astral_warden.tr_tr": {
+    "sounds": [
+      {
+        "name": "myinterestingworld:bosses.astral_warden.tr_tr"
+      }
+    ]
+  },
+  "bosses.astral_warden.en_us": {
+    "sounds": [
+      {
+        "name": "myinterestingworld:bosses.astral_warden.en_us"
+      }
+    ]
+  },
+  "bosses.astral_warden.ru_ru": {
+    "sounds": [
+      {
+        "name": "myinterestingworld:bosses.astral_warden.ru_ru"
       }
     ]
   }
-}
+}\n

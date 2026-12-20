@@ -44,7 +44,7 @@ OUT=pathlib.Path("src/main/resources/assets/myinterestingworld/sounds/bosses")
 # Reuse it only when another selected voice is blocked by the Free-plan API restriction.
 FREE_FALLBACK=os.environ.get("ELEVENLABS_FROST_TYRANT_VOICE_ID","").strip()
 for boss,locales in LINES.items():
-    voice=os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() or DEFAULT
+    voice=os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() or (os.environ.get("ELEVENLABS_FALLEN_KING_VOICE_ID","").strip() if boss == "astral_warden" else DEFAULT)
     using_fallback=False
     for locale,text in locales.items():
         target=OUT/boss/(locale+".ogg")

@@ -38,7 +38,7 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> VOID_SORCERER_AZ_AZ = register("bosses.void_sorcerer.az_az");
     public static final RegistryObject<SoundEvent> VOID_SORCERER_TR_TR = register("bosses.void_sorcerer.tr_tr");
     public static final RegistryObject<SoundEvent> VOID_SORCERER_EN_US = register("bosses.void_sorcerer.en_us");
-    public static final RegistryObject<SoundEvent> VOID_SORCERER_RU_RU = register("bosses.void_sorcerer.ru_ru");
+    public static final RegistryObject<SoundEvent> VOID_SORCERER_RU_RU = register("bosses.void_sorcerer.ru_ru");\n\n    public static final RegistryObject<SoundEvent> ASTRAL_WARDEN_AZ_AZ = register("bosses.astral_warden.az_az");\n    public static final RegistryObject<SoundEvent> ASTRAL_WARDEN_TR_TR = register("bosses.astral_warden.tr_tr");\n    public static final RegistryObject<SoundEvent> ASTRAL_WARDEN_EN_US = register("bosses.astral_warden.en_us");\n    public static final RegistryObject<SoundEvent> ASTRAL_WARDEN_RU_RU = register("bosses.astral_warden.ru_ru");
 
     private static RegistryObject<SoundEvent> register(String name) {
         ResourceLocation id = new ResourceLocation(MyInterestingWorld.MOD_ID, name);
