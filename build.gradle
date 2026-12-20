@@ -23,11 +23,21 @@ minecraft {
     }
 }
 
-dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    implementation fg.deobf('maven.modrinth:kkmrDlKT:IfcgopfA')
+}
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
     inputs.property 'version', project.version
     filesMatching(['META-INF/mods.toml']) { expand 'version': project.version }
 }
-jar { manifest { attributes(['Specification-Title':'My Interesting World','Implementation-Version':project.version]) }; finalizedBy 'reobfJar' }
+jar {
+    manifest { attributes(['Specification-Title':'My Interesting World','Implementation-Version':project.version]) }
+    finalizedBy 'reobfJar'
+}
