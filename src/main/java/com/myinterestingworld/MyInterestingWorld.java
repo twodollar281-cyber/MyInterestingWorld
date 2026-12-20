@@ -5,6 +5,7 @@ import com.myinterestingworld.registry.ModEntities;
 import com.myinterestingworld.registry.ModItems;
 import com.myinterestingworld.registry.ModFeatures;
 import com.myinterestingworld.registry.ModSounds;
+import com.myinterestingworld.network.ManaNetwork;
 import com.myinterestingworld.worldgen.MyWorldRegion;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -17,6 +18,7 @@ import terrablender.api.Regions;
 public final class MyInterestingWorld {
     public static final String MOD_ID = "myinterestingworld";
     public MyInterestingWorld() {
+        ManaNetwork.register();
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
