@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.particles.ParticleTypes;
 
-public class VoidSorcererEntity extends Monster {
+public class VoidSorcererEntity extends Monster {\n    public static int clientCinematicFrames = 0;
     private boolean introStarted = false;
     private int introTicks = 0;
     private int spellCooldown = 0;
@@ -102,7 +102,7 @@ public class VoidSorcererEntity extends Monster {
     @Override
     public void handleEntityEvent(byte id) {
         super.handleEntityEvent(id);
-        if (id == 60 || id == 61 || id == 62) {
+        if (level().isClientSide) clientCinematicFrames = id == 60 ? 100 : id == 61 ? 65 : 24;\n        if (id == 60 || id == 61 || id == 62) {
             for (int i = 0; i < 18; i++) {
                 level().addParticle(ParticleTypes.PORTAL,
                         getX() + (random.nextDouble() - 0.5D) * 1.8D,
