@@ -31,5 +31,6 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<CitadelGuardianEntity>> FROST_GUARDIAN = ENTITY_TYPES.register("frost_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.72F,2.2F).clientTrackingRange(10).build("frost_guardian"));
     public static final RegistryObject<EntityType<CitadelGuardianEntity>> INFERNAL_GUARDIAN = ENTITY_TYPES.register("infernal_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.82F,2.25F).clientTrackingRange(10).fireImmune().build("infernal_guardian"));
     public static final RegistryObject<EntityType<CitadelGuardianEntity>> ASTRAL_SENTINEL = ENTITY_TYPES.register("astral_sentinel", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.78F,2.35F).clientTrackingRange(12).build("astral_sentinel"));
+    public static final RegistryObject<EntityType<DomainBossEntity>> ASTRAL_WARDEN = ENTITY_TYPES.register("astral_warden", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.45F,3.4F).clientTrackingRange(16).build("astral_warden"));
     private ModEntities() {}
 }
