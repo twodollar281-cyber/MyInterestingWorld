@@ -19,6 +19,10 @@ public final class ClientModEvents {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.ARCANE_WISP.get(), ArcaneWispRenderer::new);
         event.registerEntityRenderer(ModEntities.VOID_SORCERER.get(), VoidSorcererRenderer::new);
+        event.registerEntityRenderer(ModEntities.FALLEN_KING.get(), DomainBossRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROOT_MOTHER.get(), DomainBossRenderer::new);
+        event.registerEntityRenderer(ModEntities.FROST_TYRANT.get(), DomainBossRenderer::new);
+        event.registerEntityRenderer(ModEntities.INFERNAL_LORD.get(), DomainBossRenderer::new);
     }
     private ClientModEvents() {}
 }
