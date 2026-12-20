@@ -17,9 +17,14 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvent;
+import com.myinterestingworld.registry.ModSounds;
 
 public class VoidSorcererEntity extends Monster {
     public static int clientCinematicFrames = 0;
+    public static int clientIntroAnimationFrames = 0;
+    public static int clientCastAnimationFrames = 0;
+    public static int clientPhaseAnimationFrames = 0;
     private boolean introStarted = false;
     private int introTicks = 0;
     private int spellCooldown = 0;
@@ -52,7 +57,12 @@ public class VoidSorcererEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide) return;
+        if (level().isClientSide) {
+            if (clientIntroAnimationFrames > 0) clientIntroAnimationFrames--;
+            if (clientCastAnimationFrames > 0) clientCastAnimationFrames--;
+            if (clientPhaseAnimationFrames > 0) clientPhaseAnimationFrames--;
+            return;
+        }
 
         if (!introStarted) {
             Player nearby = level().getNearestPlayer(this, 14.0D);
@@ -62,6 +72,7 @@ public class VoidSorcererEntity extends Monster {
                 setTarget(null);
                 player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.1"), true);
                 level().broadcastEntityEvent(this, (byte) 60);
+                playSound(ModSounds.VOID_SORCERER_INTRO.get(), 1.8F, 0.72F);
             }
         }
 
@@ -89,10 +100,12 @@ public class VoidSorcererEntity extends Monster {
                         phase == 2 ? "dialogue.myinterestingworld.void_sorcerer.phase2"
                                    : "dialogue.myinterestingworld.void_sorcerer.phase3"), true);
                 level().broadcastEntityEvent(this, (byte) 61);
+                playSound(ModSounds.VOID_SORCERER_PHASE.get(), 1.7F, 0.78F);
             }
             if (spellCooldown == 0 && distanceToSqr(target) < 196.0D) {
                 spellCooldown = phase == 3 ? 55 : 85;
                 level().broadcastEntityEvent(this, (byte) 62);
+                playSound(ModSounds.VOID_SORCERER_CAST.get(), 1.4F, 0.9F);
                 target.hurt(damageSources().magic(), phase == 3 ? 9.0F : 6.0F);
                 target.addDeltaMovement(target.position().subtract(position()).normalize().scale(0.75D).add(0, 0.25D, 0));
                 target.hurtMarked = true;
@@ -106,7 +119,12 @@ public class VoidSorcererEntity extends Monster {
     @Override
     public void handleEntityEvent(byte id) {
         super.handleEntityEvent(id);
-        if (level().isClientSide) clientCinematicFrames = id == 60 ? 100 : id == 61 ? 65 : 24;
+        if (level().isClientSide) {
+            clientCinematicFrames = id == 60 ? 100 : id == 61 ? 65 : 24;
+            if (id == 60) clientIntroAnimationFrames = 100;
+            if (id == 61) clientPhaseAnimationFrames = 65;
+            if (id == 62) clientCastAnimationFrames = 28;
+        }
         if (id == 60 || id == 61 || id == 62) {
             for (int i = 0; i < 18; i++) {
                 level().addParticle(ParticleTypes.PORTAL,
@@ -116,6 +134,21 @@ public class VoidSorcererEntity extends Monster {
                         0.0D, 0.08D, 0.0D);
             }
         }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.VOID_SORCERER_AMBIENT.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return ModSounds.VOID_SORCERER_HURT.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.VOID_SORCERER_DEATH.get();
     }
 
     @Override

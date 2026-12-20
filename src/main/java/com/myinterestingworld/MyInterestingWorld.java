@@ -3,6 +3,7 @@ package com.myinterestingworld;
 import com.myinterestingworld.registry.ModBlocks;
 import com.myinterestingworld.registry.ModEntities;
 import com.myinterestingworld.registry.ModItems;
+import com.myinterestingworld.registry.ModSounds;
 import com.myinterestingworld.worldgen.MyWorldRegion;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -19,6 +20,7 @@ public final class MyInterestingWorld {
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITY_TYPES.register(bus);
+        ModSounds.SOUNDS.register(bus);
         bus.addListener(this::commonSetup);
     }
     private void commonSetup(final FMLCommonSetupEvent event) {

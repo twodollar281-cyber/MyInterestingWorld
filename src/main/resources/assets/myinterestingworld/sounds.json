@@ -1,0 +1,50 @@
+{
+  "void_sorcerer.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "void_sorcerer.intro": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.roar",
+        "type": "event"
+      }
+    ]
+  },
+  "void_sorcerer.cast": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.cast_spell",
+        "type": "event"
+      }
+    ]
+  },
+  "void_sorcerer.phase": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.growl",
+        "type": "event"
+      }
+    ]
+  },
+  "void_sorcerer.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "void_sorcerer.death": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.death",
+        "type": "event"
+      }
+    ]
+  }
+}

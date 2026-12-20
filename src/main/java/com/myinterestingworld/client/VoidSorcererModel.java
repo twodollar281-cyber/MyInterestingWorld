@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 public class VoidSorcererModel extends EntityModel<VoidSorcererEntity> {
     public static final ModelLayerLocation LAYER_LOCATION =
@@ -43,11 +44,49 @@ public class VoidSorcererModel extends EntityModel<VoidSorcererEntity> {
     @Override
     public void setupAnim(VoidSorcererEntity entity, float limbSwing, float limbSwingAmount,
                           float ageInTicks, float netHeadYaw, float headPitch) {
-        head.yRot = netHeadYaw * ((float)Math.PI / 180F);
-        head.xRot = headPitch * ((float)Math.PI / 180F);
-        leftArm.xRot = (float)Math.sin(ageInTicks * 0.08F) * 0.16F - 0.25F;
-        rightArm.xRot = (float)Math.cos(ageInTicks * 0.08F) * 0.16F - 0.25F;
-        body.y = (float)Math.sin(ageInTicks * 0.06F) * 0.35F;
+        head.yRot = netHeadYaw * (Mth.PI / 180F);
+        head.xRot = headPitch * (Mth.PI / 180F);
+
+        float idle = Mth.sin(ageInTicks * 0.08F) * 0.16F;
+        body.y = Mth.sin(ageInTicks * 0.06F) * 0.35F;
+        leftArm.xRot = idle - 0.25F;
+        rightArm.xRot = -idle - 0.25F;
+        leftArm.zRot = 0.08F;
+        rightArm.zRot = -0.08F;
+
+        int intro = VoidSorcererEntity.clientIntroAnimationFrames;
+        if (intro > 0) {
+            float progress = 1.0F - intro / 100.0F;
+            float raise = Mth.sin(progress * Mth.PI);
+            leftArm.xRot = -0.25F - 1.35F * raise;
+            rightArm.xRot = -0.25F - 1.35F * raise;
+            leftArm.zRot = 0.18F + 0.12F * raise;
+            rightArm.zRot = -0.18F - 0.12F * raise;
+            body.y = -0.25F * raise;
+        }
+
+        int cast = VoidSorcererEntity.clientCastAnimationFrames;
+        if (cast > 0) {
+            float progress = 1.0F - cast / 28.0F;
+            float pulse = Mth.sin(progress * Mth.PI);
+            rightArm.xRot = -2.1F + 0.35F * pulse;
+            rightArm.zRot = -0.22F;
+            leftArm.xRot = -0.75F * pulse;
+            body.yRot = 0.18F * pulse;
+        } else {
+            body.yRot = 0.0F;
+        }
+
+        int phase = VoidSorcererEntity.clientPhaseAnimationFrames;
+        if (phase > 0) {
+            float progress = 1.0F - phase / 65.0F;
+            float flare = Mth.sin(progress * Mth.PI);
+            leftArm.xRot = -1.2F * flare;
+            rightArm.xRot = -1.2F * flare;
+            leftArm.zRot = 0.95F * flare;
+            rightArm.zRot = -0.95F * flare;
+            body.y = -0.4F * flare;
+        }
     }
 
     @Override
