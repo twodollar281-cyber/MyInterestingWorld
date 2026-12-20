@@ -3,6 +3,7 @@ package com.myinterestingworld.registry;
 import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.item.SpellFocusItem;
 import com.myinterestingworld.item.BossRelicSwordItem;
+import com.myinterestingworld.item.QuestJournalItem;
 import com.myinterestingworld.magic.SpellType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
@@ -16,6 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class ModItems {
  public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MyInterestingWorld.MOD_ID);
+ public static final RegistryObject<Item> ADVENTURER_JOURNAL = ITEMS.register("adventurer_journal", () -> new QuestJournalItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
  public static final RegistryObject<Item> UMBRAL_GATE = ITEMS.register("umbral_gate", () -> new BlockItem(ModBlocks.UMBRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ASTRAL_GATE = ITEMS.register("astral_gate", () -> new BlockItem(ModBlocks.ASTRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> FIRE_FOCUS = spell("fire_focus", SpellType.FIRE, Rarity.UNCOMMON);

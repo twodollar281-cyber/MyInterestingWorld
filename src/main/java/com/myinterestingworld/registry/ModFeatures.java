@@ -1,18 +1,17 @@
 package com.myinterestingworld.registry;
-
 import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.worldgen.feature.UmbralRuinFeature;
 import com.myinterestingworld.worldgen.feature.AstralTempleFeature;
+import com.myinterestingworld.worldgen.feature.SettlerHamletFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-
 public final class ModFeatures {
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, MyInterestingWorld.MOD_ID);
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> UMBRAL_RUIN =
-            FEATURES.register("umbral_ruin", UmbralRuinFeature::new);
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> ASTRAL_TEMPLE = FEATURES.register("astral_temple", AstralTempleFeature::new);
-    private ModFeatures() {}
+ public static final DeferredRegister<Feature<?>> FEATURES=DeferredRegister.create(ForgeRegistries.FEATURES,MyInterestingWorld.MOD_ID);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> UMBRAL_RUIN=FEATURES.register("umbral_ruin",UmbralRuinFeature::new);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> ASTRAL_TEMPLE=FEATURES.register("astral_temple",AstralTempleFeature::new);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> SETTLER_HAMLET=FEATURES.register("settler_hamlet",SettlerHamletFeature::new);
+ private ModFeatures(){}
 }
