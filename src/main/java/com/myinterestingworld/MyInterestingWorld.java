@@ -1,6 +1,7 @@
 package com.myinterestingworld;
 
 import com.myinterestingworld.registry.ModBlocks;
+import com.myinterestingworld.registry.ModEntities;
 import com.myinterestingworld.registry.ModItems;
 import com.myinterestingworld.worldgen.MyWorldRegion;
 import net.minecraft.resources.ResourceLocation;
@@ -17,6 +18,7 @@ public final class MyInterestingWorld {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
+        ModEntities.ENTITY_TYPES.register(bus);
         bus.addListener(this::commonSetup);
     }
     private void commonSetup(final FMLCommonSetupEvent event) {
