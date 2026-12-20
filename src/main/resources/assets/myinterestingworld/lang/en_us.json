@@ -1,0 +1,13 @@
+{
+ "item.myinterestingworld.fire_focus":"Ember Focus",
+ "item.myinterestingworld.frost_focus":"Frost Focus",
+ "item.myinterestingworld.storm_focus":"Storm Focus",
+ "item.myinterestingworld.nature_focus":"Verdant Focus",
+ "item.myinterestingworld.shadow_focus":"Umbral Focus",
+ "item.myinterestingworld.arcane_crystal":"Arcane Crystal",
+ "block.myinterestingworld.glowing_crystal_ore":"Glowing Crystal Ore",
+ "block.myinterestingworld.arcane_crystal_block":"Arcane Crystal Block",
+ "biome.myinterestingworld.enchanted_grove":"Enchanted Grove",
+ "biome.myinterestingworld.crystal_highlands":"Crystal Highlands",
+ "biome.myinterestingworld.shadowed_marsh":"Shadowed Marsh"
+}
