@@ -72,5 +72,11 @@
   "dialogue.myinterestingworld.infernal_lord.intro.3": "I can hardly wait to hear you scream!",
   "dialogue.myinterestingworld.infernal_lord.intro.4": "COME! LET ME TURN YOU TO ASH!",
   "dialogue.myinterestingworld.infernal_lord.phase2": "HAHAHA! NOW THE FUN BEGINS!",
-  "dialogue.myinterestingworld.infernal_lord.phase3": "OPEN THE GATES OF HELL!"
+  "dialogue.myinterestingworld.infernal_lord.phase3": "OPEN THE GATES OF HELL!",
+  "block.myinterestingworld.umbral_gate": "Umbral Gate",
+  "item.myinterestingworld.umbral_gate": "Umbral Gate",
+  "message.myinterestingworld.umbral_gate.need_crystal": "The gate needs an Arcane Crystal to awaken.",
+  "message.myinterestingworld.umbral_gate.activated": "The Umbral Gate awakens. Step through to enter the Umbral Realm.",
+  "message.myinterestingworld.umbral_gate.dimension_missing": "The Umbral Realm is not available in this world.",
+  "message.myinterestingworld.umbral_gate.travel": "The shadows pull you between worlds..."
 }
