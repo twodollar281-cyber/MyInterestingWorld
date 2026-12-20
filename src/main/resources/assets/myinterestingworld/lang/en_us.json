@@ -79,5 +79,12 @@
   "message.myinterestingworld.umbral_gate.activated": "The Umbral Gate awakens. Step through to enter the Umbral Realm.",
   "message.myinterestingworld.umbral_gate.dimension_missing": "The Umbral Realm is not available in this world.",
   "message.myinterestingworld.umbral_gate.travel": "The shadows pull you between worlds...",
-  "biome.myinterestingworld.umbral_wastes": "Umbral Wastes"
+  "biome.myinterestingworld.umbral_wastes": "Umbral Wastes",
+  "block.myinterestingworld.astral_gate": "Astral Gate",
+  "item.myinterestingworld.astral_gate": "Astral Gate",
+  "biome.myinterestingworld.astral_gardens": "Astral Gardens",
+  "message.myinterestingworld.astral_gate.need_shard": "An Arcane Shard is required to awaken this gate.",
+  "message.myinterestingworld.astral_gate.activated": "The Astral Gate awakens.",
+  "message.myinterestingworld.astral_gate.dimension_missing": "The Astral Sanctuary is unavailable.",
+  "message.myinterestingworld.astral_gate.travel": "Crossing into the Astral Sanctuary..."
 }
