@@ -5,8 +5,8 @@ import json, os, pathlib, sys, urllib.request, urllib.error, subprocess
 API_KEY=os.environ.get("ELEVENLABS_API_KEY","").strip()
 DEFAULT=os.environ.get("ELEVENLABS_VOICE_ID","").strip()
 MODEL=os.environ.get("ELEVENLABS_MODEL_ID","eleven_multilingual_v2")
-if not API_KEY or not DEFAULT:
-    sys.exit("Missing ELEVENLABS_API_KEY or ELEVENLABS_VOICE_ID GitHub Secret. No files were generated.")
+if not API_KEY:
+    sys.exit("Missing ELEVENLABS_API_KEY GitHub Secret. No files were generated.")
 
 LINES={
 "fallen_king":{
@@ -35,6 +35,10 @@ LINES={
 "en_us":"OHHH! A visitor! You knocked on the gates of the inferno. Let us see if you can outrun my flames!",
 "ru_ru":"О-О-О! Гость пожаловал! Ты постучал в врата преисподней. Посмотрим, сумеешь ли ты убежать от моего пламени!"}
 }
+missing=[boss.upper() for boss in LINES if not os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() and not DEFAULT]
+if missing:
+    sys.exit("Missing voice ID secrets for: "+", ".join(missing)+". Add each boss-specific ID or set ELEVENLABS_VOICE_ID as a fallback.")
+
 OUT=pathlib.Path("src/main/resources/assets/myinterestingworld/sounds/bosses")
 for boss,locales in LINES.items():
     voice=os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() or DEFAULT
@@ -46,7 +50,15 @@ for boss,locales in LINES.items():
         try:
             with urllib.request.urlopen(req,timeout=120) as response: audio=response.read()
         except urllib.error.HTTPError as e:
-            print("ElevenLabs error",boss,locale,e.code,e.read().decode(errors="replace")[:500]); raise
+            detail=e.read().decode(errors="replace")[:1000]
+            if "creator tier or above" in detail or "free_users_not_allowed" in detail:
+                sys.exit("Voice access blocked for "+boss+" ("+locale+"): this ElevenLabs voice requires a paid Creator tier. Replace its Voice ID with a voice available on your current plan, or upgrade the ElevenLabs plan. No restriction is bypassed.")
+            if e.code == 401:
+                sys.exit("ElevenLabs rejected the API key (401). Check ELEVENLABS_API_KEY in GitHub Secrets.")
+            if e.code == 429:
+                sys.exit("ElevenLabs rate/credit limit reached (429). Check plan quota and retry later.")
+            print("ElevenLabs error",boss,locale,e.code,detail)
+            raise
         mp3=target.with_suffix(".mp3")
         mp3.write_bytes(audio)
         subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(mp3),"-c:a","libvorbis","-q:a","5",str(target)],check=True)
