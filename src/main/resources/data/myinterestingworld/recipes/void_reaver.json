@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" S ", " S ", " O "],
+  "key": {
+    "S": {"item": "myinterestingworld:shadow_moss"},
+    "O": {"item": "minecraft:obsidian"}
+  },
+  "result": {"item": "myinterestingworld:void_reaver", "count": 1}
+}
