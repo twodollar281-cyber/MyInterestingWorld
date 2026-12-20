@@ -1,0 +1,32 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0,
+  "effects": {
+    "sky_color": 10457087,
+    "water_color": 8179967,
+    "water_fog_color": 6502143,
+    "fog_color": 12312063,
+    "mood_sound": { "sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2 },
+    "music": { "sound": "minecraft:music.overworld.forest", "min_delay": 12000, "max_delay": 24000, "replace_current_music": false }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [], [], [], [], [], [],
+    ["myinterestingworld:astral_crystal_ore"],
+    [], [],
+    ["myinterestingworld:shadowed_marsh_tree"],
+    []
+  ]
+}
