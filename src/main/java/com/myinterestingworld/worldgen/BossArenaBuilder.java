@@ -32,7 +32,7 @@ public final class BossArenaBuilder{
   for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++)if(x*x+z*z<=25&&(x*x+z*z)%4==0)put(level,c.offset(x,0,z),floor);
   for(int y=0;y<4;y++)put(level,c.offset(0,y,0),y==3?accent:wall);put(level,c.offset(0,4,0),trim);
   boss.setCustomName(Component.translatable(name));boss.setCustomNameVisible(true);boss.playSound(SoundEvents.ENDER_DRAGON_GROWL,2,.6F);
-  for(int i=0;i<4;i++){double a=Math.PI*2*i/4;Mob m=guard.create(level).orElse(null);if(m!=null){m.moveTo(c.getX()+Math.cos(a)*9+.5,c.getY(),c.getZ()+Math.sin(a)*9+.5,(float)(a*180/Math.PI),0);m.setCustomName(Component.translatable("entity.myinterestingworld.citadel_guardian"));m.setPersistenceRequired();m.finalizeSpawn(level,level.getCurrentDifficultyAt(c),net.minecraft.world.entity.MobSpawnType.EVENT,null,null);level.addFreshEntity(m);}}
+  for(int i=0;i<4;i++){double a=Math.PI*2*i/4;Mob m=guard.create(level);if(m!=null){m.moveTo(c.getX()+Math.cos(a)*9+.5,c.getY(),c.getZ()+Math.sin(a)*9+.5,(float)(a*180/Math.PI),0);m.setCustomName(Component.translatable("entity.myinterestingworld.citadel_guardian"));m.setPersistenceRequired();m.finalizeSpawn(level,level.getCurrentDifficultyAt(c),net.minecraft.world.entity.MobSpawnType.EVENT,null,null);level.addFreshEntity(m);}}
  }
  private static void put(ServerLevel l,BlockPos p,BlockState s){if(!l.isOutsideBuildHeight(p)){BlockState old=l.getBlockState(p);if(old.isAir()||old.canBeReplaced())l.setBlock(p,s,Block.UPDATE_ALL);}}
 }
