@@ -34,5 +34,10 @@
   "dialogue.myinterestingworld.void_sorcerer.phase3": "ENOUGH! WITNESS THE TRUE VOID!",
   "dialogue.myinterestingworld.subtitle.language": "Dialogue subtitle language follows Minecraft's selected language.",
   "dialogue.myinterestingworld.voice.language": "Voice language can be selected separately when voice packs are available.",
-  "item.myinterestingworld.void_sorcerer_spawn_egg": "Void Sorcerer Spawn Egg"
+  "item.myinterestingworld.void_sorcerer_spawn_egg": "Void Sorcerer Spawn Egg",
+  "item.myinterestingworld.void_reaver": "Void Reaver",
+  "item.myinterestingworld.kingslayer": "Kingslayer",
+  "item.myinterestingworld.rootrend": "Rootrend",
+  "item.myinterestingworld.frostfall": "Frostfall",
+  "item.myinterestingworld.infernal_edge": "Infernal Edge"
 }
