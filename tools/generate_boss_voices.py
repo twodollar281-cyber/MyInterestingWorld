@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Generate localized boss dialogue clips with ElevenLabs; API keys are read only from env."""
+import json, os, pathlib, sys, urllib.request, urllib.error, subprocess
+
+API_KEY=os.environ.get("ELEVENLABS_API_KEY","").strip()
+DEFAULT=os.environ.get("ELEVENLABS_VOICE_ID","").strip()
+MODEL=os.environ.get("ELEVENLABS_MODEL_ID","eleven_multilingual_v2")
+if not API_KEY or not DEFAULT:
+    sys.exit("Missing ELEVENLABS_API_KEY or ELEVENLABS_VOICE_ID GitHub Secret. No files were generated.")
+
+LINES={
+"fallen_king":{
+"az_az":"Diz çök, kiçik qəhrəman. Bu torpaqların sahibi qarşındadır. Mənim tacım min döyüşün külündən hazırlanıb. İndi sənin növbəndir.",
+"tr_tr":"Diz çök, küçük kahraman. Bu toprakların sahibi karşında. Tacım bin savaşın külünden yapıldı. Şimdi sıra sende.",
+"en_us":"Kneel, little hero. The master of these lands stands before you. My crown was forged in the ashes of a thousand wars. Now it is your turn.",
+"ru_ru":"На колени, маленький герой. Перед тобой владыка этих земель. Моя корона выкована из пепла тысячи войн. Теперь твоя очередь."},
+"root_mother":{
+"az_az":"Şşş... meşə sənin addımlarını çoxdan eşidib. Köklər hər sirrini bilir. Buradan sağ çıxmaq istəyirsənsə, torpağı oyatma.",
+"tr_tr":"Şşş... orman adımlarını çoktan duydu. Kökler bütün sırlarını biliyor. Buradan sağ çıkmak istiyorsan toprağı uyandırma.",
+"en_us":"Shhh... the forest heard your footsteps long ago. The roots know every secret. If you wish to leave alive, do not wake the earth.",
+"ru_ru":"Тише... лес давно услышал твои шаги. Корни знают все твои тайны. Если хочешь уйти живым, не буди землю."},
+"frost_tyrant":{
+"az_az":"Nə cəsarət... səssizliyimi pozursan. Bu sarayda zaman belə donub. Sənin nəfəsin də indi buz olacaq.",
+"tr_tr":"Ne cüret... sessizliğimi bozdun. Bu sarayda zaman bile dondu. Şimdi nefesin de buza dönüşecek.",
+"en_us":"How dare you disturb my silence. Even time has frozen in this palace. Soon, your final breath will freeze too.",
+"ru_ru":"Как смеешь ты нарушать мою тишину. В этом дворце застыло даже время. Скоро замрёт и твой последний вдох."},
+"infernal_lord":{
+"az_az":"OOO! Qonaq gəlib! Cəhənnəmin qapısını döymüsən. Gəl görüm, alovumdan qaça biləcəksənmi!",
+"tr_tr":"OOO! Misafir gelmiş! Cehennemin kapısını çaldın. Bakalım alevlerimden kaçabilecek misin!",
+"en_us":"OHHH! A visitor! You knocked on the gates of the inferno. Let us see if you can outrun my flames!",
+"ru_ru":"О-О-О! Гость пожаловал! Ты постучал в врата преисподней. Посмотрим, сумеешь ли ты убежать от моего пламени!"}
+}
+OUT=pathlib.Path("src/main/resources/assets/myinterestingworld/sounds/bosses")
+for boss,locales in LINES.items():
+    voice=os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() or DEFAULT
+    for locale,text in locales.items():
+        target=OUT/boss/(locale+".ogg")
+        target.parent.mkdir(parents=True,exist_ok=True)
+        payload=json.dumps({"text":text,"model_id":MODEL,"voice_settings":{"stability":0.38,"similarity_boost":0.82,"style":0.55,"use_speaker_boost":True}}).encode()
+        req=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/"+voice+"?output_format=mp3_44100_128",data=payload,headers={"xi-api-key":API_KEY,"Content-Type":"application/json","Accept":"audio/mpeg"},method="POST")
+        try:
+            with urllib.request.urlopen(req,timeout=120) as response: audio=response.read()
+        except urllib.error.HTTPError as e:
+            print("ElevenLabs error",boss,locale,e.code,e.read().decode(errors="replace")[:500]); raise
+        mp3=target.with_suffix(".mp3")
+        mp3.write_bytes(audio)
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(mp3),"-c:a","libvorbis","-q:a","5",str(target)],check=True)
+        mp3.unlink()
+        print("Generated",target)
