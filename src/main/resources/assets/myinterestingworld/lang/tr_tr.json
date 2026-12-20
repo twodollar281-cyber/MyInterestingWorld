@@ -79,5 +79,12 @@
   "message.myinterestingworld.umbral_gate.activated": "Gölge Kapısı uyandı. İçinden geçerek Gölge Diyarı'na gir.",
   "message.myinterestingworld.umbral_gate.dimension_missing": "Gölge Diyarı bu dünyada kullanılamıyor.",
   "message.myinterestingworld.umbral_gate.travel": "Gölgeler seni dünyalar arasında çekiyor...",
-  "biome.myinterestingworld.umbral_wastes": "Gölge Çoraklığı"
+  "biome.myinterestingworld.umbral_wastes": "Gölge Çoraklığı",
+  "block.myinterestingworld.astral_gate": "Astral Kapısı",
+  "item.myinterestingworld.astral_gate": "Astral Kapısı",
+  "biome.myinterestingworld.astral_gardens": "Astral Bahçeler",
+  "message.myinterestingworld.astral_gate.need_shard": "Bu kapıyı uyandırmak için Kristal Parçası gerekiyor.",
+  "message.myinterestingworld.astral_gate.activated": "Astral Kapı uyandı.",
+  "message.myinterestingworld.astral_gate.dimension_missing": "Astral Sığınak kullanılamıyor.",
+  "message.myinterestingworld.astral_gate.travel": "Astral Sığınağa geçiliyor..."
 }
