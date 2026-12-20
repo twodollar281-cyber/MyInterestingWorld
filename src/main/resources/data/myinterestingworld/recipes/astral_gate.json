@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ASA", "SES", "ASA"],
+  "key": {
+    "A": { "item": "minecraft:amethyst_block" },
+    "S": { "item": "myinterestingworld:crystal_shard" },
+    "E": { "item": "minecraft:ender_eye" }
+  },
+  "result": { "item": "myinterestingworld:astral_gate", "count": 1 }
+}
