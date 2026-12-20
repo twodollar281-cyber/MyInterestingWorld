@@ -78,5 +78,6 @@
   "message.myinterestingworld.umbral_gate.need_crystal": "Portalı oyatmaq üçün Arkan Kristal lazımdır.",
   "message.myinterestingworld.umbral_gate.activated": "Kölgə Qapısı oyandı. İçindən keçərək Kölgə Aləminə daxil ol.",
   "message.myinterestingworld.umbral_gate.dimension_missing": "Kölgə Aləmi bu dünyada əlçatan deyil.",
-  "message.myinterestingworld.umbral_gate.travel": "Kölgələr səni dünyalar arasında aparır..."
+  "message.myinterestingworld.umbral_gate.travel": "Kölgələr səni dünyalar arasında aparır...",
+  "biome.myinterestingworld.umbral_wastes": "Kölgə Çölləri"
 }
