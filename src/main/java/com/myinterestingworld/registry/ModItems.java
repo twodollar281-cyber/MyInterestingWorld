@@ -7,6 +7,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -28,6 +29,8 @@ public final class ModItems {
  public static final RegistryObject<Item> ARCANE_CHESTPLATE = ITEMS.register("arcane_chestplate", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.CHESTPLATE, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_LEGGINGS = ITEMS.register("arcane_leggings", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.LEGGINGS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_BOOTS = ITEMS.register("arcane_boots", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.BOOTS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> ARCANE_WISP_SPAWN_EGG = ITEMS.register("arcane_wisp_spawn_egg",
+        () -> new SpawnEggItem(ModEntities.ARCANE_WISP, 0x353B83, 0x78E7FF, new Item.Properties()));
  private static RegistryObject<Item> spell(String id, SpellType type, Rarity rarity) { return ITEMS.register(id, () -> new SpellFocusItem(type, new Item.Properties().stacksTo(1).rarity(rarity))); }
  private ModItems() {}
 }
