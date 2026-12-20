@@ -24,7 +24,7 @@ public final class AstralTempleFeature extends Feature<NoneFeatureConfiguration>
    if(x*x+z*z<=150)put(level,p.offset(x,-1,z),Blocks.PURPUR_BLOCK);
    if((Math.abs(x)==12&&Math.abs(z)<=3)||(Math.abs(z)==12&&Math.abs(x)<=3))for(int y=0;y<5;y++)put(level,p.offset(x,y,z),Blocks.PURPUR_PILLAR);
   }
-  for(int x=-7;x<=7;x++)for(int z=-7;z<=7;z++)if(Math.abs(x)==7||Math.abs(z)==7)for(int y=0;y<7;y++)put(level,p.offset(x,y,z),y==6?Blocks.QUARTZ_BLOCK:Blocks.PURPUR_BRICKS);
+  for(int x=-7;x<=7;x++)for(int z=-7;z<=7;z++)if(Math.abs(x)==7||Math.abs(z)==7)for(int y=0;y<7;y++)put(level,p.offset(x,y,z),y==6?Blocks.QUARTZ_BLOCK:Blocks.PURPUR_BLOCK);
   for(int x:new int[]{-6,6})for(int z:new int[]{-6,6})for(int y=0;y<11;y++)put(level,p.offset(x,y,z),y%3==0?Blocks.END_ROD:Blocks.PURPUR_PILLAR);
   // Four floating-looking crystal pylons around the altar.
   for(int x:new int[]{-10,10})for(int z:new int[]{-10,10}){
