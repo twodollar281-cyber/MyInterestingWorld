@@ -86,5 +86,13 @@
   "message.myinterestingworld.astral_gate.need_shard": "Для пробуждения врат нужен кристальный осколок.",
   "message.myinterestingworld.astral_gate.activated": "Астральные врата пробуждены.",
   "message.myinterestingworld.astral_gate.dimension_missing": "Астральное убежище недоступно.",
-  "message.myinterestingworld.astral_gate.travel": "Переход в Астральное убежище..."
+  "message.myinterestingworld.astral_gate.travel": "Переход в Астральное убежище...",
+  "entity.myinterestingworld.astral_warden": "Астральный Страж",
+  "entity.myinterestingworld.astral_sentinel": "Астральный часовой",
+  "dialogue.myinterestingworld.astral_warden.intro.1": "Ты пересёк последнюю границу, маленькая звезда...",
+  "dialogue.myinterestingworld.astral_warden.intro.2": "Это святилище было запечатано ещё до того, как твой мир получил имя.",
+  "dialogue.myinterestingworld.astral_warden.intro.3": "Я — Страж Астрального Трона.",
+  "dialogue.myinterestingworld.astral_warden.intro.4": "ПРЕКЛОНИСЬ... ИЛИ БУДЕШЬ СТЁРТ!",
+  "dialogue.myinterestingworld.astral_warden.phase2": "Звёзды откликаются на мой зов!",
+  "dialogue.myinterestingworld.astral_warden.phase3": "ВОЗЗРИ НА ПАДЕНИЕ НЕБЕС!"
 }
