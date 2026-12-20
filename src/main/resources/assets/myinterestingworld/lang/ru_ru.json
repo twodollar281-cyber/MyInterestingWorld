@@ -34,5 +34,10 @@
   "dialogue.myinterestingworld.void_sorcerer.phase3": "ХВАТИТ! ВЗГЛЯНИ НА ИСТИННУЮ БЕЗДНУ!",
   "dialogue.myinterestingworld.subtitle.language": "Язык субтитров зависит от выбранного языка Minecraft.",
   "dialogue.myinterestingworld.voice.language": "Отдельный выбор языка озвучки появится после добавления голосовых пакетов.",
-  "item.myinterestingworld.void_sorcerer_spawn_egg": "Яйцо призыва Колдуна Бездны"
+  "item.myinterestingworld.void_sorcerer_spawn_egg": "Яйцо призыва Колдуна Бездны",
+  "item.myinterestingworld.void_reaver": "Рассекающий Пустоту",
+  "item.myinterestingworld.kingslayer": "Убийца Королей",
+  "item.myinterestingworld.rootrend": "Рубитель Корней",
+  "item.myinterestingworld.frostfall": "Ледяное Падение",
+  "item.myinterestingworld.infernal_edge": "Адская Кромка"
 }
