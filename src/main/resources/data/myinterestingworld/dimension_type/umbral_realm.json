@@ -2,10 +2,12 @@
   "ultrawarm": false,
   "natural": false,
   "coordinate_scale": 1.0,
+  "piglin_safe": false,
   "bed_works": false,
   "respawn_anchor_works": true,
   "has_skylight": false,
   "has_ceiling": true,
+  "has_raids": false,
   "ambient_light": 0.08,
   "fixed_time": 18000,
   "logical_height": 256,
@@ -15,10 +17,7 @@
   "effects": "minecraft:the_end",
   "monster_spawn_light_level": {
     "type": "minecraft:uniform",
-    "value": {
-      "min_inclusive": 0,
-      "max_inclusive": 7
-    }
+    "value": { "min_inclusive": 0, "max_inclusive": 7 }
   },
   "monster_spawn_block_light_limit": 0
 }

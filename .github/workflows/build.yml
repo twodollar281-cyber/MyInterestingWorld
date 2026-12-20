@@ -1,7 +1,7 @@
 name: Build My Interesting World
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "fix/**" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -24,6 +24,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
+      - name: Validate mod resources
+        run: python3 tools/validate_resources.py
       - name: Build
         run: gradle --no-daemon build
       - name: Upload JAR
