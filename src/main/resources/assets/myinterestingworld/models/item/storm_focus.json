@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:block/lightning_rod"}}
+{"parent":"minecraft:item/generated","textures":{"layer0":"myinterestingworld:item/storm_focus"}}
