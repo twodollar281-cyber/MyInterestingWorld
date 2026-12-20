@@ -3,6 +3,7 @@ package com.myinterestingworld.registry;
 import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.entity.ArcaneWispEntity;
 import com.myinterestingworld.entity.VoidSorcererEntity;
+import com.myinterestingworld.entity.DomainBossEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -20,5 +21,9 @@ public final class ModEntities {
             ENTITY_TYPES.register("void_sorcerer", () -> EntityType.Builder
                     .of(VoidSorcererEntity::new, MobCategory.MONSTER)
                     .sized(1.1F, 2.8F).clientTrackingRange(12).fireImmune().build("void_sorcerer"));
+    public static final RegistryObject<EntityType<DomainBossEntity>> FALLEN_KING = ENTITY_TYPES.register("fallen_king", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(.9F,2.9F).clientTrackingRange(12).fireImmune().build("fallen_king"));
+    public static final RegistryObject<EntityType<DomainBossEntity>> ROOT_MOTHER = ENTITY_TYPES.register("root_mother", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.5F,3.2F).clientTrackingRange(12).build("root_mother"));
+    public static final RegistryObject<EntityType<DomainBossEntity>> FROST_TYRANT = ENTITY_TYPES.register("frost_tyrant", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.1F,3.0F).clientTrackingRange(12).build("frost_tyrant"));
+    public static final RegistryObject<EntityType<DomainBossEntity>> INFERNAL_LORD = ENTITY_TYPES.register("infernal_lord", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.3F,3.1F).clientTrackingRange(12).fireImmune().build("infernal_lord"));
     private ModEntities() {}
 }
