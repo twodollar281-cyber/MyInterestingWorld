@@ -25,20 +25,7 @@
     }
   },
   "spawners": {
-    "monster": [
-      {
-        "type": "myinterestingworld:arcane_wisp",
-        "weight": 18,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "myinterestingworld:king_guardian",
-        "weight": 5,
-        "minCount": 1,
-        "maxCount": 2
-      }
-    ],
+    "monster": [],
     "creature": [],
     "ambient": [],
     "axolotls": [],
