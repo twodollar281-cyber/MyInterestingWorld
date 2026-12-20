@@ -1,0 +1,38 @@
+name: Generate ElevenLabs boss voices
+on:
+  workflow_dispatch:
+    inputs:
+      regenerate:
+        description: Regenerate all boss voice clips
+        required: false
+        default: "true"
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audio converter
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate multilingual voice assets
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_FALLEN_KING_VOICE_ID: ${{ secrets.ELEVENLABS_FALLEN_KING_VOICE_ID }}
+          ELEVENLABS_ROOT_MOTHER_VOICE_ID: ${{ secrets.ELEVENLABS_ROOT_MOTHER_VOICE_ID }}
+          ELEVENLABS_FROST_TYRANT_VOICE_ID: ${{ secrets.ELEVENLABS_FROST_TYRANT_VOICE_ID }}
+          ELEVENLABS_INFERNAL_LORD_VOICE_ID: ${{ secrets.ELEVENLABS_INFERNAL_LORD_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+        run: python tools/generate_boss_voices.py
+      - name: Commit generated OGG files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main/resources/assets/myinterestingworld/sounds
+          if git diff --cached --quiet; then echo "No new voice assets"; exit 0; fi
+          git commit -m "Add generated multilingual boss voice assets"
+          git push
