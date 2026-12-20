@@ -48,6 +48,11 @@ public final class BossArenaBuilder {
   // Corridors connect every room to the throne hall.
   corridor(level,c,wall,trim,-13,-8,0,0);corridor(level,c,wall,trim,8,13,0,0);corridor(level,c,wall,trim,0,0,8,19);corridor(level,c,wall,trim,0,0,-8,-35);
   doorway(level,c.offset(-8,0,0),true);doorway(level,c.offset(8,0,0),true);doorway(level,c.offset(0,0,8),false);doorway(level,c.offset(-13,0,0),true);doorway(level,c.offset(13,0,0),true);doorway(level,c.offset(0,0,19),false);doorway(level,c.offset(0,0,-35),false);
+  // Give each lair a recognizable skyline and a more substantial approach.
+  buildCornerTowers(level,c,wall,trim,accent);
+  buildThroneRoof(level,c,wall,trim,accent);
+  buildApproach(level,c,floor,trim,accent);
+  buildDomainLandmarks(level,c,boss);
   // Room identity: each boss receives a different interior language and usable fixtures.
   decorateDomain(level,c,wall,trim,floor,accent,boss);
   // Armory racks and ritual altar props.
@@ -125,6 +130,104 @@ public final class BossArenaBuilder {
   put(l,c.offset(0,1,29),Blocks.CHEST.defaultBlockState());
   put(l,c.offset(-2,1,29),Blocks.BARREL.defaultBlockState());put(l,c.offset(2,1,29),Blocks.BARREL.defaultBlockState());
  }
+
+ private static void buildCornerTowers(ServerLevel l,BlockPos c,BlockState wall,BlockState trim,BlockState accent){
+  for(int x:new int[]{-35,35})for(int z:new int[]{-35,35}){
+   for(int y=0;y<=15;y++)for(int dx=-3;dx<=3;dx++)for(int dz=-3;dz<=3;dz++){
+    int edge=Math.max(Math.abs(dx),Math.abs(dz));
+    if(edge==3)put(l,c.offset(x+dx,y,z+dz),y%4==0?trim:wall);
+    else if(y==12&&edge<=2)put(l,c.offset(x+dx,y,z+dz),accent);
+   }
+   for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++){
+    if(Math.max(Math.abs(dx),Math.abs(dz))==4){
+     put(l,c.offset(x+dx,16,z+dz),trim);
+     put(l,c.offset(x+dx,17,z+dz),accent);
+    }
+   }
+   for(int y=1;y<=8;y+=3){
+    put(l,c.offset(x,y,z-3),Blocks.GLASS_PANE.defaultBlockState());
+    put(l,c.offset(x,y,z+3),Blocks.GLASS_PANE.defaultBlockState());
+   }
+   put(l,c.offset(x,14,z),Blocks.LANTERN.defaultBlockState());
+  }
+ }
+ private static void buildThroneRoof(ServerLevel l,BlockPos c,BlockState wall,BlockState trim,BlockState accent){
+  for(int layer=0;layer<5;layer++){
+   int r=8-layer;
+   for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++){
+    if(Math.abs(x)==r||Math.abs(z)==r)put(l,c.offset(x,10+layer,z),layer==4?accent:trim);
+   }
+  }
+  for(int y=9;y<=14;y++)put(l,c.offset(0,y,0),y%2==0?accent:wall);
+  put(l,c.offset(0,15,0),Blocks.LANTERN.defaultBlockState());
+ }
+ private static void buildApproach(ServerLevel l,BlockPos c,BlockState floor,BlockState trim,BlockState accent){
+  for(int z=-48;z<=-36;z++)for(int x=-4;x<=4;x++){
+   put(l,c.offset(x,0,z),Math.abs(x)==4?trim:floor);
+   if(Math.abs(x)==4)for(int y=1;y<=3;y++)put(l,c.offset(x,y,z),trim);
+  }
+  for(int x:new int[]{-3,3})for(int z=-46;z<=-38;z+=4){
+   put(l,c.offset(x,1,z),accent);
+   put(l,c.offset(x,2,z),Blocks.LANTERN.defaultBlockState());
+  }
+  for(int x=-2;x<=2;x++)put(l,c.offset(x,0,-36),trim);
+ }
+ private static void buildDomainLandmarks(ServerLevel l,BlockPos c,Entity boss){
+  boolean root=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.ROOT_MOTHER;
+  boolean frost=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.FROST_TYRANT;
+  boolean infernal=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.INFERNAL_LORD;
+  boolean astral=boss instanceof DomainBossEntity d&&d.kind()==DomainBossEntity.Kind.ASTRAL_WARDEN;
+  boolean voidBoss=boss instanceof VoidSorcererEntity;
+  if(root){
+   for(int x:new int[]{-18,-9,9,18})for(int z:new int[]{-18,18}){
+    for(int y=1;y<=9;y++)put(l,c.offset(x,y,z),y%3==0?Blocks.MOSSY_STONE_BRICKS.defaultBlockState():Blocks.OAK_LOG.defaultBlockState());
+    put(l,c.offset(x,10,z),Blocks.OAK_LEAVES.defaultBlockState());
+    put(l,c.offset(x,11,z),Blocks.FLOWERING_AZALEA.defaultBlockState());
+   }
+   for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)if(Math.abs(x)==3||Math.abs(z)==3)put(l,c.offset(x,1,z),Blocks.MOSS_BLOCK.defaultBlockState());
+   put(l,c.offset(0,2,0),Blocks.BEEHIVE.defaultBlockState());
+   put(l,c.offset(0,3,0),Blocks.FLOWERING_AZALEA.defaultBlockState());
+  }else if(frost){
+   for(int x:new int[]{-18,-9,9,18})for(int z:new int[]{-18,18}){
+    for(int y=1;y<=10;y++)put(l,c.offset(x,y,z),y%3==0?Blocks.BLUE_ICE.defaultBlockState():Blocks.PACKED_ICE.defaultBlockState());
+    put(l,c.offset(x,11,z),Blocks.SNOW_BLOCK.defaultBlockState());
+    put(l,c.offset(x,12,z),Blocks.PACKED_ICE.defaultBlockState());
+   }
+   for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)if(Math.abs(x)==4||Math.abs(z)==4)put(l,c.offset(x,1,z),Blocks.BLUE_ICE.defaultBlockState());
+   put(l,c.offset(0,2,0),Blocks.PACKED_ICE.defaultBlockState());
+   put(l,c.offset(0,3,0),Blocks.SEA_LANTERN.defaultBlockState());
+  }else if(infernal){
+   for(int x:new int[]{-18,-9,9,18})for(int z:new int[]{-18,18}){
+    for(int y=1;y<=11;y++)put(l,c.offset(x,y,z),y%3==0?Blocks.RED_NETHER_BRICKS.defaultBlockState():Blocks.NETHER_BRICKS.defaultBlockState());
+    put(l,c.offset(x,12,z),Blocks.MAGMA_BLOCK.defaultBlockState());
+    put(l,c.offset(x,13,z),Blocks.SOUL_LANTERN.defaultBlockState());
+   }
+   for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)if(Math.abs(x)==4||Math.abs(z)==4)put(l,c.offset(x,1,z),Blocks.BLACKSTONE.defaultBlockState());
+   put(l,c.offset(0,1,0),Blocks.MAGMA_BLOCK.defaultBlockState());
+   put(l,c.offset(0,2,0),Blocks.CHAIN.defaultBlockState());
+  }else if(astral){
+   for(int x:new int[]{-18,-9,9,18})for(int z:new int[]{-18,18}){
+    for(int y=1;y<=12;y++)put(l,c.offset(x,y,z),y%3==0?Blocks.QUARTZ_BLOCK.defaultBlockState():Blocks.PURPUR_BLOCK.defaultBlockState());
+    put(l,c.offset(x,13,z),Blocks.AMETHYST_BLOCK.defaultBlockState());
+   }
+   for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)if(Math.abs(x)==4||Math.abs(z)==4)put(l,c.offset(x,1,z),Blocks.PURPUR_PILLAR.defaultBlockState());
+   put(l,c.offset(0,2,0),Blocks.BEACON.defaultBlockState());
+  }else if(voidBoss){
+   for(int x:new int[]{-18,-9,9,18})for(int z:new int[]{-18,18}){
+    for(int y=1;y<=12;y++)put(l,c.offset(x,y,z),y%3==0?Blocks.CRYING_OBSIDIAN.defaultBlockState():Blocks.OBSIDIAN.defaultBlockState());
+    put(l,c.offset(x,13,z),Blocks.SCULK.defaultBlockState());
+   }
+   for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)if(Math.abs(x)==4||Math.abs(z)==4)put(l,c.offset(x,1,z),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+   put(l,c.offset(0,2,0),Blocks.ENCHANTING_TABLE.defaultBlockState());
+  }else{
+   for(int x:new int[]{-18,-9,9,18})for(int z:new int[]{-18,18}){
+    for(int y=1;y<=10;y++)put(l,c.offset(x,y,z),y%3==0?Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState():Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+    put(l,c.offset(x,11,z),Blocks.GILDED_BLACKSTONE.defaultBlockState());
+   }
+   put(l,c.offset(0,1,0),Blocks.GOLD_BLOCK.defaultBlockState());
+  }
+ }
+
  private static void buildInteractiveGate(ServerLevel l,BlockPos c){
   put(l,c.offset(-8,1,2),Blocks.LEVER.defaultBlockState());
   put(l,c.offset(-9,1,2),Blocks.REDSTONE_WIRE.defaultBlockState());
