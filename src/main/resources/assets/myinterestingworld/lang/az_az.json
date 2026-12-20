@@ -34,5 +34,10 @@
   "dialogue.myinterestingworld.void_sorcerer.phase3": "BƏSİNDİR! ƏSL BOŞLUĞUN GÜCÜNÜ GÖR!",
   "dialogue.myinterestingworld.subtitle.language": "Dialoq altyazılarının dili Minecraft-da seçdiyin dilə uyğun olacaq.",
   "dialogue.myinterestingworld.voice.language": "Səs dili uyğun səs paketləri əlavə ediləndə ayrıca seçilə biləcək.",
-  "item.myinterestingworld.void_sorcerer_spawn_egg": "Boşluq Sehrbazının Çağırma Yumurtası"
+  "item.myinterestingworld.void_sorcerer_spawn_egg": "Boşluq Sehrbazının Çağırma Yumurtası",
+  "item.myinterestingworld.void_reaver": "Boşluq Parçalayan",
+  "item.myinterestingworld.kingslayer": "Kralkəsən",
+  "item.myinterestingworld.rootrend": "Kök Parçalayan",
+  "item.myinterestingworld.frostfall": "Şaxta Düşümü",
+  "item.myinterestingworld.infernal_edge": "Cəhənnəm Kənarı"
 }
