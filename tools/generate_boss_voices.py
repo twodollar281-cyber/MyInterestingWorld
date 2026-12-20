@@ -29,6 +29,11 @@ LINES={
 "tr_tr":"Demek geldin. Hiçliğime girmeye cesaret ettin, öyle mi? Bu dünya senin için çoktan bitti.",
 "en_us":"So, you have come. You dare enter my void? Your world ended long before you reached me.",
 "ru_ru":"Значит, ты пришёл. Осмелился войти в мою пустоту? Твой мир закончился задолго до нашей встречи."},
+"astral_warden":{
+"az_az":"Səma qapıları açıldı... Sən ulduzların hökmünə qarşı çıxmağa cəsarət etdin. İndi işığın da, kölgən də mənim hökmümdədir.",
+"tr_tr":"Göğün kapıları açıldı... Yıldızların hükmüne karşı gelmeye cüret ettin. Artık ışığın da gölgen de benim hükmüm altında.",
+"en_us":"The gates of the heavens are open... You dared defy the will of the stars. Now both your light and your shadow are mine to command.",
+"ru_ru":"Небесные врата открыты... Ты осмелился бросить вызов воле звёзд. Теперь и свет, и тень подвластны мне."},
 "infernal_lord":{
 "az_az":"OOO! Qonaq gəlib! Cəhənnəmin qapısını döymüsən. Gəl görüm, alovumdan qaça biləcəksənmi!",
 "tr_tr":"OOO! Misafir gelmiş! Cehennemin kapısını çaldın. Bakalım alevlerimden kaçabilecek misin!",
@@ -70,7 +75,7 @@ for boss,locales in LINES.items():
             elif paid_voice:
                 sys.exit("Voice access blocked for "+boss+" ("+locale+"), and no usable fallback voice is configured.")
             elif e.code == 401:
-                sys.exit("ElevenLabs rejected the API key (401). Check ELEVENLABS_API_KEY in GitHub Secrets.")
+                sys.exit("ElevenLabs rejected the API key (HTTP 401). Safe provider response (no key is printed): "+detail+". Check that the key is active, has Text to Speech access, has no IP allowlist blocking GitHub Actions, and that the full key was pasted into this repository's Actions secret ELEVENLABS_API_KEY.")
             elif e.code == 429:
                 sys.exit("ElevenLabs rate/credit limit reached (429). Check plan quota and retry later.")
             else:
