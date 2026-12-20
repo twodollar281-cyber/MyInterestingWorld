@@ -1,7 +1,7 @@
 package com.myinterestingworld.client;
 
 import com.myinterestingworld.entity.DomainBossEntity;
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -10,10 +10,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /** Four unmistakably different boss silhouettes built from custom 3D geometry. */
-public class DomainBossModel extends EntityModel<DomainBossEntity> {
+public class DomainBossModel extends HierarchicalModel<DomainBossEntity> {
  public static final ModelLayerLocation LAYER_LOCATION=new ModelLayerLocation(new ResourceLocation("myinterestingworld","domain_boss"),"main");
- private final ModelPart body,head,rightArm,leftArm,rightLeg,leftLeg,crown,rootAntlers,iceCrown,demonHorns,demonWings,mantle;
- public DomainBossModel(ModelPart root){body=root.getChild("body");head=root.getChild("head");rightArm=root.getChild("right_arm");leftArm=root.getChild("left_arm");rightLeg=root.getChild("right_leg");leftLeg=root.getChild("left_leg");crown=head.getChild("crown");rootAntlers=head.getChild("root_antlers");iceCrown=head.getChild("ice_crown");demonHorns=head.getChild("demon_horns");demonWings=body.getChild("demon_wings");mantle=body.getChild("mantle");}
+ private final ModelPart root,body,head,rightArm,leftArm,rightLeg,leftLeg,crown,rootAntlers,iceCrown,demonHorns,demonWings,mantle;
+ public DomainBossModel(ModelPart root){this.root=root;body=root.getChild("body");head=root.getChild("head");rightArm=root.getChild("right_arm");leftArm=root.getChild("left_arm");rightLeg=root.getChild("right_leg");leftLeg=root.getChild("left_leg");crown=head.getChild("crown");rootAntlers=head.getChild("root_antlers");iceCrown=head.getChild("ice_crown");demonHorns=head.getChild("demon_horns");demonWings=body.getChild("demon_wings");mantle=body.getChild("mantle");}
  public static LayerDefinition createBodyLayer(){
   MeshDefinition mesh=new MeshDefinition();PartDefinition r=mesh.getRoot();
   PartDefinition b=r.addOrReplaceChild("body",CubeListBuilder.create().texOffs(16,16).addBox(-6,-7,-3,12,15,6).texOffs(0,38).addBox(-7,-6,-3.5F,14,10,7),PartPose.offset(0,5,0));
@@ -30,7 +30,7 @@ public class DomainBossModel extends EntityModel<DomainBossEntity> {
   b.addOrReplaceChild("demon_wings",CubeListBuilder.create().texOffs(32,52).addBox(-13,-5,1,7,12,2).addBox(6,-5,1,7,12,2).addBox(-15,-8,1,3,5,2).addBox(12,-8,1,3,5,2),PartPose.ZERO);
   return LayerDefinition.create(mesh,64,64);
  }
- @Override public void setupAnim(DomainBossEntity e,float swing,float amount,float age,float yaw,float pitch){
+ @Override public ModelPart root(){return root;}\n @Override public void setupAnim(DomainBossEntity e,float swing,float amount,float age,float yaw,float pitch){
   head.yRot=yaw*Mth.DEG_TO_RAD;head.xRot=pitch*Mth.DEG_TO_RAD;rightLeg.xRot=Mth.cos(swing*.65F)*1.15F*amount;leftLeg.xRot=Mth.cos(swing*.65F+(float)Math.PI)*1.15F*amount;
   body.yRot=Mth.sin(age*.055F)*.035F;rightArm.xRot=Mth.sin(age*.075F)*.09F;leftArm.xRot=-Mth.sin(age*.075F)*.09F;
   if(e.getTarget()!=null){rightArm.xRot-=.28F;leftArm.xRot-=.28F;}
