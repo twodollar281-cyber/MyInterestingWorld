@@ -6,6 +6,11 @@ on:
         description: Regenerate all boss voice clips
         required: false
         default: "true"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "src/main/resources/assets/myinterestingworld/sounds/**"
 permissions:
   contents: write
 jobs:
@@ -26,7 +31,8 @@ jobs:
           ELEVENLABS_ROOT_MOTHER_VOICE_ID: ${{ secrets.ELEVENLABS_ROOT_MOTHER_VOICE_ID }}
           ELEVENLABS_FROST_TYRANT_VOICE_ID: ${{ secrets.ELEVENLABS_FROST_TYRANT_VOICE_ID }}
           ELEVENLABS_INFERNAL_LORD_VOICE_ID: ${{ secrets.ELEVENLABS_INFERNAL_LORD_VOICE_ID }}
-          ELEVENLABS_VOID_SORCERER_VOICE_ID: ${{ secrets.ELEVENLABS_VOID_SORCERER_VOICE_ID }}\n          ELEVENLABS_ASTRAL_WARDEN_VOICE_ID: ${{ secrets.ELEVENLABS_ASTRAL_WARDEN_VOICE_ID }}
+          ELEVENLABS_VOID_SORCERER_VOICE_ID: ${{ secrets.ELEVENLABS_VOID_SORCERER_VOICE_ID }}
+          ELEVENLABS_ASTRAL_WARDEN_VOICE_ID: ${{ secrets.ELEVENLABS_ASTRAL_WARDEN_VOICE_ID }}
           ELEVENLABS_MODEL_ID: eleven_multilingual_v2
         run: python tools/generate_boss_voices.py
       - name: Commit generated OGG files
