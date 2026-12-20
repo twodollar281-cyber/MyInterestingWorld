@@ -24,6 +24,7 @@ public final class BossArenaBuilder {
    case ROOT_MOTHER->{wall=Blocks.MOSSY_STONE_BRICKS.defaultBlockState();trim=Blocks.MOSS_BLOCK.defaultBlockState();floor=Blocks.MOSSY_COBBLESTONE.defaultBlockState();accent=Blocks.OAK_LOG.defaultBlockState();guard=ModEntities.ROOT_GUARDIAN.get();name="entity.myinterestingworld.root_mother";}
    case FROST_TYRANT->{wall=Blocks.PACKED_ICE.defaultBlockState();trim=Blocks.BLUE_ICE.defaultBlockState();floor=Blocks.SNOW_BLOCK.defaultBlockState();accent=Blocks.PACKED_ICE.defaultBlockState();guard=ModEntities.FROST_GUARDIAN.get();name="entity.myinterestingworld.frost_tyrant";}
    case INFERNAL_LORD->{wall=Blocks.NETHER_BRICKS.defaultBlockState();trim=Blocks.RED_NETHER_BRICKS.defaultBlockState();floor=Blocks.BLACKSTONE.defaultBlockState();accent=Blocks.MAGMA_BLOCK.defaultBlockState();guard=ModEntities.INFERNAL_GUARDIAN.get();name="entity.myinterestingworld.infernal_lord";}
+   case ASTRAL_WARDEN->{wall=Blocks.PURPUR_BRICKS.defaultBlockState();trim=Blocks.QUARTZ_BLOCK.defaultBlockState();floor=Blocks.PURPUR_BLOCK.defaultBlockState();accent=Blocks.AMETHYST_BLOCK.defaultBlockState();guard=ModEntities.ASTRAL_SENTINEL.get();name="entity.myinterestingworld.astral_warden";}
    default->{}
   }
   if(boss instanceof VoidSorcererEntity){wall=Blocks.OBSIDIAN.defaultBlockState();trim=Blocks.CRYING_OBSIDIAN.defaultBlockState();floor=Blocks.DEEPSLATE_BRICKS.defaultBlockState();accent=Blocks.SCULK.defaultBlockState();guard=ModEntities.KING_GUARDIAN.get();name="entity.myinterestingworld.void_sorcerer";}
