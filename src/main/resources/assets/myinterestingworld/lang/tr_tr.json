@@ -86,5 +86,13 @@
   "message.myinterestingworld.astral_gate.need_shard": "Bu kapıyı uyandırmak için Kristal Parçası gerekiyor.",
   "message.myinterestingworld.astral_gate.activated": "Astral Kapı uyandı.",
   "message.myinterestingworld.astral_gate.dimension_missing": "Astral Sığınak kullanılamıyor.",
-  "message.myinterestingworld.astral_gate.travel": "Astral Sığınağa geçiliyor..."
+  "message.myinterestingworld.astral_gate.travel": "Astral Sığınağa geçiliyor...",
+  "entity.myinterestingworld.astral_warden": "Astral Muhafız",
+  "entity.myinterestingworld.astral_sentinel": "Astral Nöbetçi",
+  "dialogue.myinterestingworld.astral_warden.intro.1": "Son sınırı geçtin, küçük yıldız...",
+  "dialogue.myinterestingworld.astral_warden.intro.2": "Bu kutsal alan senin dünyana bir isim verilmeden önce mühürlendi.",
+  "dialogue.myinterestingworld.astral_warden.intro.3": "Ben Astral Taht'ın Muhafızıyım.",
+  "dialogue.myinterestingworld.astral_warden.intro.4": "DİZ ÇÖK... YOKSA SİLİNECEKSİN!",
+  "dialogue.myinterestingworld.astral_warden.phase2": "Yıldızlar çağrıma cevap veriyor!",
+  "dialogue.myinterestingworld.astral_warden.phase3": "GÖKLERİN ÇÖKÜŞÜNE TANIK OL!"
 }
