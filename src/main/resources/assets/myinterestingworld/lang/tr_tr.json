@@ -34,5 +34,10 @@
   "dialogue.myinterestingworld.void_sorcerer.phase3": "YETER! GERÇEK HİÇLİĞİ GÖR!",
   "dialogue.myinterestingworld.subtitle.language": "Diyalog altyazıları Minecraft'ta seçtiğin dili kullanır.",
   "dialogue.myinterestingworld.voice.language": "Ses dili, ses paketleri eklendiğinde ayrıca seçilebilir.",
-  "item.myinterestingworld.void_sorcerer_spawn_egg": "Hiçlik Büyücüsü Çağırma Yumurtası"
+  "item.myinterestingworld.void_sorcerer_spawn_egg": "Hiçlik Büyücüsü Çağırma Yumurtası",
+  "item.myinterestingworld.void_reaver": "Hiçlik Yarıcısı",
+  "item.myinterestingworld.kingslayer": "Kral Katili",
+  "item.myinterestingworld.rootrend": "Kök Yarıcı",
+  "item.myinterestingworld.frostfall": "Ayaz Düşüşü",
+  "item.myinterestingworld.infernal_edge": "Cehennem Kenarı"
 }
