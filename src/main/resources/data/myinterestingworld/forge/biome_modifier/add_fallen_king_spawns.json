@@ -1,6 +1,6 @@
 {
   "type": "forge:add_spawns",
-  "biomes": "myinterestingworld:shadowed_marsh",
+  "biomes": "minecraft:dark_forest",
   "spawners": [
     {
       "type": "myinterestingworld:fallen_king",
