@@ -79,5 +79,12 @@
   "message.myinterestingworld.umbral_gate.activated": "Врата Сумрака пробудились. Пройди сквозь них, чтобы попасть в Сумрачный мир.",
   "message.myinterestingworld.umbral_gate.dimension_missing": "Сумрачный мир недоступен в этом мире.",
   "message.myinterestingworld.umbral_gate.travel": "Тени переносят тебя между мирами...",
-  "biome.myinterestingworld.umbral_wastes": "Сумрачные пустоши"
+  "biome.myinterestingworld.umbral_wastes": "Сумрачные пустоши",
+  "block.myinterestingworld.astral_gate": "Астральные врата",
+  "item.myinterestingworld.astral_gate": "Астральные врата",
+  "biome.myinterestingworld.astral_gardens": "Астральные сады",
+  "message.myinterestingworld.astral_gate.need_shard": "Для пробуждения врат нужен кристальный осколок.",
+  "message.myinterestingworld.astral_gate.activated": "Астральные врата пробуждены.",
+  "message.myinterestingworld.astral_gate.dimension_missing": "Астральное убежище недоступно.",
+  "message.myinterestingworld.astral_gate.travel": "Переход в Астральное убежище..."
 }
