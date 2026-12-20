@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "myinterestingworld:block/umbral_gate"
+    },
+    "lit=true": {
+      "model": "myinterestingworld:block/umbral_gate_active"
+    }
+  }
+}
