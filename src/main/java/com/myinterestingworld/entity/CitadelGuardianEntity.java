@@ -30,7 +30,7 @@ public class CitadelGuardianEntity extends Monster {
   case INFERNAL->{p.setSecondsOnFire(3);p.hurt(damageSources().magic(),3);}
   case ASTRAL->{p.addEffect(new MobEffectInstance(MobEffects.LEVITATION,35));p.addEffect(new MobEffectInstance(MobEffects.GLOWING,100));p.hurt(damageSources().magic(),5);}
  }}}
- @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){return switch(kind()){case ROOT->SoundEvents.VINDICATOR_AMBIENT;case FROST->SoundEvents.STRAY_AMBIENT;case INFERNAL->SoundEvents.PIGLIN_BRUTE_AMBIENT;case ASTRAL->SoundEvents.ALLAY_AMBIENT;default->SoundEvents.WITHER_SKELETON_AMBIENT;};}
+ @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){return switch(kind()){case ROOT->SoundEvents.VINDICATOR_AMBIENT;case FROST->SoundEvents.STRAY_AMBIENT;case INFERNAL->SoundEvents.PIGLIN_BRUTE_AMBIENT;case ASTRAL->SoundEvents.ENDERMAN_AMBIENT;default->SoundEvents.WITHER_SKELETON_AMBIENT;};}
  @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource s){return SoundEvents.IRON_GOLEM_HURT;}
  @Override protected net.minecraft.sounds.SoundEvent getDeathSound(){return SoundEvents.IRON_GOLEM_DEATH;}
 }
