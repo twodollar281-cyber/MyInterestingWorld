@@ -40,8 +40,12 @@ if missing:
     sys.exit("Missing voice ID secrets for: "+", ".join(missing)+". Add each boss-specific ID or set ELEVENLABS_VOICE_ID as a fallback.")
 
 OUT=pathlib.Path("src/main/resources/assets/myinterestingworld/sounds/bosses")
+# Frost Tyrant's Daniel voice has already passed this account's API test.
+# Reuse it only when another selected voice is blocked by the Free-plan API restriction.
+FREE_FALLBACK=os.environ.get("ELEVENLABS_FROST_TYRANT_VOICE_ID","").strip()
 for boss,locales in LINES.items():
     voice=os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() or DEFAULT
+    using_fallback=False
     for locale,text in locales.items():
         target=OUT/boss/(locale+".ogg")
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -51,14 +55,27 @@ for boss,locales in LINES.items():
             with urllib.request.urlopen(req,timeout=120) as response: audio=response.read()
         except urllib.error.HTTPError as e:
             detail=e.read().decode(errors="replace")[:1000]
-            if "creator tier or above" in detail or "free_users_not_allowed" in detail:
-                sys.exit("Voice access blocked for "+boss+" ("+locale+"): this ElevenLabs voice requires a paid Creator tier. Replace its Voice ID with a voice available on your current plan, or upgrade the ElevenLabs plan. No restriction is bypassed.")
-            if e.code == 401:
+            paid_voice=("paid_plan_required" in detail or "creator tier or above" in detail or "free_users_not_allowed" in detail)
+            if paid_voice and not using_fallback and FREE_FALLBACK and voice != FREE_FALLBACK:
+                voice=FREE_FALLBACK
+                using_fallback=True
+                print("WARNING: "+boss+" voice is blocked on this API plan; using the already-tested Frost Tyrant voice as a temporary fallback.")
+                payload=json.dumps({"text":text,"model_id":MODEL,"voice_settings":{"stability":0.38,"similarity_boost":0.82,"style":0.55,"use_speaker_boost":True}}).encode()
+                req=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/"+voice+"?output_format=mp3_44100_128",data=payload,headers={"xi-api-key":API_KEY,"Content-Type":"application/json","Accept":"audio/mpeg"},method="POST")
+                try:
+                    with urllib.request.urlopen(req,timeout=120) as response: audio=response.read()
+                except urllib.error.HTTPError as fallback_error:
+                    fallback_detail=fallback_error.read().decode(errors="replace")[:1000]
+                    sys.exit("The tested Frost Tyrant fallback also failed for "+boss+" ("+locale+"): HTTP "+str(fallback_error.code)+" "+fallback_detail)
+            elif paid_voice:
+                sys.exit("Voice access blocked for "+boss+" ("+locale+"), and no usable fallback voice is configured.")
+            elif e.code == 401:
                 sys.exit("ElevenLabs rejected the API key (401). Check ELEVENLABS_API_KEY in GitHub Secrets.")
-            if e.code == 429:
+            elif e.code == 429:
                 sys.exit("ElevenLabs rate/credit limit reached (429). Check plan quota and retry later.")
-            print("ElevenLabs error",boss,locale,e.code,detail)
-            raise
+            else:
+                print("ElevenLabs error",boss,locale,e.code,detail)
+                raise
         mp3=target.with_suffix(".mp3")
         mp3.write_bytes(audio)
         subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(mp3),"-c:a","libvorbis","-q:a","5",str(target)],check=True)
