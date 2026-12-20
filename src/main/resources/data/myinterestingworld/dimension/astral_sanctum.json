@@ -1,0 +1,8 @@
+{
+  "type": "myinterestingworld:astral_sanctum",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": { "type": "minecraft:fixed", "biome": "myinterestingworld:astral_gardens" }
+  }
+}
