@@ -72,5 +72,11 @@
   "dialogue.myinterestingworld.infernal_lord.intro.3": "Qışqırığını eşitmək üçün səbirsizlənirəm!",
   "dialogue.myinterestingworld.infernal_lord.intro.4": "GƏL! SƏNİ KÜLƏ DÖNDƏRİM!",
   "dialogue.myinterestingworld.infernal_lord.phase2": "HAHAHA! İNDİ ƏYLƏNCƏ BAŞLAYIR!",
-  "dialogue.myinterestingworld.infernal_lord.phase3": "CƏHƏNNƏMİN QAPILARINI AÇIN!"
+  "dialogue.myinterestingworld.infernal_lord.phase3": "CƏHƏNNƏMİN QAPILARINI AÇIN!",
+  "block.myinterestingworld.umbral_gate": "Kölgə Qapısı",
+  "item.myinterestingworld.umbral_gate": "Kölgə Qapısı",
+  "message.myinterestingworld.umbral_gate.need_crystal": "Portalı oyatmaq üçün Arkan Kristal lazımdır.",
+  "message.myinterestingworld.umbral_gate.activated": "Kölgə Qapısı oyandı. İçindən keçərək Kölgə Aləminə daxil ol.",
+  "message.myinterestingworld.umbral_gate.dimension_missing": "Kölgə Aləmi bu dünyada əlçatan deyil.",
+  "message.myinterestingworld.umbral_gate.travel": "Kölgələr səni dünyalar arasında aparır..."
 }
