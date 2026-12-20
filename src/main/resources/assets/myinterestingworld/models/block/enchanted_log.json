@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "myinterestingworld:block/crystal_bark",
+    "side": "myinterestingworld:block/crystal_bark"
+  }
+}
