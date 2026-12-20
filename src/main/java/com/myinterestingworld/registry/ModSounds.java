@@ -35,6 +35,11 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> INFERNAL_LORD_EN_US = register("bosses.infernal_lord.en_us");
     public static final RegistryObject<SoundEvent> INFERNAL_LORD_RU_RU = register("bosses.infernal_lord.ru_ru");
 
+    public static final RegistryObject<SoundEvent> VOID_SORCERER_AZ_AZ = register("bosses.void_sorcerer.az_az");
+    public static final RegistryObject<SoundEvent> VOID_SORCERER_TR_TR = register("bosses.void_sorcerer.tr_tr");
+    public static final RegistryObject<SoundEvent> VOID_SORCERER_EN_US = register("bosses.void_sorcerer.en_us");
+    public static final RegistryObject<SoundEvent> VOID_SORCERER_RU_RU = register("bosses.void_sorcerer.ru_ru");
+
     private static RegistryObject<SoundEvent> register(String name) {
         ResourceLocation id = new ResourceLocation(MyInterestingWorld.MOD_ID, name);
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
