@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "myinterestingworld:umbral_wastes",
+  "spawners": [
+    {
+      "type": "myinterestingworld:arcane_wisp",
+      "weight": 16,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ]
+}
