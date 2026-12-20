@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "A A",
+    "A A"
+  ],
+  "key": {
+    "A": {
+      "item": "myinterestingworld:crystal_shard"
+    }
+  },
+  "result": {
+    "item": "myinterestingworld:arcane_leggings"
+  }
+}
