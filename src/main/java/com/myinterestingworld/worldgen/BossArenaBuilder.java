@@ -12,6 +12,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.item.Items;
 
 /** Builds a themed multi-room citadel around the boss' spawn point. */
 public final class BossArenaBuilder {
@@ -62,6 +64,7 @@ public final class BossArenaBuilder {
   // The side chambers are functional, not just empty shells.
   buildLibrary(level,c,wall,trim);
   buildVault(level,c,accent,trim);
+  buildHiddenTrialVault(level,c,wall,trim,accent);
   buildInteractiveGate(level,c);
   boss.setCustomName(Component.translatable(name));boss.setCustomNameVisible(true);boss.playSound(SoundEvents.ENDER_DRAGON_GROWL,2,.6F);
   // Each domain has four elite sentries stationed around the inner hall.
@@ -226,6 +229,42 @@ public final class BossArenaBuilder {
    }
    put(l,c.offset(0,1,0),Blocks.GOLD_BLOCK.defaultBlockState());
   }
+ }
+
+
+ private static void buildHiddenTrialVault(ServerLevel l,BlockPos c,BlockState wall,BlockState trim,BlockState accent){
+  // A concealed passage behind the east armory shelves leads to a compact trial chamber.
+  for(int x=28;x<=33;x++)for(int z=-6;z<=6;z++){
+   put(l,c.offset(x,0,z),Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+   if(x==28||x==33||z==-6||z==6){
+    for(int y=1;y<=5;y++)put(l,c.offset(x,y,z),y==5?trim:wall);
+   }
+   put(l,c.offset(x,6,z),trim);
+  }
+  // The narrow entrance is hidden among the armory shelving.
+  for(int y=1;y<=2;y++)l.setBlock(c.offset(28,y,0),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+  for(int z=-3;z<=3;z++)if(z!=0){
+   l.setBlock(c.offset(27,1,z),Blocks.BOOKSHELF.defaultBlockState(),Block.UPDATE_ALL);
+   if(z%2==0)l.setBlock(c.offset(27,2,z),Blocks.CHISELED_BOOKSHELF.defaultBlockState(),Block.UPDATE_ALL);
+  }
+  // A contained lava trench makes the cache a small traversal challenge.
+  for(int z=-4;z<=4;z++){
+   if(z==-3||z==0||z==3)put(l,c.offset(31,1,z),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+   else l.setBlock(c.offset(31,1,z),Blocks.LAVA.defaultBlockState(),Block.UPDATE_ALL);
+  }
+  // Three rune pedestals and a distinct focal point mark the trial's safe route.
+  for(int z:new int[]{-4,0,4}){
+   put(l,c.offset(29,1,z),Blocks.PURPUR_PILLAR.defaultBlockState());
+   put(l,c.offset(29,2,z),Blocks.AMETHYST_BLOCK.defaultBlockState());
+   put(l,c.offset(30,3,z),Blocks.SOUL_LANTERN.defaultBlockState());
+  }
+  put(l,c.offset(32,1,0),Blocks.CHEST.defaultBlockState());
+  var be=l.getBlockEntity(c.offset(32,1,0));
+  if(be instanceof RandomizableContainerBlockEntity chest){
+   chest.setLootTable(new net.minecraft.resources.ResourceLocation("myinterestingworld","chests/boss_cache"),l.random.nextLong());
+  }
+  put(l,c.offset(32,1,-3),Blocks.GOLD_BLOCK.defaultBlockState());
+  put(l,c.offset(32,1,3),Blocks.GOLD_BLOCK.defaultBlockState());
  }
 
  private static void buildInteractiveGate(ServerLevel l,BlockPos c){
