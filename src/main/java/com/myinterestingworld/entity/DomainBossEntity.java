@@ -30,11 +30,11 @@ public class DomainBossEntity extends Monster {
   return Kind.FALLEN_KING;
  }
  public static AttributeSupplier.Builder createAttributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,380).add(Attributes.MOVEMENT_SPEED,0.27).add(Attributes.ATTACK_DAMAGE,13).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,7).add(Attributes.KNOCKBACK_RESISTANCE,0.85).add(Attributes.FOLLOW_RANGE,48);}
- @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new MeleeAttackGoal(this,1.05,false));goalSelector.addGoal(7,new LookAtPlayerGoal(this,Player.class,28));goalSelector.addGoal(8,new RandomLookAroundGoal(this));}
+ @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new MeleeAttackGoal(this,1.05,false));goalSelector.addGoal(7,new LookAtPlayerGoal(this,Player.class,28));goalSelector.addGoal(8,new RandomLookAroundGoal(this));targetSelector.addGoal(1,new HurtByTargetGoal(this));targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));}
  @Override public void tick(){
   super.tick(); if(level().isClientSide)return;
   if(!intro){Player p=level().getNearestPlayer(this,18);if(p instanceof ServerPlayer sp){intro=true;introTicks=1;setTarget(null);sp.displayClientMessage(line("intro.1"),true);playSound(SoundEvents.WARDEN_ROAR,1.7F,pitch());level().broadcastEntityEvent(this,(byte)60);}}
-  if(introTicks>0){introTicks++;Player p=level().getNearestPlayer(this,24);if(p instanceof ServerPlayer sp){if(introTicks==65)sp.displayClientMessage(line("intro.2"),true);if(introTicks==130)sp.displayClientMessage(line("intro.3"),true);if(introTicks==205)sp.displayClientMessage(line("intro.4"),true);}if(introTicks>=255){introTicks=0;if(p!=null)setTarget(p);}}
+  if(introTicks>0){setTarget(null);introTicks++;Player p=level().getNearestPlayer(this,24);if(p instanceof ServerPlayer sp){if(introTicks==65)sp.displayClientMessage(line("intro.2"),true);if(introTicks==130)sp.displayClientMessage(line("intro.3"),true);if(introTicks==205)sp.displayClientMessage(line("intro.4"),true);}if(introTicks>=255){introTicks=0;if(p!=null)setTarget(p);}}
   if(cooldown>0)cooldown--;
   if(getTarget() instanceof Player p&&!isDeadOrDying()&&cooldown<=0){
    int now=getHealth()<=getMaxHealth()*.25F?3:getHealth()<=getMaxHealth()*.6F?2:1;
