@@ -24,5 +24,14 @@
   "block.myinterestingworld.crystal_log": "Crystalwood Log",
   "block.myinterestingworld.crystal_leaves": "Crystalwood Leaves",
   "block.myinterestingworld.shadow_log": "Shadow Log",
-  "block.myinterestingworld.shadow_leaves": "Shadow Leaves"
+  "block.myinterestingworld.shadow_leaves": "Shadow Leaves",
+  "entity.myinterestingworld.void_sorcerer": "Void Sorcerer",
+  "dialogue.myinterestingworld.void_sorcerer.intro.1": "So... you finally came.",
+  "dialogue.myinterestingworld.void_sorcerer.intro.2": "Do you wish to submit to my magic?",
+  "dialogue.myinterestingworld.void_sorcerer.intro.3": "HAHAHAHAHAHA! You have no idea what awaits you!",
+  "dialogue.myinterestingworld.void_sorcerer.intro.4": "Your journey ends in the darkness!",
+  "dialogue.myinterestingworld.void_sorcerer.phase2": "You dare challenge me?!",
+  "dialogue.myinterestingworld.void_sorcerer.phase3": "ENOUGH! WITNESS THE TRUE VOID!",
+  "dialogue.myinterestingworld.subtitle.language": "Dialogue subtitle language follows Minecraft's selected language.",
+  "dialogue.myinterestingworld.voice.language": "Voice language can be selected separately when voice packs are available."
 }
