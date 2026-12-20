@@ -33,5 +33,6 @@
   "dialogue.myinterestingworld.void_sorcerer.phase2": "Ты смеешь бросать мне вызов?!",
   "dialogue.myinterestingworld.void_sorcerer.phase3": "ХВАТИТ! ВЗГЛЯНИ НА ИСТИННУЮ БЕЗДНУ!",
   "dialogue.myinterestingworld.subtitle.language": "Язык субтитров зависит от выбранного языка Minecraft.",
-  "dialogue.myinterestingworld.voice.language": "Отдельный выбор языка озвучки появится после добавления голосовых пакетов."
+  "dialogue.myinterestingworld.voice.language": "Отдельный выбор языка озвучки появится после добавления голосовых пакетов.",
+  "item.myinterestingworld.void_sorcerer_spawn_egg": "Яйцо призыва Колдуна Бездны"
 }
