@@ -84,7 +84,7 @@ public class UmbralGateBlock extends Block {
             data.putInt(ORIGIN_Y, pos.getY() + 1);
             data.putInt(ORIGIN_Z, pos.getZ());
             target = new BlockPos(0, 101, 0);
-            prepareArrival(destination, target.below());
+            prepareArrival(destination, target.below(2));
         } else {
             destination = source.getServer().getLevel(Level.OVERWORLD);
             if (destination == null) return InteractionResult.CONSUME;
