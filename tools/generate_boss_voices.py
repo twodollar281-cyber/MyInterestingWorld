@@ -24,6 +24,11 @@ LINES={
 "tr_tr":"Ne cüret... sessizliğimi bozdun. Bu sarayda zaman bile dondu. Şimdi nefesin de buza dönüşecek.",
 "en_us":"How dare you disturb my silence. Even time has frozen in this palace. Soon, your final breath will freeze too.",
 "ru_ru":"Как смеешь ты нарушать мою тишину. В этом дворце застыло даже время. Скоро замрёт и твой последний вдох."},
+"void_sorcerer":{
+"az_az":"Deməli, gəldin. Mənim boşluğuma daxil olmağa cəsarət etdin? Bu dünya sənin üçün çoxdan bitib.",
+"tr_tr":"Demek geldin. Hiçliğime girmeye cesaret ettin, öyle mi? Bu dünya senin için çoktan bitti.",
+"en_us":"So, you have come. You dare enter my void? Your world ended long before you reached me.",
+"ru_ru":"Значит, ты пришёл. Осмелился войти в мою пустоту? Твой мир закончился задолго до нашей встречи."},
 "infernal_lord":{
 "az_az":"OOO! Qonaq gəlib! Cəhənnəmin qapısını döymüsən. Gəl görüm, alovumdan qaça biləcəksənmi!",
 "tr_tr":"OOO! Misafir gelmiş! Cehennemin kapısını çaldın. Bakalım alevlerimden kaçabilecek misin!",
