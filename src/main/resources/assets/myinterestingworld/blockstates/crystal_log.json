@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "myinterestingworld:block/crystal_log"
+    },
+    "axis=z": {
+      "model": "myinterestingworld:block/crystal_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "myinterestingworld:block/crystal_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
