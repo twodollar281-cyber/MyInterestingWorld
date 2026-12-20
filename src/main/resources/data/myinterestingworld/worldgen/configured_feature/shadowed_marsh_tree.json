@@ -11,7 +11,7 @@
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:mangrove_leaves"
+        "Name": "myinterestingworld:shadow_leaves"
       }
     },
     "foliage_placer": {
@@ -23,7 +23,7 @@
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:mangrove_log"
+        "Name": "myinterestingworld:shadow_log"
       }
     },
     "trunk_placer": {
