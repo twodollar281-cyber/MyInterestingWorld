@@ -8,7 +8,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -39,18 +39,18 @@ public final class ModItems {
  public static final RegistryObject<Item> ARCANE_CHESTPLATE = ITEMS.register("arcane_chestplate", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.CHESTPLATE, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_LEGGINGS = ITEMS.register("arcane_leggings", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.LEGGINGS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> ARCANE_BOOTS = ITEMS.register("arcane_boots", () -> new ArmorItem(ModArmorMaterials.ARCANE, ArmorItem.Type.BOOTS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
- public static final RegistryObject<Item> ARCANE_WISP_SPAWN_EGG = ITEMS.register("arcane_wisp_spawn_egg", () -> new SpawnEggItem(ModEntities.ARCANE_WISP.get(), 0x353B83, 0x78E7FF, new Item.Properties()));
- public static final RegistryObject<Item> VOID_SORCERER_SPAWN_EGG = ITEMS.register("void_sorcerer_spawn_egg", () -> new SpawnEggItem(ModEntities.VOID_SORCERER.get(), 0x171020, 0xA34BFF, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> ARCANE_WISP_SPAWN_EGG = ITEMS.register("arcane_wisp_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.ARCANE_WISP::get, 0x353B83, 0x78E7FF, new Item.Properties()));
+ public static final RegistryObject<Item> VOID_SORCERER_SPAWN_EGG = ITEMS.register("void_sorcerer_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.VOID_SORCERER::get, 0x171020, 0xA34BFF, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> VOID_REAVER = ITEMS.register("void_reaver", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.VOID));
  public static final RegistryObject<Item> KINGSLAYER = ITEMS.register("kingslayer", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.KING));
  public static final RegistryObject<Item> ROOTREND = ITEMS.register("rootrend", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.ROOT));
  public static final RegistryObject<Item> FROSTFALL = ITEMS.register("frostfall", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.FROST));
  public static final RegistryObject<Item> INFERNAL_EDGE = ITEMS.register("infernal_edge", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.INFERNAL));
  public static final RegistryObject<Item> ASTRAL_EDGE = ITEMS.register("astral_edge", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.ASTRAL));
- public static final RegistryObject<Item> FALLEN_KING_SPAWN_EGG = ITEMS.register("fallen_king_spawn_egg", () -> new SpawnEggItem(ModEntities.FALLEN_KING.get(),0x27202A,0xA51F2B,new Item.Properties().rarity(Rarity.EPIC)));
- public static final RegistryObject<Item> ROOT_MOTHER_SPAWN_EGG = ITEMS.register("root_mother_spawn_egg", () -> new SpawnEggItem(ModEntities.ROOT_MOTHER.get(),0x263B24,0x8BBD53,new Item.Properties().rarity(Rarity.EPIC)));
- public static final RegistryObject<Item> FROST_TYRANT_SPAWN_EGG = ITEMS.register("frost_tyrant_spawn_egg", () -> new SpawnEggItem(ModEntities.FROST_TYRANT.get(),0x283D55,0xA7E8FF,new Item.Properties().rarity(Rarity.EPIC)));
- public static final RegistryObject<Item> INFERNAL_LORD_SPAWN_EGG = ITEMS.register("infernal_lord_spawn_egg", () -> new SpawnEggItem(ModEntities.INFERNAL_LORD.get(),0x4A160D,0xFF6A16,new Item.Properties().rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> FALLEN_KING_SPAWN_EGG = ITEMS.register("fallen_king_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.FALLEN_KING::get,0x27202A,0xA51F2B,new Item.Properties().rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> ROOT_MOTHER_SPAWN_EGG = ITEMS.register("root_mother_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.ROOT_MOTHER::get,0x263B24,0x8BBD53,new Item.Properties().rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> FROST_TYRANT_SPAWN_EGG = ITEMS.register("frost_tyrant_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.FROST_TYRANT::get,0x283D55,0xA7E8FF,new Item.Properties().rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> INFERNAL_LORD_SPAWN_EGG = ITEMS.register("infernal_lord_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.INFERNAL_LORD::get,0x4A160D,0xFF6A16,new Item.Properties().rarity(Rarity.EPIC)));
  private static RegistryObject<Item> spell(String id, SpellType type, Rarity rarity) { return ITEMS.register(id, () -> new SpellFocusItem(type, new Item.Properties().stacksTo(1).rarity(rarity))); }
  private static RegistryObject<Item> block(String id, RegistryObject<Block> block) { return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())); }
  private ModItems() {}
