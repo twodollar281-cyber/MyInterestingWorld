@@ -1,12 +1,5 @@
 {
   "type": "forge:add_spawns",
   "biomes": "myinterestingworld:enchanted_grove",
-  "spawners": [
-    {
-      "type": "myinterestingworld:root_mother",
-      "weight": 1,
-      "minCount": 1,
-      "maxCount": 1
-    }
-  ]
+  "spawners": [{"type":"myinterestingworld:root_mother","weight":2,"minCount":1,"maxCount":1}]
 }
