@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "myinterestingworld:crystal_highlands",
+  "spawners": [
+    {
+      "type": "myinterestingworld:frost_tyrant",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}
