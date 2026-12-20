@@ -79,5 +79,12 @@
   "message.myinterestingworld.umbral_gate.activated": "Kölgə Qapısı oyandı. İçindən keçərək Kölgə Aləminə daxil ol.",
   "message.myinterestingworld.umbral_gate.dimension_missing": "Kölgə Aləmi bu dünyada əlçatan deyil.",
   "message.myinterestingworld.umbral_gate.travel": "Kölgələr səni dünyalar arasında aparır...",
-  "biome.myinterestingworld.umbral_wastes": "Kölgə Çölləri"
+  "biome.myinterestingworld.umbral_wastes": "Kölgə Çölləri",
+  "block.myinterestingworld.astral_gate": "Astral Qapısı",
+  "item.myinterestingworld.astral_gate": "Astral Qapısı",
+  "biome.myinterestingworld.astral_gardens": "Astral Bağları",
+  "message.myinterestingworld.astral_gate.need_shard": "Bu qapını oyatmaq üçün Kristal Parçası lazımdır.",
+  "message.myinterestingworld.astral_gate.activated": "Astral Qapı oyandı.",
+  "message.myinterestingworld.astral_gate.dimension_missing": "Astral Sığınacaq əlçatan deyil.",
+  "message.myinterestingworld.astral_gate.travel": "Astral Sığınacağa keçid..."
 }
