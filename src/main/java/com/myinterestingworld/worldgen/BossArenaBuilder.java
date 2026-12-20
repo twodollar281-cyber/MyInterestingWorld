@@ -47,10 +47,16 @@ public final class BossArenaBuilder {
   // Corridors connect every room to the throne hall.
   corridor(level,c,wall,trim,-13,-8,0,0);corridor(level,c,wall,trim,8,13,0,0);corridor(level,c,wall,trim,0,0,8,19);corridor(level,c,wall,trim,0,0,-8,-35);
   doorway(level,c.offset(-8,0,0),true);doorway(level,c.offset(8,0,0),true);doorway(level,c.offset(0,0,8),false);doorway(level,c.offset(-13,0,0),true);doorway(level,c.offset(13,0,0),true);doorway(level,c.offset(0,0,19),false);doorway(level,c.offset(0,0,-35),false);
+  // Room identity: each boss receives a different interior language and usable fixtures.
+  decorateDomain(level,c,wall,trim,floor,accent,boss);
   // Armory racks and ritual altar props.
   for(int z=-4;z<=4;z+=2){put(level,c.offset(-24,1,z),accent);put(level,c.offset(-24,2,z),trim);}
   for(int x=-3;x<=3;x+=3){for(int y=1;y<=3;y++)put(level,c.offset(x,y,25),trim);put(level,c.offset(x,4,25),accent);}
   for(int y=1;y<=5;y++)put(level,c.offset(0,y,-2),y==5?accent:wall);
+  // The side chambers are functional, not just empty shells.
+  buildLibrary(level,c,wall,trim);
+  buildVault(level,c,accent,trim);
+  buildInteractiveGate(level,c);
   boss.setCustomName(Component.translatable(name));boss.setCustomNameVisible(true);boss.playSound(SoundEvents.ENDER_DRAGON_GROWL,2,.6F);
   // Each domain has four elite sentries stationed around the inner hall.
   for(int i=0;i<4;i++){double a=Math.PI*2*i/4;Mob m=guard.create(level);if(m!=null){m.moveTo(c.getX()+Math.cos(a)*11+.5,c.getY(),c.getZ()+Math.sin(a)*11+.5,(float)(a*180/Math.PI),0);m.setCustomName(Component.translatable("entity.myinterestingworld.citadel_guardian"));m.setPersistenceRequired();m.finalizeSpawn(level,level.getCurrentDifficultyAt(c),net.minecraft.world.entity.MobSpawnType.EVENT,null,null);level.addFreshEntity(m);}}
