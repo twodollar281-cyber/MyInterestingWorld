@@ -84,9 +84,9 @@ public class VoidSorcererEntity extends Monster {
             int phase = healthRatio <= 0.25D ? 3 : healthRatio <= 0.60D ? 2 : 1;
             if (phase > lastPhase) {
                 lastPhase = phase;
-                target.sendSystemMessage(Component.translatable(
+                target.displayClientMessage(Component.translatable(
                         phase == 2 ? "dialogue.myinterestingworld.void_sorcerer.phase2"
-                                   : "dialogue.myinterestingworld.void_sorcerer.phase3"));
+                                   : "dialogue.myinterestingworld.void_sorcerer.phase3"), true);
                 level().broadcastEntityEvent(this, (byte) 61);
             }
             if (spellCooldown == 0 && distanceToSqr(target) < 196.0D) {
