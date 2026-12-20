@@ -17,7 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.particles.ParticleTypes;
 
-public class VoidSorcererEntity extends Monster {\n    public static int clientCinematicFrames = 0;
+public class VoidSorcererEntity extends Monster {
+    public static int clientCinematicFrames = 0;
     private boolean introStarted = false;
     private int introTicks = 0;
     private int spellCooldown = 0;
@@ -58,7 +59,7 @@ public class VoidSorcererEntity extends Monster {\n    public static int clientC
                 introStarted = true;
                 introTicks = 1;
                 setTarget(null);
-                player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.1"), false);
+                player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.1"), true);
                 level().broadcastEntityEvent(this, (byte) 60);
             }
         }
@@ -67,9 +68,9 @@ public class VoidSorcererEntity extends Monster {\n    public static int clientC
             introTicks++;
             Player nearby = level().getNearestPlayer(this, 22.0D);
             if (nearby instanceof ServerPlayer player) {
-                if (introTicks == 65) player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.2"), false);
-                if (introTicks == 130) player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.3"), false);
-                if (introTicks == 205) player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.4"), false);
+                if (introTicks == 65) player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.2"), true);
+                if (introTicks == 130) player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.3"), true);
+                if (introTicks == 205) player.displayClientMessage(Component.translatable("dialogue.myinterestingworld.void_sorcerer.intro.4"), true);
             }
             if (introTicks >= 260) {
                 introTicks = 0;
@@ -102,7 +103,8 @@ public class VoidSorcererEntity extends Monster {\n    public static int clientC
     @Override
     public void handleEntityEvent(byte id) {
         super.handleEntityEvent(id);
-        if (level().isClientSide) clientCinematicFrames = id == 60 ? 100 : id == 61 ? 65 : 24;\n        if (id == 60 || id == 61 || id == 62) {
+        if (level().isClientSide) clientCinematicFrames = id == 60 ? 100 : id == 61 ? 65 : 24;
+        if (id == 60 || id == 61 || id == 62) {
             for (int i = 0; i < 18; i++) {
                 level().addParticle(ParticleTypes.PORTAL,
                         getX() + (random.nextDouble() - 0.5D) * 1.8D,
