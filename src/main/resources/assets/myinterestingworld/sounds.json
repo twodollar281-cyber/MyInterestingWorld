@@ -126,5 +126,25 @@
     "sounds": [
       "myinterestingworld:bosses/infernal_lord/ru_ru"
     ]
+  },
+  "bosses.void_sorcerer.az_az": {
+    "sounds": [
+      "myinterestingworld:bosses/void_sorcerer/az_az"
+    ]
+  },
+  "bosses.void_sorcerer.tr_tr": {
+    "sounds": [
+      "myinterestingworld:bosses/void_sorcerer/tr_tr"
+    ]
+  },
+  "bosses.void_sorcerer.en_us": {
+    "sounds": [
+      "myinterestingworld:bosses/void_sorcerer/en_us"
+    ]
+  },
+  "bosses.void_sorcerer.ru_ru": {
+    "sounds": [
+      "myinterestingworld:bosses/void_sorcerer/ru_ru"
+    ]
   }
 }
