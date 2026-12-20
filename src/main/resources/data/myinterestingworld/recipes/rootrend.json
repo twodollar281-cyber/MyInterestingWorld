@@ -1,9 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" M ", " M ", " E "],
+  "pattern": [
+    " M ",
+    " R ",
+    " E "
+  ],
   "key": {
-    "M": {"item": "myinterestingworld:moon_blossom"},
-    "E": {"item": "myinterestingworld:enchanted_log"}
+    "M": {
+      "item": "myinterestingworld:moon_blossom"
+    },
+    "R": {
+      "item": "myinterestingworld:root_essence"
+    },
+    "E": {
+      "item": "myinterestingworld:enchanted_log"
+    }
   },
-  "result": {"item": "myinterestingworld:rootrend", "count": 1}
+  "result": {
+    "item": "myinterestingworld:rootrend",
+    "count": 1
+  }
 }

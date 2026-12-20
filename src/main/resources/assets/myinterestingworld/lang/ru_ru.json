@@ -117,5 +117,12 @@
   "quest.myinterestingworld.journal.stage_5": "Дневник: Вернись к Старейшине. Павший Король повержен.",
   "quest.myinterestingworld.journal.stage_6": "Дневник: Найди и победи Мать Корней.",
   "quest.myinterestingworld.journal.stage_7": "Дневник: Вернись к Старейшине за наградой.",
-  "quest.myinterestingworld.journal.stage_8": "Дневник: Главное приключение завершено! Поселение в безопасности."
+  "quest.myinterestingworld.journal.stage_8": "Дневник: Главное приключение завершено! Поселение в безопасности.",
+  "item.myinterestingworld.arcane_bracelet": "Арканный браслет",
+  "item.myinterestingworld.void_essence": "Сущность Бездны",
+  "item.myinterestingworld.king_essence": "Душа короля",
+  "item.myinterestingworld.root_essence": "Сердце рощи",
+  "item.myinterestingworld.frost_essence": "Ледяное ядро",
+  "item.myinterestingworld.infernal_essence": "Адское сердце",
+  "item.myinterestingworld.astral_essence": "Астральное ядро"
 }

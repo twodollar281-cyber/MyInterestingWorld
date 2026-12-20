@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VKA",
+    " C ",
+    " G "
+  ],
+  "key": {
+    "V": {
+      "item": "myinterestingworld:void_essence"
+    },
+    "K": {
+      "item": "myinterestingworld:king_essence"
+    },
+    "A": {
+      "item": "myinterestingworld:astral_essence"
+    },
+    "C": {
+      "item": "myinterestingworld:arcane_crystal"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "myinterestingworld:arcane_bracelet",
+    "count": 1
+  }
+}

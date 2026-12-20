@@ -1,10 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" A ", " C ", " S "],
+  "pattern": [
+    " A ",
+    " C ",
+    " S "
+  ],
   "key": {
-    "A": {"item": "minecraft:amethyst_shard"},
-    "C": {"item": "myinterestingworld:crystal_shard"},
-    "S": {"item": "minecraft:stick"}
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "myinterestingworld:astral_essence"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
-  "result": {"item": "myinterestingworld:astral_edge", "count": 1}
+  "result": {
+    "item": "myinterestingworld:astral_edge",
+    "count": 1
+  }
 }

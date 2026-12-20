@@ -117,5 +117,12 @@
   "quest.myinterestingworld.journal.stage_5": "Günlük: Yaşlıya dön. Düşmüş Kral yenildi.",
   "quest.myinterestingworld.journal.stage_6": "Günlük: Kök Ana'yı bul ve yen.",
   "quest.myinterestingworld.journal.stage_7": "Günlük: Ödülünü almak için Yaşlıya dön.",
-  "quest.myinterestingworld.journal.stage_8": "Günlük: Ana macera tamamlandı! Köy güvende."
+  "quest.myinterestingworld.journal.stage_8": "Günlük: Ana macera tamamlandı! Köy güvende.",
+  "item.myinterestingworld.arcane_bracelet": "Arkan Bileklik",
+  "item.myinterestingworld.void_essence": "Hiçlik Özütü",
+  "item.myinterestingworld.king_essence": "Kralın Ruhu",
+  "item.myinterestingworld.root_essence": "Ormanın Kalbi",
+  "item.myinterestingworld.frost_essence": "Buz Çekirdeği",
+  "item.myinterestingworld.infernal_essence": "Cehennem Kalbi",
+  "item.myinterestingworld.astral_essence": "Astral Çekirdek"
 }

@@ -1,9 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" S ", " S ", " O "],
+  "pattern": [
+    " S ",
+    " V ",
+    " O "
+  ],
   "key": {
-    "S": {"item": "myinterestingworld:shadow_moss"},
-    "O": {"item": "minecraft:obsidian"}
+    "S": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "V": {
+      "item": "myinterestingworld:void_essence"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
   },
-  "result": {"item": "myinterestingworld:void_reaver", "count": 1}
+  "result": {
+    "item": "myinterestingworld:void_reaver",
+    "count": 1
+  }
 }

@@ -1,10 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" B ", " A ", " R "],
+  "pattern": [
+    " B ",
+    " H ",
+    " R "
+  ],
   "key": {
-    "B": {"item": "minecraft:blaze_powder"},
-    "A": {"item": "myinterestingworld:arcane_crystal"},
-    "R": {"item": "minecraft:blaze_rod"}
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "H": {
+      "item": "myinterestingworld:infernal_essence"
+    },
+    "R": {
+      "item": "minecraft:blaze_rod"
+    }
   },
-  "result": {"item": "myinterestingworld:infernal_edge", "count": 1}
+  "result": {
+    "item": "myinterestingworld:infernal_edge",
+    "count": 1
+  }
 }

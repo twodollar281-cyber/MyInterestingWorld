@@ -117,5 +117,12 @@
   "quest.myinterestingworld.journal.stage_5": "Journal: Return to the Elder. The Fallen King is defeated.",
   "quest.myinterestingworld.journal.stage_6": "Journal: Find the Root Mother and defeat her.",
   "quest.myinterestingworld.journal.stage_7": "Journal: Return to the Elder to claim your reward.",
-  "quest.myinterestingworld.journal.stage_8": "Journal: Main adventure complete! The hamlet is safe."
+  "quest.myinterestingworld.journal.stage_8": "Journal: Main adventure complete! The hamlet is safe.",
+  "item.myinterestingworld.arcane_bracelet": "Arcane Bracelet",
+  "item.myinterestingworld.void_essence": "Void Essence",
+  "item.myinterestingworld.king_essence": "King's Soul",
+  "item.myinterestingworld.root_essence": "Heart of the Grove",
+  "item.myinterestingworld.frost_essence": "Frost Core",
+  "item.myinterestingworld.infernal_essence": "Infernal Heart",
+  "item.myinterestingworld.astral_essence": "Astral Core"
 }

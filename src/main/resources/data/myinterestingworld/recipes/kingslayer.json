@@ -1,10 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" G ", " A ", " B "],
+  "pattern": [
+    " G ",
+    " K ",
+    " B "
+  ],
   "key": {
-    "G": {"item": "minecraft:gold_ingot"},
-    "A": {"item": "myinterestingworld:arcane_crystal"},
-    "B": {"item": "minecraft:blaze_rod"}
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "K": {
+      "item": "myinterestingworld:king_essence"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    }
   },
-  "result": {"item": "myinterestingworld:kingslayer", "count": 1}
+  "result": {
+    "item": "myinterestingworld:kingslayer",
+    "count": 1
+  }
 }
