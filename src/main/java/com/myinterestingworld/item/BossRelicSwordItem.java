@@ -10,7 +10,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 
 public class BossRelicSwordItem extends SwordItem {
-    public enum Power { VOID, KING, ROOT, FROST, INFERNAL }
+    public enum Power { VOID, KING, ROOT, FROST, INFERNAL, ASTRAL }
     private final Power power;
 
     public BossRelicSwordItem(Power power) {
@@ -45,6 +45,12 @@ public class BossRelicSwordItem extends SwordItem {
             case INFERNAL -> {
                 target.setSecondsOnFire(6);
                 target.hurt(target.damageSources().magic(), 2.0F);
+            }
+            case ASTRAL -> {
+                target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 45, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+                target.hurt(target.damageSources().magic(), 3.0F);
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 45, 0));
             }
         }
         player.getCooldowns().addCooldown(this, 35);
