@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="myinterestingworld"
+version="${version}"
+displayName="My Interesting World"
+description='''
+A fantasy expansion for Minecraft. Discover strange biomes and wield elemental magic.
+'''
+
+[[dependencies.myinterestingworld]]
+modId="forge"
+mandatory=true
+versionRange="[47.2.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.myinterestingworld]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
