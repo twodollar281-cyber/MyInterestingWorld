@@ -19,6 +19,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import com.myinterestingworld.registry.ModSounds;
+import com.myinterestingworld.client.BossVoiceSounds;
+import net.minecraft.sounds.SoundSource;
 
 public class VoidSorcererEntity extends Monster {
     public static int clientCinematicFrames = 0;
