@@ -1,27 +1,25 @@
 # My Interesting World
 
-A fantasy expansion mod for **Minecraft Java Edition 1.20.1**, built for **Minecraft Forge 47.2.x** and **Java 17**.
+A fantasy expansion for Minecraft Java Edition 1.20.1 using Minecraft Forge 47.2.0.
 
-## Required mods
-- Minecraft Forge 1.20.1 (47.2.x)
-- TerraBlender for Forge 1.20.1 (required for adding the custom biomes to Overworld generation)
+## Current features
+- Three custom Overworld biomes: Enchanted Grove, Crystal Highlands and Shadowed Marsh.
+- Five elemental spell focuses with mana costs, cooldowns, effects and particles.
+- Glowing Crystal Ore and Arcane Crystal Blocks.
+- New crafting materials: Moon Blossom, Shadow Moss and Crystal Shard.
+- Complete four-piece Arcane armor set, repairable with Amethyst Shards.
+- Arcane Wisp hostile creature with its own model, texture, spawn egg and natural spawning in all three custom biomes.
+- Custom pixel-art item, block, biome foliage, armor and creature textures.
 
-## Gameplay
-- Five elemental spell focuses: Ember, Frost, Storm, Verdant and Umbral.
-- Server-authoritative mana pool (100 maximum), passive regeneration and per-focus cooldowns.
-- Three Overworld biomes: Enchanted Grove, Crystal Highlands and Shadowed Marsh, injected through TerraBlender.
-- Dedicated tree generation for each custom biome.
-- Glowing Crystal Ore, Arcane Crystal Block, ore drops and crafting recipes.
-- Elemental spell particle effects and gameplay effects.
+## Requirements
+- Minecraft Java Edition 1.20.1
+- Minecraft Forge 1.20.1 (47.2.0)
+- TerraBlender Forge 1.20.1 (3.0.1.11)
+
+Install the mod JAR and TerraBlender JAR in the launcher's `mods` folder. This project builds a Java mod JAR, not an APK.
 
 ## Build
-Use Java 17 and Gradle 8.8:
-```bash
-gradle --no-daemon build
-```
-The mod JAR is generated in `build/libs/`.
+The GitHub Actions workflow builds the mod with Java 17 and Gradle. Download the JAR from a successful Actions run's artifact section.
 
-GitHub Actions builds the project on pushes, pull requests and manual workflow dispatches. Download the JAR from the workflow run's Artifacts section.
-
-## Install
-Place the mod JAR and the required TerraBlender Forge JAR in the Minecraft `mods` folder. Launch Minecraft Java 1.20.1 with Forge.
+## Notes
+The biome tree-generation definitions currently use vanilla log and leaf blocks; custom biome foliage textures are included as art assets but are not yet wired into those tree features.
