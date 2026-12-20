@@ -122,6 +122,7 @@ public class VoidSorcererEntity extends Monster {
     public void handleEntityEvent(byte id) {
         super.handleEntityEvent(id);
         if (level().isClientSide) {
+            if (id == 60) level().playLocalSound(getX(), getY(), getZ(), BossVoiceSounds.voidVoice(), SoundSource.HOSTILE, 2.5F, 1.0F, false);
             clientCinematicFrames = id == 60 ? 100 : id == 61 ? 65 : 24;
             if (id == 60) clientIntroAnimationFrames = 100;
             if (id == 61) clientPhaseAnimationFrames = 65;
