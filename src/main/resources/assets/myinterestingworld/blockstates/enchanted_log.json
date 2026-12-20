@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "myinterestingworld:block/enchanted_log"
+    },
+    "axis=z": {
+      "model": "myinterestingworld:block/enchanted_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "myinterestingworld:block/enchanted_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
