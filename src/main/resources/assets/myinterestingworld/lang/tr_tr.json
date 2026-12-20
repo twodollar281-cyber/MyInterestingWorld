@@ -72,5 +72,11 @@
   "dialogue.myinterestingworld.infernal_lord.intro.3": "Çığlığını duymak için sabırsızlanıyorum!",
   "dialogue.myinterestingworld.infernal_lord.intro.4": "GEL! SENİ KÜLE ÇEVİREYİM!",
   "dialogue.myinterestingworld.infernal_lord.phase2": "HAHAHA! EĞLENCE ŞİMDİ BAŞLIYOR!",
-  "dialogue.myinterestingworld.infernal_lord.phase3": "CEHENNEMİN KAPILARINI AÇIN!"
+  "dialogue.myinterestingworld.infernal_lord.phase3": "CEHENNEMİN KAPILARINI AÇIN!",
+  "block.myinterestingworld.umbral_gate": "Gölge Kapısı",
+  "item.myinterestingworld.umbral_gate": "Gölge Kapısı",
+  "message.myinterestingworld.umbral_gate.need_crystal": "Kapıyı uyandırmak için Gizemli Kristal gerekiyor.",
+  "message.myinterestingworld.umbral_gate.activated": "Gölge Kapısı uyandı. İçinden geçerek Gölge Diyarı'na gir.",
+  "message.myinterestingworld.umbral_gate.dimension_missing": "Gölge Diyarı bu dünyada kullanılamıyor.",
+  "message.myinterestingworld.umbral_gate.travel": "Gölgeler seni dünyalar arasında çekiyor..."
 }
