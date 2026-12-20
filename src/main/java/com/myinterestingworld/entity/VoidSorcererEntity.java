@@ -3,6 +3,7 @@ package com.myinterestingworld.entity;
 import com.myinterestingworld.MyInterestingWorld;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -95,7 +96,9 @@ public class VoidSorcererEntity extends Monster {
                 target.hurt(damageSources().magic(), phase == 3 ? 9.0F : 6.0F);
                 target.addDeltaMovement(target.position().subtract(position()).normalize().scale(0.75D).add(0, 0.25D, 0));
                 target.hurtMarked = true;
-                level().sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY() + 1.0D, target.getZ(), 35, 0.7D, 0.8D, 0.7D, 0.08D);
+                if (level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY() + 1.0D, target.getZ(), 35, 0.7D, 0.8D, 0.7D, 0.08D);
+                }
             }
         }
     }
