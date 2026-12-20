@@ -35,7 +35,7 @@ LINES={
 "en_us":"OHHH! A visitor! You knocked on the gates of the inferno. Let us see if you can outrun my flames!",
 "ru_ru":"О-О-О! Гость пожаловал! Ты постучал в врата преисподней. Посмотрим, сумеешь ли ты убежать от моего пламени!"}
 }
-missing=[boss.upper() for boss in LINES if not os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() and not DEFAULT]
+missing=[boss.upper() for boss in LINES if not os.environ.get("ELEVENLABS_"+boss.upper()+"_VOICE_ID","").strip() and not DEFAULT and not (boss == "astral_warden" and os.environ.get("ELEVENLABS_FALLEN_KING_VOICE_ID","").strip())]
 if missing:
     sys.exit("Missing voice ID secrets for: "+", ".join(missing)+". Add each boss-specific ID or set ELEVENLABS_VOICE_ID as a fallback.")
 
