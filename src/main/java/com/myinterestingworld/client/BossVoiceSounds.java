@@ -16,6 +16,7 @@ public final class BossVoiceSounds {
    case INFERNAL_LORD->pick(locale,ModSounds.INFERNAL_LORD_AZ_AZ,ModSounds.INFERNAL_LORD_TR_TR,ModSounds.INFERNAL_LORD_EN_US,ModSounds.INFERNAL_LORD_RU_RU);
   };
  }
+ public static SoundEvent voidVoice(){String locale=Minecraft.getInstance().getLanguageManager().getSelected();return switch(locale){case "az_az"->ModSounds.VOID_SORCERER_AZ_AZ.get();case "tr_tr"->ModSounds.VOID_SORCERER_TR_TR.get();case "ru_ru"->ModSounds.VOID_SORCERER_RU_RU.get();default->ModSounds.VOID_SORCERER_EN_US.get();};}
  private static SoundEvent pick(String locale,RegistryObject<SoundEvent> az,RegistryObject<SoundEvent> tr,RegistryObject<SoundEvent> en,RegistryObject<SoundEvent> ru){
   return switch(locale){case "az_az"->az.get();case "tr_tr"->tr.get();case "ru_ru"->ru.get();default->en.get();};
  }
