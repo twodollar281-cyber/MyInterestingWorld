@@ -13,6 +13,7 @@ public final class ClientModEvents {
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ArcaneWispModel.LAYER_LOCATION, ArcaneWispModel::createBodyLayer);
         event.registerLayerDefinition(VoidSorcererModel.LAYER_LOCATION, VoidSorcererModel::createBodyLayer);
+        event.registerLayerDefinition(DomainBossModel.LAYER_LOCATION, DomainBossModel::createBodyLayer);
     }
 
     @SubscribeEvent
