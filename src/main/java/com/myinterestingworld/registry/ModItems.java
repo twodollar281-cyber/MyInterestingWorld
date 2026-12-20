@@ -3,6 +3,7 @@ package com.myinterestingworld.registry;
 import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.item.SpellFocusItem;
 import com.myinterestingworld.item.BossRelicSwordItem;
+import com.myinterestingworld.item.ArcaneBraceletItem;
 import com.myinterestingworld.item.QuestJournalItem;
 import com.myinterestingworld.magic.SpellType;
 import net.minecraft.world.item.ArmorItem;
@@ -23,6 +24,7 @@ public final class ModItems {
  public static final RegistryObject<Item> FROST_ESSENCE = ITEMS.register("frost_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> INFERNAL_ESSENCE = ITEMS.register("infernal_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ASTRAL_ESSENCE = ITEMS.register("astral_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> ARCANE_BRACELET = ITEMS.register("arcane_bracelet", () -> new ArcaneBraceletItem());
  public static final RegistryObject<Item> ADVENTURER_JOURNAL = ITEMS.register("adventurer_journal", () -> new QuestJournalItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
  public static final RegistryObject<Item> UMBRAL_GATE = ITEMS.register("umbral_gate", () -> new BlockItem(ModBlocks.UMBRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ASTRAL_GATE = ITEMS.register("astral_gate", () -> new BlockItem(ModBlocks.ASTRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
