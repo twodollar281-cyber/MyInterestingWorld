@@ -30,7 +30,8 @@ public class DomainBossModel extends HierarchicalModel<DomainBossEntity> {
   b.addOrReplaceChild("demon_wings",CubeListBuilder.create().texOffs(32,52).addBox(-13,-5,1,7,12,2).addBox(6,-5,1,7,12,2).addBox(-15,-8,1,3,5,2).addBox(12,-8,1,3,5,2),PartPose.ZERO);
   return LayerDefinition.create(mesh,64,64);
  }
- @Override public ModelPart root(){return root;}\n @Override public void setupAnim(DomainBossEntity e,float swing,float amount,float age,float yaw,float pitch){
+ @Override public ModelPart root(){return root;}
+ @Override public void setupAnim(DomainBossEntity e,float swing,float amount,float age,float yaw,float pitch){
   head.yRot=yaw*Mth.DEG_TO_RAD;head.xRot=pitch*Mth.DEG_TO_RAD;rightLeg.xRot=Mth.cos(swing*.65F)*1.15F*amount;leftLeg.xRot=Mth.cos(swing*.65F+(float)Math.PI)*1.15F*amount;
   body.yRot=Mth.sin(age*.055F)*.035F;rightArm.xRot=Mth.sin(age*.075F)*.09F;leftArm.xRot=-Mth.sin(age*.075F)*.09F;
   if(e.getTarget()!=null){rightArm.xRot-=.28F;leftArm.xRot-=.28F;}
