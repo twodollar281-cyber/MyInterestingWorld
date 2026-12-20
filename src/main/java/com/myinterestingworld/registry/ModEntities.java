@@ -4,6 +4,7 @@ import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.entity.ArcaneWispEntity;
 import com.myinterestingworld.entity.VoidSorcererEntity;
 import com.myinterestingworld.entity.DomainBossEntity;
+import com.myinterestingworld.entity.CitadelGuardianEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -25,5 +26,9 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<DomainBossEntity>> ROOT_MOTHER = ENTITY_TYPES.register("root_mother", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.5F,3.2F).clientTrackingRange(12).build("root_mother"));
     public static final RegistryObject<EntityType<DomainBossEntity>> FROST_TYRANT = ENTITY_TYPES.register("frost_tyrant", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.1F,3.0F).clientTrackingRange(12).build("frost_tyrant"));
     public static final RegistryObject<EntityType<DomainBossEntity>> INFERNAL_LORD = ENTITY_TYPES.register("infernal_lord", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.3F,3.1F).clientTrackingRange(12).fireImmune().build("infernal_lord"));
+    public static final RegistryObject<EntityType<CitadelGuardianEntity>> KING_GUARDIAN = ENTITY_TYPES.register("king_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.72F,2.15F).clientTrackingRange(10).build("king_guardian"));
+    public static final RegistryObject<EntityType<CitadelGuardianEntity>> ROOT_GUARDIAN = ENTITY_TYPES.register("root_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.82F,2.25F).clientTrackingRange(10).build("root_guardian"));
+    public static final RegistryObject<EntityType<CitadelGuardianEntity>> FROST_GUARDIAN = ENTITY_TYPES.register("frost_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.72F,2.2F).clientTrackingRange(10).build("frost_guardian"));
+    public static final RegistryObject<EntityType<CitadelGuardianEntity>> INFERNAL_GUARDIAN = ENTITY_TYPES.register("infernal_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.82F,2.25F).clientTrackingRange(10).fireImmune().build("infernal_guardian"));
     private ModEntities() {}
 }
