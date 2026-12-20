@@ -16,6 +16,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class ModItems {
  public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MyInterestingWorld.MOD_ID);
+ public static final RegistryObject<Item> UMBRAL_GATE = ITEMS.register("umbral_gate", () -> new BlockItem(ModBlocks.UMBRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> FIRE_FOCUS = spell("fire_focus", SpellType.FIRE, Rarity.UNCOMMON);
  public static final RegistryObject<Item> FROST_FOCUS = spell("frost_focus", SpellType.FROST, Rarity.UNCOMMON);
  public static final RegistryObject<Item> STORM_FOCUS = spell("storm_focus", SpellType.STORM, Rarity.RARE);
