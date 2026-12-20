@@ -46,6 +46,7 @@ public final class ModItems {
  public static final RegistryObject<Item> ROOTREND = ITEMS.register("rootrend", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.ROOT));
  public static final RegistryObject<Item> FROSTFALL = ITEMS.register("frostfall", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.FROST));
  public static final RegistryObject<Item> INFERNAL_EDGE = ITEMS.register("infernal_edge", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.INFERNAL));
+ public static final RegistryObject<Item> ASTRAL_EDGE = ITEMS.register("astral_edge", () -> new BossRelicSwordItem(BossRelicSwordItem.Power.ASTRAL));
  public static final RegistryObject<Item> FALLEN_KING_SPAWN_EGG = ITEMS.register("fallen_king_spawn_egg", () -> new SpawnEggItem(ModEntities.FALLEN_KING.get(),0x27202A,0xA51F2B,new Item.Properties().rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ROOT_MOTHER_SPAWN_EGG = ITEMS.register("root_mother_spawn_egg", () -> new SpawnEggItem(ModEntities.ROOT_MOTHER.get(),0x263B24,0x8BBD53,new Item.Properties().rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> FROST_TYRANT_SPAWN_EGG = ITEMS.register("frost_tyrant_spawn_egg", () -> new SpawnEggItem(ModEntities.FROST_TYRANT.get(),0x283D55,0xA7E8FF,new Item.Properties().rarity(Rarity.EPIC)));
