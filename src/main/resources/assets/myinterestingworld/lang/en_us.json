@@ -86,5 +86,13 @@
   "message.myinterestingworld.astral_gate.need_shard": "An Arcane Shard is required to awaken this gate.",
   "message.myinterestingworld.astral_gate.activated": "The Astral Gate awakens.",
   "message.myinterestingworld.astral_gate.dimension_missing": "The Astral Sanctuary is unavailable.",
-  "message.myinterestingworld.astral_gate.travel": "Crossing into the Astral Sanctuary..."
+  "message.myinterestingworld.astral_gate.travel": "Crossing into the Astral Sanctuary...",
+  "entity.myinterestingworld.astral_warden": "Astral Warden",
+  "entity.myinterestingworld.astral_sentinel": "Astral Sentinel",
+  "dialogue.myinterestingworld.astral_warden.intro.1": "You have crossed the last boundary, little star...",
+  "dialogue.myinterestingworld.astral_warden.intro.2": "This sanctuary was sealed before your world had a name.",
+  "dialogue.myinterestingworld.astral_warden.intro.3": "I am the Warden of the Astral Throne.",
+  "dialogue.myinterestingworld.astral_warden.intro.4": "KNEEL... OR BE ERASED!",
+  "dialogue.myinterestingworld.astral_warden.phase2": "The stars answer my call!",
+  "dialogue.myinterestingworld.astral_warden.phase3": "BEHOLD THE COLLAPSE OF HEAVEN!"
 }
