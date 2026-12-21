@@ -5,6 +5,7 @@ import com.myinterestingworld.entity.ArcaneWispEntity;
 import com.myinterestingworld.entity.VoidSorcererEntity;
 import com.myinterestingworld.entity.DomainBossEntity;
 import com.myinterestingworld.entity.CitadelGuardianEntity;
+import com.myinterestingworld.entity.MimicEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -32,5 +33,6 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<CitadelGuardianEntity>> INFERNAL_GUARDIAN = ENTITY_TYPES.register("infernal_guardian", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.82F,2.25F).clientTrackingRange(10).fireImmune().build("infernal_guardian"));
     public static final RegistryObject<EntityType<CitadelGuardianEntity>> ASTRAL_SENTINEL = ENTITY_TYPES.register("astral_sentinel", () -> EntityType.Builder.of(CitadelGuardianEntity::new, MobCategory.MONSTER).sized(.78F,2.35F).clientTrackingRange(12).build("astral_sentinel"));
     public static final RegistryObject<EntityType<DomainBossEntity>> ASTRAL_WARDEN = ENTITY_TYPES.register("astral_warden", () -> EntityType.Builder.of(DomainBossEntity::new, MobCategory.MONSTER).sized(1.45F,3.4F).clientTrackingRange(16).build("astral_warden"));
+    public static final RegistryObject<EntityType<MimicEntity>> THE_MIMIC = ENTITY_TYPES.register("the_mimic", () -> EntityType.Builder.of(MimicEntity::new, MobCategory.MONSTER).sized(0.95F, 2.75F).clientTrackingRange(16).fireImmune().build("the_mimic"));
     private ModEntities() {}
 }

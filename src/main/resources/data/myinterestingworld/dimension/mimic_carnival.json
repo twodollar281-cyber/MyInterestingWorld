@@ -1,0 +1,11 @@
+{
+  "type": "myinterestingworld:mimic_carnival",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "myinterestingworld:abandoned_carnival"
+    }
+  }
+}

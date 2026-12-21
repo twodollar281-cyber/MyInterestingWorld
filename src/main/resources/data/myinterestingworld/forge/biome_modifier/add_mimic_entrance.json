@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": ["myinterestingworld:mimic_entrance"],
+  "step": "surface_structures"
+}

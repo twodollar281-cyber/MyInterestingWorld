@@ -3,6 +3,7 @@ import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.worldgen.feature.UmbralRuinFeature;
 import com.myinterestingworld.worldgen.feature.AstralTempleFeature;
 import com.myinterestingworld.worldgen.feature.SettlerHamletFeature;
+import com.myinterestingworld.worldgen.feature.MimicEntranceFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.registries.DeferredRegister;
@@ -13,5 +14,6 @@ public final class ModFeatures {
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> UMBRAL_RUIN=FEATURES.register("umbral_ruin",UmbralRuinFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> ASTRAL_TEMPLE=FEATURES.register("astral_temple",AstralTempleFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> SETTLER_HAMLET=FEATURES.register("settler_hamlet",SettlerHamletFeature::new);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> MIMIC_ENTRANCE=FEATURES.register("mimic_entrance",MimicEntranceFeature::new);
  private ModFeatures(){}
 }

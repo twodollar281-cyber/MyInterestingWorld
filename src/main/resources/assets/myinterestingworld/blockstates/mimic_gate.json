@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "myinterestingworld:block/mimic_gate" },
+    "lit=true": { "model": "myinterestingworld:block/mimic_gate_active" }
+  }
+}
