@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["CRC","RGR","CRC"],"key":{"C":{"item":"minecraft:copper_ingot"},"R":{"item":"minecraft:redstone"},"G":{"item":"minecraft:gold_ingot"}},"result":{"item":"myinterestingworld:charged_battery"}}

@@ -37,13 +37,13 @@ public class DomainBossEntity extends Monster {
  @Override public void tick(){
   super.tick();
   if(level().isClientSide)return;
-  if(!intro){Player p=level().getNearestPlayer(this,18);if(p instanceof ServerPlayer sp){intro=true;introTicks=1;setTarget(null);sp.displayClientMessage(line("intro.1"),true);playSound(SoundEvents.WARDEN_ROAR,1.7F,pitch());level().broadcastEntityEvent(this,(byte)60);}}
+  if(!intro){Player p=level().getNearestPlayer(this,18);if(p instanceof ServerPlayer sp){intro=true;introTicks=1;setTarget(null);sp.displayClientMessage(line("intro.1"),true);level().broadcastEntityEvent(this,(byte)60);}}
   if(introTicks>0){setTarget(null);introTicks++;Player p=level().getNearestPlayer(this,24);if(p instanceof ServerPlayer sp){if(introTicks==65)sp.displayClientMessage(line("intro.2"),true);if(introTicks==130)sp.displayClientMessage(line("intro.3"),true);if(introTicks==205)sp.displayClientMessage(line("intro.4"),true);}if(introTicks>=255){introTicks=0;if(p!=null)setTarget(p);}}
   if(cooldown>0)cooldown--;
   if(getTarget() instanceof Player p&&!isDeadOrDying()&&cooldown<=0&&distanceToSqr(p)<=196){
    int now=getHealth()<=getMaxHealth()*.25F?3:getHealth()<=getMaxHealth()*.6F?2:1;
    cooldown=now==3?58:now==2?76:96;
-   if(now>phase){phase=now;p.displayClientMessage(line(now==2?"phase2":"phase3"),true);playSound(SoundEvents.ENDER_DRAGON_GROWL,1.8F,pitch());level().broadcastEntityEvent(this,(byte)61);}
+   if(now>phase){phase=now;p.displayClientMessage(line(now==2?"phase2":"phase3"),true);level().broadcastEntityEvent(this,(byte)61);}
    power(p,now);
   }
  }
@@ -63,7 +63,7 @@ public class DomainBossEntity extends Monster {
    var push=p.position().subtract(position()).normalize().scale(kind()==Kind.ASTRAL_WARDEN?.72:.55).add(0,kind()==Kind.ASTRAL_WARDEN?.42:.22,0);
    p.addDeltaMovement(push);p.hurtMarked=true;
   }
-  playSound(switch(kind()){case FALLEN_KING->SoundEvents.WITHER_SKELETON_AMBIENT;case ROOT_MOTHER->SoundEvents.WARDEN_SNIFF;case FROST_TYRANT->SoundEvents.GLASS_BREAK;case INFERNAL_LORD->SoundEvents.BLAZE_SHOOT;case ASTRAL_WARDEN->SoundEvents.ELDER_GUARDIAN_CURSE;},1.7F,pitch());
+  playSound(switch(kind()){case FALLEN_KING->SoundEvents.WITHER_SKELETON_AMBIENT;case ROOT_MOTHER->SoundEvents.WARDEN_SNIFF;case FROST_TYRANT->SoundEvents.GLASS_BREAK;case INFERNAL_LORD->SoundEvents.BLAZE_SHOOT;case ASTRAL_WARDEN->SoundEvents.ELDER_GUARDIAN_CURSE;},0.28F,pitch());
   level().broadcastEntityEvent(this,(byte)62);
  }
  private void fx(net.minecraft.core.particles.ParticleOptions type,Player p){if(level() instanceof ServerLevel s)s.sendParticles(type,p.getX(),p.getY()+1,p.getZ(),32,.7,.8,.7,.08);}

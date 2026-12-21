@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IRI", "CBC", "IRI"],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" },
+    "C": { "item": "myinterestingworld:circuit_board" },
+    "B": { "item": "myinterestingworld:charged_battery" }
+  },
+  "result": { "item": "myinterestingworld:containment_device" }
+}

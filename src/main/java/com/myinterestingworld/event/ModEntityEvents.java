@@ -5,6 +5,7 @@ import com.myinterestingworld.entity.ArcaneWispEntity;
 import com.myinterestingworld.entity.VoidSorcererEntity;
 import com.myinterestingworld.entity.DomainBossEntity;
 import com.myinterestingworld.entity.CitadelGuardianEntity;
+import com.myinterestingworld.entity.MimicEntity;
 import com.myinterestingworld.registry.ModEntities;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -26,6 +27,7 @@ public final class ModEntityEvents {
         event.put(ModEntities.FROST_GUARDIAN.get(), CitadelGuardianEntity.createAttributes().build());
         event.put(ModEntities.INFERNAL_GUARDIAN.get(), CitadelGuardianEntity.createAttributes().build());
         event.put(ModEntities.ASTRAL_SENTINEL.get(), CitadelGuardianEntity.createAttributes().build());
+        event.put(ModEntities.THE_MIMIC.get(), MimicEntity.createAttributes().build());
     }
     private ModEntityEvents() {}
 }

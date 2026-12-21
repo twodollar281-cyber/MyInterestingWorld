@@ -25,6 +25,7 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModEntities.FROST_TYRANT.get(), DomainBossRenderer::new);
         event.registerEntityRenderer(ModEntities.INFERNAL_LORD.get(), DomainBossRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_WARDEN.get(), DomainBossRenderer::new);
+        event.registerEntityRenderer(ModEntities.THE_MIMIC.get(), MimicRenderer::new);
         event.registerEntityRenderer(ModEntities.KING_GUARDIAN.get(), CitadelGuardianRenderer::new);
         event.registerEntityRenderer(ModEntities.ROOT_GUARDIAN.get(), CitadelGuardianRenderer::new);
         event.registerEntityRenderer(ModEntities.FROST_GUARDIAN.get(), CitadelGuardianRenderer::new);
