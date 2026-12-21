@@ -6,11 +6,6 @@ on:
         description: Regenerate all boss voice clips
         required: false
         default: "true"
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "src/main/resources/assets/myinterestingworld/sounds/**"
 permissions:
   contents: write
 jobs:
