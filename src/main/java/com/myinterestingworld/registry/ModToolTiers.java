@@ -2,6 +2,7 @@ package com.myinterestingworld.registry;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Items;
+// Balanced material tiers for the Overworld crafting progression.
 public final class ModToolTiers {
  private ModToolTiers() {}
  private record SimpleTier(int uses,float speed,float damage,int level,int enchant,Ingredient repair) implements Tier {
