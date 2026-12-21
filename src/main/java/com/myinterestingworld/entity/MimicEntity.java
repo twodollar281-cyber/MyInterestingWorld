@@ -1,6 +1,7 @@
 package com.myinterestingworld.entity;
 
 import com.myinterestingworld.registry.ModItems;
+import com.myinterestingworld.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -28,11 +29,17 @@ public class MimicEntity extends Monster {
     private int introTicks;
     private int attackCooldown = 100;
     private int phase = 1;
+    private boolean decoy;
+    private int decoyLifetime = 260;
+    private int cloneCooldown = 180;
 
     public MimicEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = 250;
     }
+
+    public boolean isDecoy() { return this.decoy; }
+    public void makeDecoy() { this.decoy=true; this.introStarted=true; this.introTicks=0; this.xpReward=0; this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(32.0D); this.setHealth(32.0F); this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5.0D); this.getAttribute(Attributes.ARMOR).setBaseValue(1.0D); }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
@@ -59,6 +66,7 @@ public class MimicEntity extends Monster {
     public void tick() {
         super.tick();
         if (this.level().isClientSide || this.contained) return;
+        if (this.decoy) { if (--this.decoyLifetime<=0) { this.discard(); return; } Player prey=this.level().getNearestPlayer(this,28.0D); if(prey!=null)this.setTarget(prey); if(this.tickCount%12==0 && this.level() instanceof ServerLevel sl)sl.sendParticles(ParticleTypes.SMOKE,this.getX(),this.getY()+1.0D,this.getZ(),5,.25D,.5D,.25D,.015D); return; }
         Player nearby = this.level().getNearestPlayer(this, 24.0D);
         if (!this.introStarted && nearby instanceof ServerPlayer player) {
             this.introStarted = true;
@@ -82,6 +90,8 @@ public class MimicEntity extends Monster {
             return;
         }
         if (this.attackCooldown > 0) this.attackCooldown--;
+        if (this.cloneCooldown>0)this.cloneCooldown--;
+        if(this.phase>=2 && this.cloneCooldown<=0 && nearby instanceof ServerPlayer target){int cap=this.phase==3?3:2;long count=this.level().getEntitiesOfClass(MimicEntity.class,this.getBoundingBox().inflate(32.0D),MimicEntity::isDecoy).size();if(count<cap){int amount=this.phase==3?2:1;for(int i=0;i<amount && count+i<cap;i++){double angle=this.random.nextDouble()*Math.PI*2.0D;double dist=5.0D+this.random.nextDouble()*4.0D;MimicEntity clone=ModEntities.THE_MIMIC.get().create(this.level());if(clone!=null){clone.moveTo(target.getX()+Math.cos(angle)*dist,target.getY(),target.getZ()+Math.sin(angle)*dist,this.random.nextFloat()*360.0F,0);clone.makeDecoy();this.level().addFreshEntity(clone);}}}this.cloneCooldown=this.phase==3?125:190;target.displayClientMessage(Component.translatable("message.myinterestingworld.mimic.clones"),false);}
         if (this.getTarget() instanceof Player target && this.attackCooldown <= 0 && this.distanceToSqr(target) < 400.0D) {
             float ratio = this.getHealth() / this.getMaxHealth();
             int nextPhase = ratio <= 0.30F ? 3 : ratio <= 0.65F ? 2 : 1;
@@ -110,12 +120,15 @@ public class MimicEntity extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if(this.decoy){boolean hit=super.hurt(source,amount);if(this.isDeadOrDying())this.discard();return hit;}
         if (this.contained) return super.hurt(source, amount);
         float lockHealth = this.getMaxHealth() * 0.20F;
         if (this.getHealth() <= lockHealth + 0.01F) return false;
         float allowed = Math.min(amount, this.getHealth() - lockHealth);
         return allowed > 0.0F && super.hurt(source, allowed);
     }
+
+    @Override protected void dropAllDeathLoot(DamageSource source) { if(!this.decoy)super.dropAllDeathLoot(source); }
 
     public boolean canBeContained() {
         return !this.contained && this.getHealth() <= this.getMaxHealth() * 0.20F;

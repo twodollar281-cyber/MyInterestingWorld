@@ -14,6 +14,7 @@ public final class ClientModEvents {
         event.registerLayerDefinition(ArcaneWispModel.LAYER_LOCATION, ArcaneWispModel::createBodyLayer);
         event.registerLayerDefinition(VoidSorcererModel.LAYER_LOCATION, VoidSorcererModel::createBodyLayer);
         event.registerLayerDefinition(DomainBossModel.LAYER_LOCATION, DomainBossModel::createBodyLayer);
+        event.registerLayerDefinition(MimicModel.LAYER_LOCATION, MimicModel::createBodyLayer);
     }
 
     @SubscribeEvent
