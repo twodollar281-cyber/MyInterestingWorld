@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "myinterestingworld:block/relic_forge_side",
-    "down": "myinterestingworld:block/relic_forge_side",
-    "up": "myinterestingworld:block/relic_forge_top",
-    "north": "myinterestingworld:block/relic_forge_side",
-    "south": "myinterestingworld:block/relic_forge_side",
-    "east": "myinterestingworld:block/relic_forge_side",
-    "west": "myinterestingworld:block/relic_forge_side"
+    "particle": "myinterestingworld:item/copperite_ingot",
+    "down": "minecraft:block/obsidian",
+    "up": "myinterestingworld:item/astralite_crystal",
+    "north": "myinterestingworld:item/voidsteel_ingot",
+    "south": "myinterestingworld:item/voidsteel_ingot",
+    "east": "myinterestingworld:item/voidsteel_ingot",
+    "west": "myinterestingworld:item/voidsteel_ingot"
   }
 }
