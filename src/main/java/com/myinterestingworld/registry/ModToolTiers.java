@@ -4,6 +4,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Items;
 // Balanced material tiers for the Overworld crafting progression.
 // Boss relic tools use Netherite-level harvesting power.
+// This file is shared by every custom pickaxe and sword.
 public final class ModToolTiers {
  private ModToolTiers() {}
  private record SimpleTier(int uses,float speed,float damage,int level,int enchant,Ingredient repair) implements Tier {
