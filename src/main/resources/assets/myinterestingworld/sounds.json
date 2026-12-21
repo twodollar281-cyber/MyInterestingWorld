@@ -186,5 +186,37 @@
         "name": "myinterestingworld:bosses/void_sorcerer/ru_ru"
       }
     ]
+  },
+  "bosses.astral_warden.az_az": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.curse",
+        "type": "event"
+      }
+    ]
+  },
+  "bosses.astral_warden.tr_tr": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.curse",
+        "type": "event"
+      }
+    ]
+  },
+  "bosses.astral_warden.en_us": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.curse",
+        "type": "event"
+      }
+    ]
+  },
+  "bosses.astral_warden.ru_ru": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.curse",
+        "type": "event"
+      }
+    ]
   }
 }
