@@ -4,6 +4,7 @@ import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.block.UmbralGateBlock;
 import com.myinterestingworld.block.AstralGateBlock;
 import com.myinterestingworld.block.MimicGateBlock;
+import com.myinterestingworld.block.RelicForgeBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -16,6 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class ModBlocks {
  public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MyInterestingWorld.MOD_ID);
+ public static final RegistryObject<Block> RELIC_FORGE = BLOCKS.register("relic_forge", RelicForgeBlock::new);
  public static final RegistryObject<Block> UMBRAL_GATE = BLOCKS.register("umbral_gate", UmbralGateBlock::new);
  public static final RegistryObject<Block> ASTRAL_GATE = BLOCKS.register("astral_gate", AstralGateBlock::new);
  public static final RegistryObject<Block> MIMIC_GATE = BLOCKS.register("mimic_gate", MimicGateBlock::new);
