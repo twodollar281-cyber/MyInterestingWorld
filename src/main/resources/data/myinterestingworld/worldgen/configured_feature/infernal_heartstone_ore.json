@@ -1,0 +1,1 @@
+{"type":"minecraft:ore","config":{"size":4,"discard_chance_on_air_exposure":0.15,"targets":[{"target":{"predicate_type":"minecraft:tag_match","tag":"minecraft:base_stone_nether"},"state":{"Name":"myinterestingworld:infernal_heartstone_ore"}}]}}

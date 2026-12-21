@@ -96,5 +96,17 @@ public final class ModItems {
  public static final RegistryObject<Item> INFERNAL_LORD_SPAWN_EGG = ITEMS.register("infernal_lord_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.INFERNAL_LORD::get,0x4A160D,0xFF6A16,new Item.Properties().rarity(Rarity.EPIC)));
  private static RegistryObject<Item> spell(String id, SpellType type, Rarity rarity) { return ITEMS.register(id, () -> new SpellFocusItem(type, new Item.Properties().stacksTo(1).rarity(rarity))); }
  private static RegistryObject<Item> block(String id, RegistryObject<Block> block) { return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())); }
+ public static final RegistryObject<Item> COPPERITE_ORE_ITEM = block("copperite_ore", ModBlocks.COPPERITE_ORE);
+ public static final RegistryObject<Item> MOON_SILVER_ORE_ITEM = block("moon_silver_ore", ModBlocks.MOON_SILVER_ORE);
+ public static final RegistryObject<Item> COBALT_ORE_ITEM = block("cobalt_ore", ModBlocks.COBALT_ORE);
+ public static final RegistryObject<Item> MYTHRIL_ORE_ITEM = block("mythril_ore", ModBlocks.MYTHRIL_ORE);
+ public static final RegistryObject<Item> SUNSTONE_ORE_ITEM = block("sunstone_ore", ModBlocks.SUNSTONE_ORE);
+ public static final RegistryObject<Item> MOONSTONE_ORE_ITEM = block("moonstone_ore", ModBlocks.MOONSTONE_ORE);
+ public static final RegistryObject<Item> FROSTITE_ORE_ITEM = block("frostite_ore", ModBlocks.FROSTITE_ORE);
+ public static final RegistryObject<Item> INFERNAL_HEARTSTONE_ORE_ITEM = block("infernal_heartstone_ore", ModBlocks.INFERNAL_HEARTSTONE_ORE);
+ public static final RegistryObject<Item> ROOTHEART_ORE_ITEM = block("rootheart_ore", ModBlocks.ROOTHEART_ORE);
+ public static final RegistryObject<Item> VOIDSTEEL_ORE_ITEM = block("voidsteel_ore", ModBlocks.VOIDSTEEL_ORE);
+ public static final RegistryObject<Item> ASTRALITE_ORE_ITEM = block("astralite_ore", ModBlocks.ASTRALITE_ORE);
+ public static final RegistryObject<Item> MIMIC_GLASS_ORE_ITEM = block("mimic_glass_ore", ModBlocks.MIMIC_GLASS_ORE);
  private ModItems() {}
 }
