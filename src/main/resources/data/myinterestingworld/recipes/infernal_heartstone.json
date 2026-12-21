@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BIB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "I": {
+      "item": "myinterestingworld:infernal_essence"
+    }
+  },
+  "result": {
+    "item": "myinterestingworld:infernal_heartstone",
+    "count": 1
+  }
+}

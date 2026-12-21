@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "myinterestingworld:mimic_core"
+    }
+  },
+  "result": {
+    "item": "myinterestingworld:mimic_glass",
+    "count": 1
+  }
+}
