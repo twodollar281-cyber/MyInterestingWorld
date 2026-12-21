@@ -5,6 +5,7 @@ import pathlib
 import struct
 import zlib
 import sys
+import re
 
 ROOT = pathlib.Path("src/main/resources")
 errors = []
@@ -86,6 +87,15 @@ if sounds_path.exists():
                 file_path = ROOT / "assets/myinterestingworld/sounds" / (name.removeprefix("myinterestingworld:") + ".ogg")
                 if not file_path.is_file():
                     fail(f"{sounds_path}: {event} references missing audio file {file_path}")
+
+    # Every sound event registered in Java must have a matching sounds.json entry.
+    registry_source = pathlib.Path("src/main/java/com/myinterestingworld/registry/ModSounds.java")
+    if registry_source.is_file():
+        source = registry_source.read_text(encoding="utf-8")
+        registered = set(re.findall(r'register\("([^"]+)"\)', source))
+        missing_events = sorted(registered - sounds.keys())
+        for event in missing_events:
+            fail(f"{registry_source}: registered sound event '{event}' is missing from {sounds_path}")
 
 png = ROOT / "assets/myinterestingworld/textures/item/shadow_moss.png"
 if png.exists():
