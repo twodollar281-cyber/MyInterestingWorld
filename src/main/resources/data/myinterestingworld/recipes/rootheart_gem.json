@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "ERE",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "R": {
+      "item": "myinterestingworld:root_essence"
+    }
+  },
+  "result": {
+    "item": "myinterestingworld:rootheart_gem",
+    "count": 1
+  }
+}

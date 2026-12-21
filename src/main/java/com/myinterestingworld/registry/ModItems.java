@@ -19,6 +19,31 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class ModItems {
  public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MyInterestingWorld.MOD_ID);
+ public static final RegistryObject<Item> COPPERITE_INGOT = ITEMS.register("copperite_ingot", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> SILVER_INGOT = ITEMS.register("silver_ingot", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> COBALT_INGOT = ITEMS.register("cobalt_ingot", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> MYTHRIL_INGOT = ITEMS.register("mythril_ingot", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> SUNSTONE = ITEMS.register("sunstone", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> MOONSTONE = ITEMS.register("moonstone", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> FROSTITE_CRYSTAL = ITEMS.register("frostite_crystal", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> INFERNAL_HEARTSTONE = ITEMS.register("infernal_heartstone", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> ROOTHEART_GEM = ITEMS.register("rootheart_gem", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> VOIDSTEEL_INGOT = ITEMS.register("voidsteel_ingot", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> ASTRALITE_CRYSTAL = ITEMS.register("astralite_crystal", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> MIMIC_GLASS = ITEMS.register("mimic_glass", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+ public static final RegistryObject<Item> COPPERITE_PICKAXE = ITEMS.register("copperite_pickaxe", () -> new net.minecraft.world.item.PickaxeItem(ModToolTiers.COPPERITE, 1, -2.8F, new Item.Properties().durability(500).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> COPPERITE_SWORD = ITEMS.register("copperite_sword", () -> new net.minecraft.world.item.SwordItem(ModToolTiers.COPPERITE, 3, -2.4F, new Item.Properties().durability(500).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> SILVER_PICKAXE = ITEMS.register("silver_pickaxe", () -> new net.minecraft.world.item.PickaxeItem(ModToolTiers.SILVER, 2, -2.8F, new Item.Properties().durability(780).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> SILVER_SWORD = ITEMS.register("silver_sword", () -> new net.minecraft.world.item.SwordItem(ModToolTiers.SILVER, 4, -2.4F, new Item.Properties().durability(780).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> COBALT_PICKAXE = ITEMS.register("cobalt_pickaxe", () -> new net.minecraft.world.item.PickaxeItem(ModToolTiers.COBALT, 3, -2.8F, new Item.Properties().durability(1100).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> COBALT_SWORD = ITEMS.register("cobalt_sword", () -> new net.minecraft.world.item.SwordItem(ModToolTiers.COBALT, 5, -2.4F, new Item.Properties().durability(1100).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> MYTHRIL_PICKAXE = ITEMS.register("mythril_pickaxe", () -> new net.minecraft.world.item.PickaxeItem(ModToolTiers.MYTHRIL, 4, -2.8F, new Item.Properties().durability(1800).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> MYTHRIL_SWORD = ITEMS.register("mythril_sword", () -> new net.minecraft.world.item.SwordItem(ModToolTiers.MYTHRIL, 6, -2.4F, new Item.Properties().durability(1800).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> FROSTBITE_PICKAXE = ITEMS.register("frostbite_pickaxe", () -> new net.minecraft.world.item.PickaxeItem(net.minecraft.world.item.Tiers.NETHERITE, 5, -2.8F, new Item.Properties().durability(2300).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> INFERNAL_DRILL = ITEMS.register("infernal_drill", () -> new net.minecraft.world.item.PickaxeItem(net.minecraft.world.item.Tiers.NETHERITE, 5, -2.8F, new Item.Properties().durability(2500).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> ASTRAL_EXCAVATOR = ITEMS.register("astral_excavator", () -> new net.minecraft.world.item.PickaxeItem(net.minecraft.world.item.Tiers.NETHERITE, 6, -2.8F, new Item.Properties().durability(3000).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> MIMIC_RIPPER = ITEMS.register("mimic_ripper", () -> new net.minecraft.world.item.PickaxeItem(net.minecraft.world.item.Tiers.NETHERITE, 6, -2.8F, new Item.Properties().durability(2800).rarity(Rarity.EPIC)));
+ public static final RegistryObject<Item> RELIC_FORGE = ITEMS.register("relic_forge", () -> new BlockItem(ModBlocks.RELIC_FORGE.get(), new Item.Properties().rarity(Rarity.RARE)));
  public static final RegistryObject<Item> VOID_ESSENCE = ITEMS.register("void_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> KING_ESSENCE = ITEMS.register("king_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ROOT_ESSENCE = ITEMS.register("root_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
@@ -71,5 +96,17 @@ public final class ModItems {
  public static final RegistryObject<Item> INFERNAL_LORD_SPAWN_EGG = ITEMS.register("infernal_lord_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.INFERNAL_LORD::get,0x4A160D,0xFF6A16,new Item.Properties().rarity(Rarity.EPIC)));
  private static RegistryObject<Item> spell(String id, SpellType type, Rarity rarity) { return ITEMS.register(id, () -> new SpellFocusItem(type, new Item.Properties().stacksTo(1).rarity(rarity))); }
  private static RegistryObject<Item> block(String id, RegistryObject<Block> block) { return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())); }
+ public static final RegistryObject<Item> COPPERITE_ORE_ITEM = block("copperite_ore", ModBlocks.COPPERITE_ORE);
+ public static final RegistryObject<Item> MOON_SILVER_ORE_ITEM = block("moon_silver_ore", ModBlocks.MOON_SILVER_ORE);
+ public static final RegistryObject<Item> COBALT_ORE_ITEM = block("cobalt_ore", ModBlocks.COBALT_ORE);
+ public static final RegistryObject<Item> MYTHRIL_ORE_ITEM = block("mythril_ore", ModBlocks.MYTHRIL_ORE);
+ public static final RegistryObject<Item> SUNSTONE_ORE_ITEM = block("sunstone_ore", ModBlocks.SUNSTONE_ORE);
+ public static final RegistryObject<Item> MOONSTONE_ORE_ITEM = block("moonstone_ore", ModBlocks.MOONSTONE_ORE);
+ public static final RegistryObject<Item> FROSTITE_ORE_ITEM = block("frostite_ore", ModBlocks.FROSTITE_ORE);
+ public static final RegistryObject<Item> INFERNAL_HEARTSTONE_ORE_ITEM = block("infernal_heartstone_ore", ModBlocks.INFERNAL_HEARTSTONE_ORE);
+ public static final RegistryObject<Item> ROOTHEART_ORE_ITEM = block("rootheart_ore", ModBlocks.ROOTHEART_ORE);
+ public static final RegistryObject<Item> VOIDSTEEL_ORE_ITEM = block("voidsteel_ore", ModBlocks.VOIDSTEEL_ORE);
+ public static final RegistryObject<Item> ASTRALITE_ORE_ITEM = block("astralite_ore", ModBlocks.ASTRALITE_ORE);
+ public static final RegistryObject<Item> MIMIC_GLASS_ORE_ITEM = block("mimic_glass_ore", ModBlocks.MIMIC_GLASS_ORE);
  private ModItems() {}
 }

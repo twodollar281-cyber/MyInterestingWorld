@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "myinterestingworld:item/copperite_ingot",
+    "down": "minecraft:block/obsidian",
+    "up": "myinterestingworld:item/astralite_crystal",
+    "north": "myinterestingworld:item/voidsteel_ingot",
+    "south": "myinterestingworld:item/voidsteel_ingot",
+    "east": "myinterestingworld:item/voidsteel_ingot",
+    "west": "myinterestingworld:item/voidsteel_ingot"
+  }
+}

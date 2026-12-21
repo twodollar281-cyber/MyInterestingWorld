@@ -4,6 +4,7 @@ import com.myinterestingworld.MyInterestingWorld;
 import com.myinterestingworld.block.UmbralGateBlock;
 import com.myinterestingworld.block.AstralGateBlock;
 import com.myinterestingworld.block.MimicGateBlock;
+import com.myinterestingworld.block.RelicForgeBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -16,6 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class ModBlocks {
  public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MyInterestingWorld.MOD_ID);
+ public static final RegistryObject<Block> RELIC_FORGE = BLOCKS.register("relic_forge", RelicForgeBlock::new);
  public static final RegistryObject<Block> UMBRAL_GATE = BLOCKS.register("umbral_gate", UmbralGateBlock::new);
  public static final RegistryObject<Block> ASTRAL_GATE = BLOCKS.register("astral_gate", AstralGateBlock::new);
  public static final RegistryObject<Block> MIMIC_GATE = BLOCKS.register("mimic_gate", MimicGateBlock::new);
@@ -27,5 +29,17 @@ public final class ModBlocks {
  public static final RegistryObject<Block> CRYSTAL_LEAVES = BLOCKS.register("crystal_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()));
  public static final RegistryObject<Block> SHADOW_LOG = BLOCKS.register("shadow_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2.0F).sound(SoundType.WOOD)));
  public static final RegistryObject<Block> SHADOW_LEAVES = BLOCKS.register("shadow_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()));
+ public static final RegistryObject<Block> COPPERITE_ORE = BLOCKS.register("copperite_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> MOON_SILVER_ORE = BLOCKS.register("moon_silver_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> COBALT_ORE = BLOCKS.register("cobalt_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> MYTHRIL_ORE = BLOCKS.register("mythril_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> SUNSTONE_ORE = BLOCKS.register("sunstone_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> MOONSTONE_ORE = BLOCKS.register("moonstone_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> FROSTITE_ORE = BLOCKS.register("frostite_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> INFERNAL_HEARTSTONE_ORE = BLOCKS.register("infernal_heartstone_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> ROOTHEART_ORE = BLOCKS.register("rootheart_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> VOIDSTEEL_ORE = BLOCKS.register("voidsteel_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> ASTRALITE_ORE = BLOCKS.register("astralite_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> MIMIC_GLASS_ORE = BLOCKS.register("mimic_glass_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
  private ModBlocks() {}
 }

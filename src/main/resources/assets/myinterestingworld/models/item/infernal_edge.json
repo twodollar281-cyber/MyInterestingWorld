@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/handheld","textures":{"layer0":"minecraft:item/golden_sword"}}
+{"parent":"minecraft:item/handheld","textures":{"layer0":"myinterestingworld:item/infernal_edge"}}
