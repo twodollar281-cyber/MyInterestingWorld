@@ -25,6 +25,6 @@ public final class ModFluids {
  });
  public static final RegistryObject<FlowingFluid> MARSH_WATER_SOURCE = FLUIDS.register("marsh_water", () -> new ForgeFlowingFluid.Source(createProperties()));
  public static final RegistryObject<FlowingFluid> MARSH_WATER_FLOWING = FLUIDS.register("flowing_marsh_water", () -> new ForgeFlowingFluid.Flowing(createProperties()));
- public static final ForgeFlowingFluid.Properties MARSH_WATER_PROPERTIES = new ForgeFlowingFluid.Properties(MARSH_WATER_TYPE, MARSH_WATER_SOURCE, MARSH_WATER_FLOWING).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5).block(ModBlocks.MARSH_WATER_BLOCK).bucket(ModItems.MARSH_WATER_BUCKET);
+ private static ForgeFlowingFluid.Properties createProperties() { return new ForgeFlowingFluid.Properties(MARSH_WATER_TYPE, MARSH_WATER_SOURCE, MARSH_WATER_FLOWING).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5).block(ModBlocks.MARSH_WATER_BLOCK).bucket(ModItems.MARSH_WATER_BUCKET); }
  private ModFluids() {}
 }
