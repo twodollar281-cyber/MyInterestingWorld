@@ -11,9 +11,6 @@ import com.myinterestingworld.entity.VoidSorcererEntity;
 import com.myinterestingworld.entity.MimicEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.levelgen.structure.Structure;
-import java.util.Map;
 
 public final class ExplorerAtlasScreen extends Screen {
     private static final int CELLS = 25;
@@ -60,18 +57,7 @@ public final class ExplorerAtlasScreen extends Screen {
                 int px = mapLeft + col * CELL_SIZE;
                 int py = mapTop + row * CELL_SIZE;
                 graphics.fill(px, py, px + CELL_SIZE - 1, py + CELL_SIZE - 1, argb);
-                Map<Structure, ?> structures = minecraft.level.structureManager()
-                        .getAllStructuresAt(new BlockPos(x, height, z));
-                if (!structures.isEmpty()) {
-                    String id = minecraft.level.registryAccess().registryOrThrow(Registries.STRUCTURE)
-                            .getKey(structures.keySet().iterator().next()).getPath();
-                    int markerColor = id.contains("village") || id.contains("hamlet") ? 0xFFFFD34D
-                            : id.contains("castle") || id.contains("citadel") ? 0xFFE65B5B
-                            : id.contains("dungeon") || id.contains("ruin") || id.contains("crypt") ? 0xFFB78BFF
-                            : id.contains("gate") || id.contains("portal") ? 0xFF55DDE0
-                            : 0xFFF2F2F2;
-                    graphics.fill(px + 2, py + 2, px + CELL_SIZE - 2, py + CELL_SIZE - 2, markerColor);
-                }
+
             }
         }
 
