@@ -1,7 +1,7 @@
 {
   "has_precipitation": false,
   "temperature": 0.1,
-  "downfall": 0.0,
+  "downfall": 0,
   "effects": {
     "sky_color": 197379,
     "water_color": 263172,
@@ -11,7 +11,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 1800,
       "block_search_extent": 8,
-      "offset": 2.0
+      "offset": 2
     },
     "additions_sound": {
       "sound": "minecraft:ambient.soul_sand_valley.additions",
@@ -36,5 +36,19 @@
   },
   "spawn_costs": {},
   "carvers": {},
-  "features": [[], [], [], [], [], [], [], [], [], [], []]
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "myinterestingworld:biome_ground"
+    ]
+  ]
 }

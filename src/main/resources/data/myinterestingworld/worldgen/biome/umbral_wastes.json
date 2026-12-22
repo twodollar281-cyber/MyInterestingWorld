@@ -52,6 +52,8 @@
       "myinterestingworld:shadowed_marsh_tree",
       "myinterestingworld:umbral_ruin"
     ],
-    []
+    [
+      "myinterestingworld:biome_ground"
+    ]
   ]
 }
