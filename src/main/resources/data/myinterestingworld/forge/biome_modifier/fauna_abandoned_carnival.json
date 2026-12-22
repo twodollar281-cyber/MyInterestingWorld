@@ -1,0 +1,1 @@
+{"type":"forge:add_spawns","biomes":"myinterestingworld:abandoned_carnival","spawners":[{"type":"minecraft:bat","weight":14,"minCount":2,"maxCount":5},{"type":"minecraft:witch","weight":2,"minCount":1,"maxCount":1},{"type":"minecraft:spider","weight":6,"minCount":1,"maxCount":2}]}

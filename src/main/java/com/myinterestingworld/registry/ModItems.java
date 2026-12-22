@@ -52,6 +52,7 @@ public final class ModItems {
  public static final RegistryObject<Item> ASTRAL_ESSENCE = ITEMS.register("astral_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ARCANE_BRACELET = ITEMS.register("arcane_bracelet", () -> new ArcaneBraceletItem());
  public static final RegistryObject<Item> ADVENTURER_JOURNAL = ITEMS.register("adventurer_journal", () -> new QuestJournalItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> EXPLORER_ATLAS = ITEMS.register("explorer_atlas", () -> new com.myinterestingworld.item.ExplorerAtlasItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> UMBRAL_GATE = ITEMS.register("umbral_gate", () -> new BlockItem(ModBlocks.UMBRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ASTRAL_GATE = ITEMS.register("astral_gate", () -> new BlockItem(ModBlocks.ASTRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> MIMIC_GATE = ITEMS.register("mimic_gate", () -> new BlockItem(ModBlocks.MIMIC_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
@@ -108,5 +109,33 @@ public final class ModItems {
  public static final RegistryObject<Item> VOIDSTEEL_ORE_ITEM = block("voidsteel_ore", ModBlocks.VOIDSTEEL_ORE);
  public static final RegistryObject<Item> ASTRALITE_ORE_ITEM = block("astralite_ore", ModBlocks.ASTRALITE_ORE);
  public static final RegistryObject<Item> MIMIC_GLASS_ORE_ITEM = block("mimic_glass_ore", ModBlocks.MIMIC_GLASS_ORE);
+
+ public static final RegistryObject<Item> ENCHANTED_MOSS_SOIL_ITEM = block("enchanted_moss_soil", ModBlocks.ENCHANTED_MOSS_SOIL);
+ public static final RegistryObject<Item> CRYSTAL_CALCITE_ITEM = block("crystal_calcite", ModBlocks.CRYSTAL_CALCITE);
+ public static final RegistryObject<Item> MARSH_MUD_ITEM = block("marsh_mud", ModBlocks.MARSH_MUD);
+ public static final RegistryObject<Item> UMBRAL_ASH_ITEM = block("umbral_ash", ModBlocks.UMBRAL_ASH);
+ public static final RegistryObject<Item> ASTRAL_SOIL_ITEM = block("astral_soil", ModBlocks.ASTRAL_SOIL);
+ public static final RegistryObject<Item> CARNIVAL_ROT_ITEM = block("carnival_rot", ModBlocks.CARNIVAL_ROT);
+ public static final RegistryObject<Item> MARSH_WATER_BUCKET = ITEMS.register("marsh_water_bucket", () -> new net.minecraft.world.item.BucketItem(ModFluids.MARSH_WATER_SOURCE, new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+
+ public static final RegistryObject<Item> ENCHANTED_MOSS_STONE_ITEM = block("enchanted_moss_stone", ModBlocks.ENCHANTED_MOSS_STONE);
+ public static final RegistryObject<Item> CRYSTAL_DEEPSTONE_ITEM = block("crystal_deepstone", ModBlocks.CRYSTAL_DEEPSTONE);
+ public static final RegistryObject<Item> MARSH_SILTSTONE_ITEM = block("marsh_siltstone", ModBlocks.MARSH_SILTSTONE);
+ public static final RegistryObject<Item> UMBRAL_BEDROCK_ITEM = block("umbral_bedrock", ModBlocks.UMBRAL_BEDROCK);
+ public static final RegistryObject<Item> ASTRAL_GEODE_STONE_ITEM = block("astral_geode_stone", ModBlocks.ASTRAL_GEODE_STONE);
+ public static final RegistryObject<Item> CARNIVAL_COBBLE_ITEM = block("carnival_cobble", ModBlocks.CARNIVAL_COBBLE);
+
+ public static final RegistryObject<Item> MOON_BLOSSOM_PLANT_ITEM = block("moon_blossom_plant", ModBlocks.MOON_BLOSSOM_PLANT);
+ public static final RegistryObject<Item> CRYSTAL_SPIRE_PLANT_ITEM = block("crystal_spire_plant", ModBlocks.CRYSTAL_SPIRE_PLANT);
+ public static final RegistryObject<Item> MARSH_REEDS_ITEM = block("marsh_reeds", ModBlocks.MARSH_REEDS);
+ public static final RegistryObject<Item> UMBRAL_THORN_ITEM = block("umbral_thorn", ModBlocks.UMBRAL_THORN);
+ public static final RegistryObject<Item> ASTRAL_BLOOM_ITEM = block("astral_bloom", ModBlocks.ASTRAL_BLOOM);
+ public static final RegistryObject<Item> CARNIVAL_FUNGUS_ITEM = block("carnival_fungus", ModBlocks.CARNIVAL_FUNGUS);
+
+ public static final RegistryObject<Item> ENCHANTED_WATER_BUCKET=ITEMS.register("enchanted_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.ENCHANTED_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> CRYSTAL_WATER_BUCKET=ITEMS.register("crystal_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.CRYSTAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> UMBRAL_WATER_BUCKET=ITEMS.register("umbral_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.UMBRAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> ASTRAL_WATER_BUCKET=ITEMS.register("astral_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.ASTRAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> CARNIVAL_WATER_BUCKET=ITEMS.register("carnival_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.CARNIVAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
  private ModItems() {}
 }

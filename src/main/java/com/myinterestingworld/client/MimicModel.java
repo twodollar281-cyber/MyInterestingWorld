@@ -29,9 +29,24 @@ public final class MimicModel extends HierarchicalModel<MimicEntity> {
   head.yRot=yaw*Mth.DEG_TO_RAD;head.xRot=pitch*Mth.DEG_TO_RAD;
   rightLeg.xRot=Mth.cos(swing*.65F)*1.2F*amount;leftLeg.xRot=-rightLeg.xRot;
   rightArm.xRot=-.12F+Mth.cos(swing*.65F+(float)Math.PI)*.65F*amount;leftArm.xRot=-.12F+Mth.cos(swing*.65F)*.65F*amount;
-  body.zRot=Mth.sin(age*.08F)*.035F;hat.zRot=Mth.sin(age*.055F)*.045F;collar.y=Mth.sin(age*.12F)*.25F;bowTie.yRot=Mth.sin(age*.16F)*.08F;
-  if(e.getTarget()!=null){rightArm.xRot-=.18F;leftArm.xRot-=.18F;}
-  float attack=e.getAttackAnim(0);rightArm.xRot-=Mth.sin(attack*(float)Math.PI)*1.1F;leftArm.xRot-=Mth.sin(attack*(float)Math.PI)*.8F;
-  body.xRot=e.isDecoy()?.08F:0;head.zRot=e.isDecoy()?Mth.sin(age*.18F)*.12F:Mth.sin(age*.07F)*.025F;
+  float pulse=Mth.sin(age*.11F);
+  body.zRot=pulse*.045F; body.y=Mth.sin(age*.075F)*.18F;
+  hat.zRot=Mth.sin(age*.055F)*.07F; hat.xRot=Mth.sin(age*.09F)*.035F;
+  collar.y=Mth.sin(age*.12F)*.3F; bowTie.yRot=Mth.sin(age*.16F)*.11F;
+  if(e.getTarget()!=null){rightArm.xRot-=.28F;leftArm.xRot-=.28F;rightArm.zRot=-.12F;leftArm.zRot=.12F;}
+  float attack=e.getAttackAnim(0);
+  float slash=Mth.sin(attack*(float)Math.PI);
+  rightArm.xRot-=slash*1.55F; leftArm.xRot-=slash*1.05F;
+  rightArm.zRot-=slash*.35F; leftArm.zRot+=slash*.25F;
+  if(e.isDecoy()){
+   body.xRot=.12F+Mth.sin(age*.3F)*.07F; body.zRot=Mth.sin(age*.22F)*.11F;
+   head.zRot=Mth.sin(age*.24F)*.2F; head.xRot+=Mth.sin(age*.17F)*.08F;
+   rightArm.xRot=-.35F+Mth.sin(age*.19F)*.25F; leftArm.xRot=-.35F-Mth.sin(age*.21F)*.25F;
+   rightLeg.xRot=Mth.sin(age*.16F)*.12F; leftLeg.xRot=-rightLeg.xRot;
+  } else {
+   body.xRot=Mth.sin(age*.045F)*.025F;
+   head.zRot=Mth.sin(age*.07F)*.035F;
+   head.xRot+=Mth.sin(age*.035F)*.025F;
+  }
  }
 }

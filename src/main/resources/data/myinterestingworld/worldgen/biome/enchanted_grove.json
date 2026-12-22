@@ -38,8 +38,11 @@
     [],
     [
       "myinterestingworld:enchanted_grove_tree",
-      "myinterestingworld:settler_hamlet"
+      "myinterestingworld:settler_hamlet",
+      "myinterestingworld:biome_flora"
     ],
-    []
+    [
+      "myinterestingworld:biome_ground"
+    ]
   ]
 }
