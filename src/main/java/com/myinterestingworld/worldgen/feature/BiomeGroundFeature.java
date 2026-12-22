@@ -38,6 +38,15 @@ public final class BiomeGroundFeature extends Feature<NoneFeatureConfiguration> 
      changed++;
     }
 
+    Block deepRock=stoneFor(biome);
+    for(int depth=3;depth<=8;depth++){
+     BlockPos layer=surface.below(depth);
+     if(level.isOutsideBuildHeight(layer))break;
+     if(level.getBlockState(layer).is(Blocks.STONE)){
+      level.setBlock(layer,deepRock.defaultBlockState(),2);
+      changed++;
+     } else if(!level.getBlockState(layer).is(Blocks.DEEPSLATE)) break;
+    }
     if(biome.getPath().equals("shadowed_marsh")){
      BlockPos waterBase=level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG,column);
      for(int y=0;y<6;y++){
@@ -60,6 +69,15 @@ public final class BiomeGroundFeature extends Feature<NoneFeatureConfiguration> 
    ||level.getBlockState(pos).is(Blocks.PODZOL);
  }
 
+ private static Block stoneFor(ResourceLocation biome){
+  String id=biome.getPath();
+  if(id.equals("enchanted_grove"))return ModBlocks.ENCHANTED_MOSS_STONE.get();
+  if(id.equals("crystal_highlands"))return ModBlocks.CRYSTAL_DEEPSTONE.get();
+  if(id.equals("shadowed_marsh"))return ModBlocks.MARSH_SILTSTONE.get();
+  if(id.equals("umbral_wastes"))return ModBlocks.UMBRAL_BEDROCK.get();
+  if(id.equals("astral_gardens"))return ModBlocks.ASTRAL_GEODE_STONE.get();
+  return ModBlocks.CARNIVAL_COBBLE.get();
+ }
  private static Block materialFor(ResourceLocation biome){
   String id=biome.getPath();
   if(id.equals("enchanted_grove"))return ModBlocks.ENCHANTED_MOSS_SOIL.get();

@@ -50,5 +50,12 @@ public final class ModBlocks {
  public static final RegistryObject<Block> ASTRAL_SOIL = BLOCKS.register("astral_soil", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.AMETHYST)));
  public static final RegistryObject<Block> CARNIVAL_ROT = BLOCKS.register("carnival_rot", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.8F).sound(SoundType.MOSS)));
  public static final RegistryObject<LiquidBlock> MARSH_WATER_BLOCK = BLOCKS.register("marsh_water", () -> new LiquidBlock(() -> ModFluids.MARSH_WATER_SOURCE.get(), BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
+
+ public static final RegistryObject<Block> ENCHANTED_MOSS_STONE = BLOCKS.register("enchanted_moss_stone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2.2F,6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> CRYSTAL_DEEPSTONE = BLOCKS.register("crystal_deepstone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(3.0F,8.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> MARSH_SILTSTONE = BLOCKS.register("marsh_siltstone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(1.8F,5.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> UMBRAL_BEDROCK = BLOCKS.register("umbral_bedrock", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3.4F,9.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+ public static final RegistryObject<Block> ASTRAL_GEODE_STONE = BLOCKS.register("astral_geode_stone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(3.0F,8.0F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+ public static final RegistryObject<Block> CARNIVAL_COBBLE = BLOCKS.register("carnival_cobble", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.4F,6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
  private ModBlocks() {}
 }

@@ -117,5 +117,12 @@ public final class ModItems {
  public static final RegistryObject<Item> ASTRAL_SOIL_ITEM = block("astral_soil", ModBlocks.ASTRAL_SOIL);
  public static final RegistryObject<Item> CARNIVAL_ROT_ITEM = block("carnival_rot", ModBlocks.CARNIVAL_ROT);
  public static final RegistryObject<Item> MARSH_WATER_BUCKET = ITEMS.register("marsh_water_bucket", () -> new net.minecraft.world.item.BucketItem(ModFluids.MARSH_WATER_SOURCE, new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+
+ public static final RegistryObject<Item> ENCHANTED_MOSS_STONE_ITEM = block("enchanted_moss_stone", ModBlocks.ENCHANTED_MOSS_STONE);
+ public static final RegistryObject<Item> CRYSTAL_DEEPSTONE_ITEM = block("crystal_deepstone", ModBlocks.CRYSTAL_DEEPSTONE);
+ public static final RegistryObject<Item> MARSH_SILTSTONE_ITEM = block("marsh_siltstone", ModBlocks.MARSH_SILTSTONE);
+ public static final RegistryObject<Item> UMBRAL_BEDROCK_ITEM = block("umbral_bedrock", ModBlocks.UMBRAL_BEDROCK);
+ public static final RegistryObject<Item> ASTRAL_GEODE_STONE_ITEM = block("astral_geode_stone", ModBlocks.ASTRAL_GEODE_STONE);
+ public static final RegistryObject<Item> CARNIVAL_COBBLE_ITEM = block("carnival_cobble", ModBlocks.CARNIVAL_COBBLE);
  private ModItems() {}
 }
