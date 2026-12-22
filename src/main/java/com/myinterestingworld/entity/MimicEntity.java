@@ -4,6 +4,9 @@ import com.myinterestingworld.registry.ModItems;
 import com.myinterestingworld.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -29,7 +32,7 @@ public class MimicEntity extends Monster {
     private int introTicks;
     private int attackCooldown = 100;
     private int phase = 1;
-    private boolean decoy;
+    private static final EntityDataAccessor<Boolean> DECOY = SynchedEntityData.defineId(MimicEntity.class, EntityDataSerializers.BOOLEAN);
     private int decoyLifetime = 260;
     private int cloneCooldown = 180;
 
@@ -38,8 +41,10 @@ public class MimicEntity extends Monster {
         this.xpReward = 250;
     }
 
-    public boolean isDecoy() { return this.decoy; }
-    public void makeDecoy() { this.decoy=true; this.introStarted=true; this.introTicks=0; this.xpReward=0; this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(32.0D); this.setHealth(32.0F); this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5.0D); this.getAttribute(Attributes.ARMOR).setBaseValue(1.0D); }
+    @Override protected void defineSynchedData() { super.defineSynchedData(); this.entityData.define(DECOY, false); }
+
+    public boolean isDecoy() { return this.entityData.get(DECOY); }
+    public void makeDecoy() { this.entityData.set(DECOY, true); this.introStarted=true; this.introTicks=0; this.xpReward=0; this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(32.0D); this.setHealth(32.0F); this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5.0D); this.getAttribute(Attributes.ARMOR).setBaseValue(1.0D); }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
@@ -66,7 +71,7 @@ public class MimicEntity extends Monster {
     public void tick() {
         super.tick();
         if (this.level().isClientSide || this.contained) return;
-        if (this.decoy) { if (--this.decoyLifetime<=0) { this.discard(); return; } Player prey=this.level().getNearestPlayer(this,28.0D); if(prey!=null)this.setTarget(prey); if(this.tickCount%12==0 && this.level() instanceof ServerLevel sl)sl.sendParticles(ParticleTypes.SMOKE,this.getX(),this.getY()+1.0D,this.getZ(),5,.25D,.5D,.25D,.015D); return; }
+        if (this.isDecoy()) { if (--this.decoyLifetime<=0) { this.discard(); return; } Player prey=this.level().getNearestPlayer(this,28.0D); if(prey!=null)this.setTarget(prey); if(this.tickCount%12==0 && this.level() instanceof ServerLevel sl)sl.sendParticles(ParticleTypes.SMOKE,this.getX(),this.getY()+1.0D,this.getZ(),5,.25D,.5D,.25D,.015D); return; }
         Player nearby = this.level().getNearestPlayer(this, 24.0D);
         if (!this.introStarted && nearby instanceof ServerPlayer player) {
             this.introStarted = true;
@@ -154,7 +159,7 @@ public class MimicEntity extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if(this.decoy){boolean hit=super.hurt(source,amount);if(this.isDeadOrDying())this.discard();return hit;}
+        if(this.isDecoy()){boolean hit=super.hurt(source,amount);if(this.isDeadOrDying())this.discard();return hit;}
         if (this.contained) return super.hurt(source, amount);
         float lockHealth = this.getMaxHealth() * 0.20F;
         if (this.getHealth() <= lockHealth + 0.01F) return false;
@@ -162,7 +167,7 @@ public class MimicEntity extends Monster {
         return allowed > 0.0F && super.hurt(source, allowed);
     }
 
-    @Override protected void dropAllDeathLoot(DamageSource source) { if(!this.decoy)super.dropAllDeathLoot(source); }
+    @Override protected void dropAllDeathLoot(DamageSource source) { if(!this.isDecoy())super.dropAllDeathLoot(source); }
 
     public boolean canBeContained() {
         return !this.decoy && !this.contained && this.getHealth() <= this.getMaxHealth() * 0.20F;
