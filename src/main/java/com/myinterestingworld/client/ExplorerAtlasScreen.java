@@ -1,0 +1,78 @@
+package com.myinterestingworld.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.biome.Biome;
+
+public final class ExplorerAtlasScreen extends Screen {
+    private static final int CELLS = 25;
+    private static final int CELL_SIZE = 10;
+    private static final int MAP_SIZE = CELLS * CELL_SIZE;
+
+    public ExplorerAtlasScreen() {
+        super(Component.translatable("atlas.myinterestingworld.header"));
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(graphics);
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || minecraft.player == null) {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            return;
+        }
+
+        int left = (this.width - MAP_SIZE - 44) / 2;
+        int top = Math.max(42, (this.height - MAP_SIZE - 90) / 2);
+        int mapLeft = left + 22;
+        int mapTop = top + 38;
+        BlockPos origin = minecraft.player.blockPosition();
+        int scale = 8;
+
+        graphics.fill(left, top, left + MAP_SIZE + 44, mapTop + MAP_SIZE + 42, 0xE9161B25);
+        graphics.drawCenteredString(this.font, this.title, this.width / 2, top + 12, 0xFFFFD36A);
+
+        for (int row = 0; row < CELLS; row++) {
+            for (int col = 0; col < CELLS; col++) {
+                int dx = (col - CELLS / 2) * scale;
+                int dz = (row - CELLS / 2) * scale;
+                int x = origin.getX() + dx;
+                int z = origin.getZ() + dz;
+                Biome biome = minecraft.level.getBiome(new BlockPos(x, origin.getY(), z)).value();
+                int color = biome.getGrassColor(x, z);
+                int height = minecraft.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
+                int shade = Math.max(0, Math.min(35, (height - origin.getY()) / 2));
+                int red = Math.min(255, ((color >> 16) & 255) + shade);
+                int green = Math.min(255, ((color >> 8) & 255) + shade);
+                int blue = Math.min(255, (color & 255) + shade);
+                int argb = 0xFF000000 | (red << 16) | (green << 8) | blue;
+                int px = mapLeft + col * CELL_SIZE;
+                int py = mapTop + row * CELL_SIZE;
+                graphics.fill(px, py, px + CELL_SIZE - 1, py + CELL_SIZE - 1, argb);
+            }
+        }
+
+        int centerX = mapLeft + (CELLS / 2) * CELL_SIZE;
+        int centerY = mapTop + (CELLS / 2) * CELL_SIZE;
+        graphics.fill(centerX - 4, centerY - 1, centerX + 5, centerY + 2, 0xFFFFE34D);
+        graphics.fill(centerX - 1, centerY - 4, centerX + 2, centerY + 5, 0xFFFFE34D);
+        graphics.drawCenteredString(this.font,
+                Component.translatable("atlas.myinterestingworld.coordinates", origin.getX(), origin.getY(), origin.getZ()),
+                this.width / 2, mapTop + MAP_SIZE + 8, 0xFFE8E8E8);
+        graphics.drawCenteredString(this.font,
+                Component.translatable("atlas.myinterestingworld.scale", scale * CELLS, minecraft.level.dimension().location()),
+                this.width / 2, mapTop + MAP_SIZE + 22, 0xFFB8C7D9);
+        graphics.drawCenteredString(this.font,
+                Component.translatable("atlas.myinterestingworld.legend"), this.width / 2,
+                mapTop + MAP_SIZE + 34, 0xFFFFD36A);
+        super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}
