@@ -40,6 +40,8 @@
       "myinterestingworld:enchanted_grove_tree",
       "myinterestingworld:settler_hamlet"
     ],
-    []
+    [
+      "myinterestingworld:biome_ground"
+    ]
   ]
 }

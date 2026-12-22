@@ -109,5 +109,12 @@ public final class ModItems {
  public static final RegistryObject<Item> VOIDSTEEL_ORE_ITEM = block("voidsteel_ore", ModBlocks.VOIDSTEEL_ORE);
  public static final RegistryObject<Item> ASTRALITE_ORE_ITEM = block("astralite_ore", ModBlocks.ASTRALITE_ORE);
  public static final RegistryObject<Item> MIMIC_GLASS_ORE_ITEM = block("mimic_glass_ore", ModBlocks.MIMIC_GLASS_ORE);
+
+ public static final RegistryObject<Item> ENCHANTED_MOSS_SOIL_ITEM = block("enchanted_moss_soil", ModBlocks.ENCHANTED_MOSS_SOIL);
+ public static final RegistryObject<Item> CRYSTAL_CALCITE_ITEM = block("crystal_calcite", ModBlocks.CRYSTAL_CALCITE);
+ public static final RegistryObject<Item> MARSH_MUD_ITEM = block("marsh_mud", ModBlocks.MARSH_MUD);
+ public static final RegistryObject<Item> UMBRAL_ASH_ITEM = block("umbral_ash", ModBlocks.UMBRAL_ASH);
+ public static final RegistryObject<Item> ASTRAL_SOIL_ITEM = block("astral_soil", ModBlocks.ASTRAL_SOIL);
+ public static final RegistryObject<Item> CARNIVAL_ROT_ITEM = block("carnival_rot", ModBlocks.CARNIVAL_ROT);
  private ModItems() {}
 }

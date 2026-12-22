@@ -21,5 +21,6 @@ public final class ModFeatures {
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> WAYFARER_SHRINE=FEATURES.register("wayfarer_shrine",WayfarerShrineFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> RANGER_WATCHTOWER=FEATURES.register("ranger_watchtower",RangerWatchtowerFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> WANDERER_CAMP=FEATURES.register("wanderer_camp",WandererCampFeature::new);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> BIOME_GROUND=FEATURES.register("biome_ground",com.myinterestingworld.worldgen.feature.BiomeGroundFeature::new);
  private ModFeatures(){}
 }

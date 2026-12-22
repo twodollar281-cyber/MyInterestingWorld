@@ -41,5 +41,12 @@ public final class ModBlocks {
  public static final RegistryObject<Block> VOIDSTEEL_ORE = BLOCKS.register("voidsteel_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
  public static final RegistryObject<Block> ASTRALITE_ORE = BLOCKS.register("astralite_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
  public static final RegistryObject<Block> MIMIC_GLASS_ORE = BLOCKS.register("mimic_glass_ore", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.2F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+ public static final RegistryObject<Block> ENCHANTED_MOSS_SOIL = BLOCKS.register("enchanted_moss_soil", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.7F).sound(SoundType.MOSS)));
+ public static final RegistryObject<Block> CRYSTAL_CALCITE = BLOCKS.register("crystal_calcite", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(1.4F).sound(SoundType.CALCITE)));
+ public static final RegistryObject<Block> MARSH_MUD = BLOCKS.register("marsh_mud", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.6F).sound(SoundType.MUD)));
+ public static final RegistryObject<Block> UMBRAL_ASH = BLOCKS.register("umbral_ash", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.8F).sound(SoundType.SOUL_SAND)));
+ public static final RegistryObject<Block> ASTRAL_SOIL = BLOCKS.register("astral_soil", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.AMETHYST)));
+ public static final RegistryObject<Block> CARNIVAL_ROT = BLOCKS.register("carnival_rot", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.8F).sound(SoundType.MOSS)));
  private ModBlocks() {}
 }
