@@ -170,7 +170,7 @@ public class MimicEntity extends Monster {
     @Override protected void dropAllDeathLoot(DamageSource source) { if(!this.isDecoy())super.dropAllDeathLoot(source); }
 
     public boolean canBeContained() {
-        return !this.decoy && !this.contained && this.getHealth() <= this.getMaxHealth() * 0.20F;
+        return !this.isDecoy() && !this.contained && this.getHealth() <= this.getMaxHealth() * 0.20F;
     }
 
     public void finishContainment(Player player) {
