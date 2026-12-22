@@ -1,0 +1,1 @@
+{"type":"forge:add_spawns","biomes":"myinterestingworld:enchanted_grove","spawners":[{"type":"minecraft:fox","weight":10,"minCount":2,"maxCount":3},{"type":"minecraft:bee","weight":7,"minCount":2,"maxCount":4},{"type":"minecraft:rabbit","weight":9,"minCount":2,"maxCount":4}]}
