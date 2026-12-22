@@ -52,6 +52,7 @@ public final class ModItems {
  public static final RegistryObject<Item> ASTRAL_ESSENCE = ITEMS.register("astral_essence", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ARCANE_BRACELET = ITEMS.register("arcane_bracelet", () -> new ArcaneBraceletItem());
  public static final RegistryObject<Item> ADVENTURER_JOURNAL = ITEMS.register("adventurer_journal", () -> new QuestJournalItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+ public static final RegistryObject<Item> EXPLORER_ATLAS = ITEMS.register("explorer_atlas", () -> new com.myinterestingworld.item.ExplorerAtlasItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
  public static final RegistryObject<Item> UMBRAL_GATE = ITEMS.register("umbral_gate", () -> new BlockItem(ModBlocks.UMBRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> ASTRAL_GATE = ITEMS.register("astral_gate", () -> new BlockItem(ModBlocks.ASTRAL_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
  public static final RegistryObject<Item> MIMIC_GATE = ITEMS.register("mimic_gate", () -> new BlockItem(ModBlocks.MIMIC_GATE.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
