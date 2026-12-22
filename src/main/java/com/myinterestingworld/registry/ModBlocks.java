@@ -7,6 +7,7 @@ import com.myinterestingworld.block.MimicGateBlock;
 import com.myinterestingworld.block.RelicForgeBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -48,5 +49,6 @@ public final class ModBlocks {
  public static final RegistryObject<Block> UMBRAL_ASH = BLOCKS.register("umbral_ash", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.8F).sound(SoundType.SOUL_SAND)));
  public static final RegistryObject<Block> ASTRAL_SOIL = BLOCKS.register("astral_soil", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.AMETHYST)));
  public static final RegistryObject<Block> CARNIVAL_ROT = BLOCKS.register("carnival_rot", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.8F).sound(SoundType.MOSS)));
+ public static final RegistryObject<LiquidBlock> MARSH_WATER_BLOCK = BLOCKS.register("marsh_water", () -> new LiquidBlock(() -> ModFluids.MARSH_WATER_SOURCE.get(), BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
  private ModBlocks() {}
 }

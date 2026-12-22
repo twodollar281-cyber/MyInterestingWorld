@@ -116,5 +116,6 @@ public final class ModItems {
  public static final RegistryObject<Item> UMBRAL_ASH_ITEM = block("umbral_ash", ModBlocks.UMBRAL_ASH);
  public static final RegistryObject<Item> ASTRAL_SOIL_ITEM = block("astral_soil", ModBlocks.ASTRAL_SOIL);
  public static final RegistryObject<Item> CARNIVAL_ROT_ITEM = block("carnival_rot", ModBlocks.CARNIVAL_ROT);
+ public static final RegistryObject<Item> MARSH_WATER_BUCKET = ITEMS.register("marsh_water_bucket", () -> new net.minecraft.world.item.BucketItem(ModFluids.MARSH_WATER_SOURCE, new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
  private ModItems() {}
 }

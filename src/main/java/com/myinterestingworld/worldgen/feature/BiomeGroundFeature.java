@@ -19,7 +19,18 @@ public final class BiomeGroundFeature extends Feature<NoneFeatureConfiguration> 
    if(x*x+z*z>r*r||c.random().nextFloat()>0.82F)continue;
    BlockPos p=l.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG,o.offset(x,0,z)).below();
    if(!l.isOutsideBuildHeight(p)&&(l.getBlockState(p).is(Blocks.GRASS_BLOCK)||l.getBlockState(p).is(Blocks.DIRT)||l.getBlockState(p).is(Blocks.COARSE_DIRT)||l.getBlockState(p).is(Blocks.PODZOL))){l.setBlock(p,m.defaultBlockState(),2);changed++;}
-  }return changed>0;
+  }
+  if(id.getPath().equals("shadowed_marsh")){
+   for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++){
+    if(x*x+z*z>r*r)continue;
+    BlockPos waterBase=l.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG,o.offset(x,0,z));
+    for(int y=0;y<6;y++){
+     BlockPos wp=waterBase.above(y);
+     if(l.getBlockState(wp).is(Blocks.WATER)){l.setBlock(wp,ModBlocks.MARSH_WATER_BLOCK.get().defaultBlockState(),2);changed++;}
+    }
+   }
+  }
+  return changed>0;
  }
  private static Block material(ResourceLocation id){String s=id.getPath();
   if(s.equals("enchanted_grove"))return ModBlocks.ENCHANTED_MOSS_SOIL.get();
