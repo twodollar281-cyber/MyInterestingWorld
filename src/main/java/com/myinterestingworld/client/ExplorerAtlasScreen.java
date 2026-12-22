@@ -40,7 +40,7 @@ public final class ExplorerAtlasScreen extends Screen {
         BlockPos origin = minecraft.player.blockPosition();
         int scale = 8;
 
-        graphics.fill(left, top, left + MAP_SIZE + 44, mapTop + MAP_SIZE + 56, 0xE9161B25);
+        graphics.fill(left, top, left + MAP_SIZE + 44, mapTop + MAP_SIZE + 68, 0xE9161B25);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, top + 12, 0xFFFFD36A);
 
         for (int row = 0; row < CELLS; row++) {
@@ -112,6 +112,9 @@ public final class ExplorerAtlasScreen extends Screen {
         graphics.drawCenteredString(this.font,
                 Component.translatable("atlas.myinterestingworld.marker_legend"), this.width / 2,
                 mapTop + MAP_SIZE + 46, 0xFFE8E8E8);
+        graphics.drawCenteredString(this.font,
+                Component.translatable("atlas.myinterestingworld.boss_legend"), this.width / 2,
+                mapTop + MAP_SIZE + 58, 0xFFFF8ACB);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
