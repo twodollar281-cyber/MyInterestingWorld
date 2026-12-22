@@ -57,5 +57,12 @@ public final class ModBlocks {
  public static final RegistryObject<Block> UMBRAL_BEDROCK = BLOCKS.register("umbral_bedrock", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3.4F,9.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
  public static final RegistryObject<Block> ASTRAL_GEODE_STONE = BLOCKS.register("astral_geode_stone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(3.0F,8.0F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
  public static final RegistryObject<Block> CARNIVAL_COBBLE = BLOCKS.register("carnival_cobble", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.4F,6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+ public static final RegistryObject<Block> MOON_BLOSSOM_PLANT = BLOCKS.register("moon_blossom_plant", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS)));
+ public static final RegistryObject<Block> CRYSTAL_SPIRE_PLANT = BLOCKS.register("crystal_spire_plant", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak().sound(SoundType.AMETHYST)));
+ public static final RegistryObject<Block> MARSH_REEDS = BLOCKS.register("marsh_reeds", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS)));
+ public static final RegistryObject<Block> UMBRAL_THORN = BLOCKS.register("umbral_thorn", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.AZALEA)));
+ public static final RegistryObject<Block> ASTRAL_BLOOM = BLOCKS.register("astral_bloom", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.AMETHYST)));
+ public static final RegistryObject<Block> CARNIVAL_FUNGUS = BLOCKS.register("carnival_fungus", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noCollission().instabreak().sound(SoundType.FUNGUS)));
  private ModBlocks() {}
 }

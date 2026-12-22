@@ -124,5 +124,12 @@ public final class ModItems {
  public static final RegistryObject<Item> UMBRAL_BEDROCK_ITEM = block("umbral_bedrock", ModBlocks.UMBRAL_BEDROCK);
  public static final RegistryObject<Item> ASTRAL_GEODE_STONE_ITEM = block("astral_geode_stone", ModBlocks.ASTRAL_GEODE_STONE);
  public static final RegistryObject<Item> CARNIVAL_COBBLE_ITEM = block("carnival_cobble", ModBlocks.CARNIVAL_COBBLE);
+
+ public static final RegistryObject<Item> MOON_BLOSSOM_PLANT_ITEM = block("moon_blossom_plant", ModBlocks.MOON_BLOSSOM_PLANT);
+ public static final RegistryObject<Item> CRYSTAL_SPIRE_PLANT_ITEM = block("crystal_spire_plant", ModBlocks.CRYSTAL_SPIRE_PLANT);
+ public static final RegistryObject<Item> MARSH_REEDS_ITEM = block("marsh_reeds", ModBlocks.MARSH_REEDS);
+ public static final RegistryObject<Item> UMBRAL_THORN_ITEM = block("umbral_thorn", ModBlocks.UMBRAL_THORN);
+ public static final RegistryObject<Item> ASTRAL_BLOOM_ITEM = block("astral_bloom", ModBlocks.ASTRAL_BLOOM);
+ public static final RegistryObject<Item> CARNIVAL_FUNGUS_ITEM = block("carnival_fungus", ModBlocks.CARNIVAL_FUNGUS);
  private ModItems() {}
 }

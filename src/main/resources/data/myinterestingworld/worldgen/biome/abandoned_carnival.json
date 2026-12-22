@@ -46,7 +46,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "myinterestingworld:biome_flora"
+    ],
     [
       "myinterestingworld:biome_ground"
     ]
