@@ -6,6 +6,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import java.util.Map;
 
 public final class ExplorerAtlasScreen extends Screen {
     private static final int CELLS = 25;
@@ -32,7 +35,7 @@ public final class ExplorerAtlasScreen extends Screen {
         BlockPos origin = minecraft.player.blockPosition();
         int scale = 8;
 
-        graphics.fill(left, top, left + MAP_SIZE + 44, mapTop + MAP_SIZE + 42, 0xE9161B25);
+        graphics.fill(left, top, left + MAP_SIZE + 44, mapTop + MAP_SIZE + 56, 0xE9161B25);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, top + 12, 0xFFFFD36A);
 
         for (int row = 0; row < CELLS; row++) {
@@ -52,6 +55,18 @@ public final class ExplorerAtlasScreen extends Screen {
                 int px = mapLeft + col * CELL_SIZE;
                 int py = mapTop + row * CELL_SIZE;
                 graphics.fill(px, py, px + CELL_SIZE - 1, py + CELL_SIZE - 1, argb);
+                Map<Structure, ?> structures = minecraft.level.structureManager()
+                        .getAllStructuresAt(new BlockPos(x, height, z));
+                if (!structures.isEmpty()) {
+                    String id = minecraft.level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                            .getKey(structures.keySet().iterator().next()).getPath();
+                    int markerColor = id.contains("village") || id.contains("hamlet") ? 0xFFFFD34D
+                            : id.contains("castle") || id.contains("citadel") ? 0xFFE65B5B
+                            : id.contains("dungeon") || id.contains("ruin") || id.contains("crypt") ? 0xFFB78BFF
+                            : id.contains("gate") || id.contains("portal") ? 0xFF55DDE0
+                            : 0xFFF2F2F2;
+                    graphics.fill(px + 2, py + 2, px + CELL_SIZE - 2, py + CELL_SIZE - 2, markerColor);
+                }
             }
         }
 
@@ -68,6 +83,9 @@ public final class ExplorerAtlasScreen extends Screen {
         graphics.drawCenteredString(this.font,
                 Component.translatable("atlas.myinterestingworld.legend"), this.width / 2,
                 mapTop + MAP_SIZE + 34, 0xFFFFD36A);
+        graphics.drawCenteredString(this.font,
+                Component.translatable("atlas.myinterestingworld.marker_legend"), this.width / 2,
+                mapTop + MAP_SIZE + 46, 0xFFE8E8E8);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
