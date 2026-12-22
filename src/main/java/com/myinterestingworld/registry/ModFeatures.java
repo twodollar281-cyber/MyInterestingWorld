@@ -5,6 +5,7 @@ import com.myinterestingworld.worldgen.feature.AstralTempleFeature;
 import com.myinterestingworld.worldgen.feature.SettlerHamletFeature;
 import com.myinterestingworld.worldgen.feature.MimicEntranceFeature;
 import com.myinterestingworld.worldgen.feature.WayfarerShrineFeature;
+import com.myinterestingworld.worldgen.feature.RangerWatchtowerFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.registries.DeferredRegister;
@@ -17,5 +18,6 @@ public final class ModFeatures {
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> SETTLER_HAMLET=FEATURES.register("settler_hamlet",SettlerHamletFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> MIMIC_ENTRANCE=FEATURES.register("mimic_entrance",MimicEntranceFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> WAYFARER_SHRINE=FEATURES.register("wayfarer_shrine",WayfarerShrineFeature::new);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> RANGER_WATCHTOWER=FEATURES.register("ranger_watchtower",RangerWatchtowerFeature::new);
  private ModFeatures(){}
 }
