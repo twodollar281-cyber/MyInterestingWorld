@@ -47,12 +47,13 @@ public final class BiomeGroundFeature extends Feature<NoneFeatureConfiguration> 
       changed++;
      } else if(!level.getBlockState(layer).is(Blocks.DEEPSLATE)) break;
     }
-    if(biome.getPath().equals("shadowed_marsh")){
-     BlockPos waterBase=level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG,column);
+    BlockPos waterBase=level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG,column);
+    Block customWater=waterFor(biome);
+    if(customWater!=null){
      for(int y=0;y<6;y++){
       BlockPos water=waterBase.above(y);
       if(level.getBlockState(water).is(Blocks.WATER)){
-       level.setBlock(water,ModBlocks.MARSH_WATER_BLOCK.get().defaultBlockState(),2);
+       level.setBlock(water,customWater.defaultBlockState(),2);
        changed++;
       }
      }
@@ -69,6 +70,17 @@ public final class BiomeGroundFeature extends Feature<NoneFeatureConfiguration> 
    ||level.getBlockState(pos).is(Blocks.PODZOL);
  }
 
+ private static Block waterFor(ResourceLocation biome){
+  switch(biome.getPath()){
+   case "enchanted_grove":return ModBlocks.ENCHANTED_WATER_BLOCK.get();
+   case "crystal_highlands":return ModBlocks.CRYSTAL_WATER_BLOCK.get();
+   case "shadowed_marsh":return ModBlocks.MARSH_WATER_BLOCK.get();
+   case "umbral_wastes":return ModBlocks.UMBRAL_WATER_BLOCK.get();
+   case "astral_gardens":return ModBlocks.ASTRAL_WATER_BLOCK.get();
+   case "abandoned_carnival":return ModBlocks.CARNIVAL_WATER_BLOCK.get();
+   default:return null;
+  }
+ }
  private static Block stoneFor(ResourceLocation biome){
   String id=biome.getPath();
   if(id.equals("enchanted_grove"))return ModBlocks.ENCHANTED_MOSS_STONE.get();

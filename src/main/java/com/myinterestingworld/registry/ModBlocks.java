@@ -64,5 +64,11 @@ public final class ModBlocks {
  public static final RegistryObject<Block> UMBRAL_THORN = BLOCKS.register("umbral_thorn", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.AZALEA)));
  public static final RegistryObject<Block> ASTRAL_BLOOM = BLOCKS.register("astral_bloom", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.AMETHYST)));
  public static final RegistryObject<Block> CARNIVAL_FUNGUS = BLOCKS.register("carnival_fungus", () -> new com.myinterestingworld.block.BiomePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noCollission().instabreak().sound(SoundType.FUNGUS)));
+
+ public static final RegistryObject<LiquidBlock> ENCHANTED_WATER_BLOCK=BLOCKS.register("enchanted_water",()->new LiquidBlock(()->ModFluids.ENCHANTED_WATER_SOURCE.get(),BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
+ public static final RegistryObject<LiquidBlock> CRYSTAL_WATER_BLOCK=BLOCKS.register("crystal_water",()->new LiquidBlock(()->ModFluids.CRYSTAL_WATER_SOURCE.get(),BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
+ public static final RegistryObject<LiquidBlock> UMBRAL_WATER_BLOCK=BLOCKS.register("umbral_water",()->new LiquidBlock(()->ModFluids.UMBRAL_WATER_SOURCE.get(),BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
+ public static final RegistryObject<LiquidBlock> ASTRAL_WATER_BLOCK=BLOCKS.register("astral_water",()->new LiquidBlock(()->ModFluids.ASTRAL_WATER_SOURCE.get(),BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
+ public static final RegistryObject<LiquidBlock> CARNIVAL_WATER_BLOCK=BLOCKS.register("carnival_water",()->new LiquidBlock(()->ModFluids.CARNIVAL_WATER_SOURCE.get(),BlockBehaviour.Properties.of().noCollission().strength(100.0F).noLootTable()));
  private ModBlocks() {}
 }

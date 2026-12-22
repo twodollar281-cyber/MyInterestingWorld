@@ -131,5 +131,11 @@ public final class ModItems {
  public static final RegistryObject<Item> UMBRAL_THORN_ITEM = block("umbral_thorn", ModBlocks.UMBRAL_THORN);
  public static final RegistryObject<Item> ASTRAL_BLOOM_ITEM = block("astral_bloom", ModBlocks.ASTRAL_BLOOM);
  public static final RegistryObject<Item> CARNIVAL_FUNGUS_ITEM = block("carnival_fungus", ModBlocks.CARNIVAL_FUNGUS);
+
+ public static final RegistryObject<Item> ENCHANTED_WATER_BUCKET=ITEMS.register("enchanted_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.ENCHANTED_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> CRYSTAL_WATER_BUCKET=ITEMS.register("crystal_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.CRYSTAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> UMBRAL_WATER_BUCKET=ITEMS.register("umbral_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.UMBRAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> ASTRAL_WATER_BUCKET=ITEMS.register("astral_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.ASTRAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+ public static final RegistryObject<Item> CARNIVAL_WATER_BUCKET=ITEMS.register("carnival_water_bucket",()->new net.minecraft.world.item.BucketItem(ModFluids.CARNIVAL_WATER_SOURCE,new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
  private ModItems() {}
 }
