@@ -1,16 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "SCP",
+    "SPS",
     "MKM",
-    "P S"
+    "SAS"
   ],
   "key": {
     "S": {
       "item": "minecraft:stick"
-    },
-    "C": {
-      "item": "myinterestingworld:crystal_shard"
     },
     "P": {
       "item": "minecraft:paper"
@@ -20,6 +17,9 @@
     },
     "K": {
       "item": "minecraft:compass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
     }
   },
   "result": {
