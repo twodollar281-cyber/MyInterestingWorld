@@ -27,7 +27,9 @@ The Relic Forge is not a second ordinary crafting table: it accepts smithing-tra
 - Craft the Adventurer Journal from a book, paper and an Amethyst Shard to track the Elder's main story and Scout side adventure.
 - Craft the Explorer Atlas from a map, compass, paper, sticks and an Amethyst Shard.
 - Search vanilla Overworld biomes as well as the mod's own biomes for ore, shrines, camps, watchtowers, hamlets and the Forgotten Armory.
-- The Forgotten Armory is a rare Overworld ruin with a chest containing a mixed equipment and material loot pool.
+- The Forgotten Armory is a rare Overworld ruin with a chest containing modded swords and pickaxes across several progression tiers, plus materials and occasional rare excavation tools.
+- Frontier caches and ranger watchtowers can provide early Copperite tools; shrines and camps provide modest tier-appropriate equipment.
+- Settler Hamlets are registered as an Overworld surface feature, so their houses and named villagers can appear in vanilla biomes.
 
 ## 5. Bosses and endgame materials
 
