@@ -24,8 +24,8 @@ The Relic Forge is not a second ordinary crafting table: it accepts smithing-tra
 
 ## 4. Explore, map and take quests
 
-- Craft the Adventurer Journal to track the Elder's main story and Scout side adventure.
-- Craft the Explorer Atlas from a map, compass, paper, sticks and a Crystal Shard.
+- Craft the Adventurer Journal from a book, paper and an Amethyst Shard to track the Elder's main story and Scout side adventure.
+- Craft the Explorer Atlas from a map, compass, paper, sticks and an Amethyst Shard.
 - Search vanilla Overworld biomes as well as the mod's own biomes for ore, shrines, camps, watchtowers, hamlets and the Forgotten Armory.
 - The Forgotten Armory is a rare Overworld ruin with a chest containing a mixed equipment and material loot pool.
 
