@@ -1,1 +1,83 @@
-{"type":"minecraft:chest","pools":[{"rolls":{"min":3,"max":5},"entries":[{"type":"minecraft:item","name":"minecraft:iron_ingot","weight":12},{"type":"minecraft:item","name":"minecraft:gold_ingot","weight":7},{"type":"minecraft:item","name":"minecraft:diamond","weight":2},{"type":"minecraft:item","name":"minecraft:emerald","weight":5},{"type":"minecraft:item","name":"minecraft:bread","weight":10},{"type":"minecraft:item","name":"minecraft:golden_apple","weight":2},{"type":"minecraft:item","name":"myinterestingworld:arcane_crystal","weight":5},{"type":"minecraft:item","name":"myinterestingworld:moon_blossom","weight":6},{"type":"minecraft:item","name":"myinterestingworld:crystal_shard","weight":7},{"type":"minecraft:item","name":"myinterestingworld:copperite_ingot","weight":6},{"type":"minecraft:item","name":"myinterestingworld:silver_ingot","weight":4}]}]}
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:arcane_crystal",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:moon_blossom",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:crystal_shard",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:copperite_ingot",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_ingot",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_sword",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_pickaxe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_sword",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
