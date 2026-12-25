@@ -1,1 +1,12 @@
-{"replace":false,"values":["myinterestingworld:glowing_crystal_ore"]}
+{
+  "replace": false,
+  "values": [
+    "myinterestingworld:glowing_crystal_ore",
+    "myinterestingworld:copperite_ore",
+    "myinterestingworld:moon_silver_ore",
+    "myinterestingworld:cobalt_ore",
+    "myinterestingworld:sunstone_ore",
+    "myinterestingworld:moonstone_ore",
+    "myinterestingworld:frostite_ore"
+  ]
+}
