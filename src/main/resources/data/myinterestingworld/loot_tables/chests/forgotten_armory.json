@@ -146,6 +146,61 @@
           "type": "minecraft:item",
           "name": "minecraft:golden_apple",
           "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:copperite_pickaxe",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:copperite_sword",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_pickaxe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_sword",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_pickaxe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_sword",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:mythril_pickaxe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:frostbite_pickaxe",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:infernal_drill",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:astral_excavator",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:mimic_ripper",
+          "weight": 1
         }
       ]
     }
