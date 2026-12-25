@@ -1,14 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "AAA",
-    "A A",
-    "A A"
-  ],
-  "key": {
-    "A": {
-      "item": "myinterestingworld:crystal_shard"
-    }
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "addition": {
+    "item": "myinterestingworld:arcane_crystal"
   },
   "result": {
     "item": "myinterestingworld:arcane_leggings"

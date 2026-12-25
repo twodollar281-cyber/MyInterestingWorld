@@ -1,0 +1,208 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 4,
+        "max": 7
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_ingot",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:mythril_ingot",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:arcane_crystal",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:frostite_crystal",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:arcane_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:arcane_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_sword",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:mythril_sword",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:fire_focus",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:frost_focus",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.35
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:copperite_pickaxe",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:copperite_sword",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_pickaxe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:silver_sword",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_pickaxe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:cobalt_sword",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:mythril_pickaxe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:frostbite_pickaxe",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:infernal_drill",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:astral_excavator",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "myinterestingworld:mimic_ripper",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

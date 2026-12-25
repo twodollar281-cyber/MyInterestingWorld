@@ -8,6 +8,7 @@ import com.myinterestingworld.worldgen.feature.WayfarerShrineFeature;
 import com.myinterestingworld.worldgen.feature.RangerWatchtowerFeature;
 import com.myinterestingworld.worldgen.feature.WandererCampFeature;
 import com.myinterestingworld.worldgen.feature.FrontierCacheFeature;
+import com.myinterestingworld.worldgen.feature.ForgottenArmoryFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.registries.DeferredRegister;
@@ -23,8 +24,8 @@ public final class ModFeatures {
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> RANGER_WATCHTOWER=FEATURES.register("ranger_watchtower",RangerWatchtowerFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> WANDERER_CAMP=FEATURES.register("wanderer_camp",WandererCampFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> FRONTIER_CACHE=FEATURES.register("frontier_cache",FrontierCacheFeature::new);
+ public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_ARMORY=FEATURES.register("forgotten_armory",ForgottenArmoryFeature::new);
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> BIOME_GROUND=FEATURES.register("biome_ground",com.myinterestingworld.worldgen.feature.BiomeGroundFeature::new);
-
  public static final RegistryObject<Feature<NoneFeatureConfiguration>> BIOME_FLORA=FEATURES.register("biome_flora",com.myinterestingworld.worldgen.feature.BiomeFloraFeature::new);
  private ModFeatures(){}
 }
