@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "myinterestingworld:mythril_ore",
+    "myinterestingworld:infernal_heartstone_ore",
+    "myinterestingworld:rootheart_ore",
+    "myinterestingworld:voidsteel_ore",
+    "myinterestingworld:astralite_ore",
+    "myinterestingworld:mimic_glass_ore"
+  ]
+}

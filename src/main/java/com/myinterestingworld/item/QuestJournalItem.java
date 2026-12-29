@@ -11,7 +11,10 @@ public final class QuestJournalItem extends Item {
  public QuestJournalItem(Properties properties){super(properties);}
  @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
   ItemStack stack=player.getItemInHand(hand);
-  if(!level.isClientSide)player.displayClientMessage(Component.translatable("quest.myinterestingworld.journal.stage_"+QuestEvents.stage(player)),false);
+  if(!level.isClientSide){
+   player.displayClientMessage(Component.translatable("quest.myinterestingworld.journal.stage_"+QuestEvents.stage(player)),false);
+   player.displayClientMessage(Component.translatable("quest.myinterestingworld.journal.scout_"+QuestEvents.scoutStage(player)),false);
+  }
   return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
  }
 }
